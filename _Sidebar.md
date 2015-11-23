@@ -1,4 +1,4 @@
-- Home | Home
+- [Home | Home]
 
 - Meeting Minutes
  - [[2015.11.16~17 | 2015.11.16~17]]
