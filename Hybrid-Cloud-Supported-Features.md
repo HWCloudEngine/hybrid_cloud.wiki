@@ -7,7 +7,7 @@
 |Computing|
 ||VM Management(CRUD)|Y|Y|Y
 ||VM scale up/down|N|N|Y
-||Create image from VM|Y|Y
+||Create image from VM|Y|Y|Partial
 ||Flavor Management|Y|Y|Y
 ||Cold Migration between clouds\*|Y|Y|Y
 |Network|
