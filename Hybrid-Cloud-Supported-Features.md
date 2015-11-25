@@ -47,7 +47,7 @@
 ||Tenant's resource Metering/Alerting						|N			|Y
 ||Physical resource Metering/Alerting						|N			|N
 |System Maintain|
-||Add cloud/region dynamically(at runtime)\*				|Y			|
+||Add cloud/region dynamically(at runtime)\*				|Y			|Y
 ||Deploy/Upgrade/Patch										|N			|N
 ||Log/Health Check											|N			|N
 |Billing|
