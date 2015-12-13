@@ -7,4 +7,10 @@ We will analyse the LXC solution from the following respects:
 * The LXC solution that we suggest
 
 ## What are the differences between applications running in a LXC container and in a VM?
-The applications running 
+The applications running in a LXC container will feel the following differences rather than the applications running in the VMs:
+* top
+The "top" command in LXC container will show the cpu utilization of all processes in the host not the processes in the LXC container.
+* udev
+[http://lxc.teegra.net/](http://lxc.teegra.net/) says that “udevd will not work in the container”。
+* more space used in sys-volume
+The LXC container has the different rootfs with the host os, so more space will be taked 
