@@ -16,4 +16,6 @@ The "top" command in LXC container will show the cpu utilization of all processe
 [http://lxc.teegra.net/](http://lxc.teegra.net/) says that “udevd will not work in the container”。
 * more space used in sys-volume
 
-The LXC container has the different rootfs with the host os, so more space will be taked 
+The LXC container has the different rootfs with the host os, so more space will be taked.
+
+## Call all OpenStack APIs be supported in the LXC solution?
