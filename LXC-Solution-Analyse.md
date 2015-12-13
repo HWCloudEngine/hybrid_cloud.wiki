@@ -5,5 +5,6 @@ We will analyse the LXC solution from the following respects:
 * Can the hybrid-cloud APIs be supported?
 * The analysis about jeVM(vmWare)
 * The LXC solution that we suggest
+
 ## What are the differences between applications running in a LXC container and in a VM?
 The applications running 
