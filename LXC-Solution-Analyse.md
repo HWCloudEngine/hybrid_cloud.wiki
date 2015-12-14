@@ -18,4 +18,8 @@ The "top" command in LXC container will show the cpu utilization of all processe
 
 The LXC container has the different rootfs with the host os, so more space will be taked.
 
+**Conclusion**
+The container has the same kernel with the host, and it has no virtual-hardware layer, so the differences must be known by the applications running in the container.
+From this view, we suggest that we offer the "Container VM" in the hybrid-cloud rather than "Common VM".
+
 ## Call all OpenStack APIs be supported in the LXC solution?
