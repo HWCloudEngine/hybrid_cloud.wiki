@@ -257,3 +257,5 @@ LXD's Restful APIs as following:
 # The LXC solution that we suggest
 
 We suggest that the container(LXC or LXD?) will be runed in all clouds, and tell the users that we will offered a new type VM called "micro VM", and users need use our tool to change thire VM's images to the container, finnaly they will use the hybrid cloud using the OpenStack APIs.
+
+# APPENDIX
