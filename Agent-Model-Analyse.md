@@ -1,0 +1,1 @@
+# Challenges about the agents running in the VM
