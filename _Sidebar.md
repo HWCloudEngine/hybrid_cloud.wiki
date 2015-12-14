@@ -7,5 +7,6 @@
  - [[Weekly Meeting (2015.11.4)| 2015.11.4]]
 - Solutions Analyse
  - [[LXC Solution Analyse | LXC Solution Analyse]]
+ - [[Agent Model Analyse | Agent Model Analyse]]
 - API Reference
  - [[Migration accross clouds | Migration accross clouds]]
