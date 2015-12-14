@@ -262,4 +262,8 @@ We suggest that the container(LXC or LXD?) will be runed in all clouds, and tell
 ## Differeces between the backend storages
 Directory based containers will work on any filesystem or storage. Users don't have to think about storage, at all. Containers simply work wherever you put them.
 
-Btrfs 
+Btrfs based containers will give you the benefits of instant snapshots, CoW clones, disk quotas.
+
+With overlayfs recently merged into the kernel you get the additional benefits of layered snapshots, that are linked and not standalone clones of the original containers.
+
+Besides the CoW clone and snapshot, LVM based containers will give you the thinly provisioning clone and more performance nearly as fast as bare ext4.
