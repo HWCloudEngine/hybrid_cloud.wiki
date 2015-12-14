@@ -26,3 +26,4 @@ From this view, we suggest that we offer the "Container VM" in the hybrid-cloud 
 ## Call all OpenStack APIs be supported in the LXC solution?
 ### Compute
 
+|OpenStack API|Sub API|Support|Solution|
