@@ -12,6 +12,10 @@ The applications running in a LXC container will feel the following differences 
 * top
 
 The "top" command in LXC container will show the cpu utilization of the host not the processes in the LXC container.
+
+* date
+
+"date" command can't be permitted to execute in the LXC container.
 * udev
 
 [http://lxc.teegra.net/](http://lxc.teegra.net/) says that “udevd will not work in the container”。
