@@ -24,3 +24,5 @@ The container has the same kernel with the host, and it has no virtual-hardware 
 From this view, we suggest that we offer the "Container VM" in the hybrid-cloud rather than "Common VM".
 
 ## Call all OpenStack APIs be supported in the LXC solution?
+### Compute
+
