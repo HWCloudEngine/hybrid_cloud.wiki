@@ -25,9 +25,25 @@ From this view, we suggest that we offer the "Container VM" in the hybrid-cloud 
 
 # Call all OpenStack APIs be supported in the LXC solution?
 ## Compute
-
+### API Analysis
 |OpenStack API|Sub API|Support|Solution|
 |:--|:--|:--|:--|:--
 |Create Server|from Image|Y|Create VM + lxc-create
-||from volume|Y|
-
+||from volume|Y|Create + Attach Volume to Server + lxc-create
+||with multi-volume|Y|Create + Attach Volume to Server + lxc-create
+||with multi-port|Y|Create + Attach Port to Server + lxc-create
+||with fixed IP|Y|depend on the overlay network
+||DHCP|Y|depend on the overlay network
+|Delete Server|Terminate Volumes|Y|Delete Server
+||Not Terminate Volumes|Y|Delete Server
+|Start Server||Y|Start Sever + lxc-start
+|Stop Server||Y|lxc-stop + Stop Server
+|Restart Server||Y|lxc-stop + Retart Server + lxc-start
+|Attach Volume||Y|Attach Volume
+|Detach Volume||Y|Detach Volume
+|Attach Port||Y|OVS/BR command + modify lxc configuation
+|Detach Port||Y|OVS/BR command + modify lxc configuation
+|Create Image|Create from Image|lxc-stop + copy rootfs
+||Create from Volume|lxc-stop + Create Image
+|MetaData||Y|depend on the overlay network
+|Keypair||Y|depend on the overlay network
