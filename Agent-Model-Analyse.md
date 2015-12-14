@@ -12,10 +12,19 @@ There are some challenges of the agents running in the VM using MQ as following:
 
 We can change the model of the agents running in the container, and we will change the model of "agents push the messages to the server" to the model "the server pull the data through the Restful API offered by the agents". So that we can solve the above three chanleges.
 
-* Easy to upgrade: Using Restful API, we will decouple the agent and OpenStack. Each agent will be an independent service, and OpenStack's driver can adapte the agent API of the old version and the one of the new version.
+* Easy to upgrade: Using Restful API, we will decouple the agent and OpenStack. Each agent will be an independent service, and OpenStack's driver can adapte the agent API of the old version and the one of the new version easily.
 
-In OpenStack, there two kinds of commnications between OpenStack agents and OpenStack servers:
-* Controle Messages: This use the 
+* Easy to scale out: Using Restful API, we change the MQ messages' sync model to the async model, so that we need not the strict time out demands.
+
+* Safely: We pull data from the agent, so that the applications can not crack our system.
+
+In OpenStack, there three kinds of commnications between OpenStack agents and OpenStack servers:
+* Controle Messages: OpenStack server will call the functions offered by the agents. This kind of messages can be changed to Restful API through "PUT/POST/DELETE + GET(optional)" method. This king messages just be sent when users operate the virtual resources.
+
+* Status Messages: OpenStack agents(nova-compute/neutron-openvswitch-agent/...) will send the status to OpenStack server periodly. This kind of messages will be a large number.
+
+* Metrics Messages: Ceilometer will collect the data of virtual resources periodly. This kind of messages are a largest number.
+
 ## Analysis about the MQ messages from the OpenStack's agent
 
 ### Compute
