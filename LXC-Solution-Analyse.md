@@ -84,6 +84,7 @@ Heat just depend on the APIs of Nova/Neutron/Cinder. Because we haven't modified
 #Can the hybrid-cloud APIs be supported?
 ## Images Sync accross Clouds
 **Solution 1: The same model in all clouds**
+
 We will offer the micro-VM in hybrid cloud, and in the OpenStack private cloud there will be one LXC container in a VM. In this solution, we tell users that their images will run in a LXC container, so they need use our image transfer tool to change thire VM's image to a LXC image. So that, we will sync the LXC image from one cloud to another cloud.
 
 Advantages:
@@ -93,6 +94,7 @@ Shortages:
 * Performances reduce: We will run a container in a VM of OpenStack private cloud, this way will reduce the performances of compute and network. **(The detail data will be given)**
 
 **Solution 2: Change the image automatically**
+
 We will use a tool to change the common VM's image to the LXC container's image or change the LXC container's image to the common VM's image automatically.
 
 Advantages:
@@ -103,6 +105,20 @@ Shortages:
 * Different limits when applications running in a LXC container: When the applications running in micro-VM(a LXC container), "top" command will give differnet result and "udev" can't be used.
 
 **Sugestion**
+
 Select solution 1.
 
 ## Migrate accross Clouds
+### Data Volume Migration
+
+There will be two differences from the current implement:
+* Deployment: We can run the agent in the VM, and using the agent to implement migration.
+* Reduce the applications stopping time: We can migrate the data volume incrementally, so that we can reduce the applications stopping time.
+
+### System Volume Migration
+
+Just like the "Images Sync accross Clouds" feature.
+
+## Scaling accross Clouds
+
+We implement the scaling group accross clouds
