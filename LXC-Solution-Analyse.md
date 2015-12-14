@@ -69,10 +69,11 @@ From this view, we suggest that we offer the "Container VM" in the hybrid-cloud 
 ## Network
 ### API Analysis
 We just analyse the APIs of PORT, and other functions just depend on the overlay network.
+
 |OpenStack API|Sub API|Support|Solution|
 |:--|:--|:--|:--|:--
-|Create Port|Fixed IP|Y|Create Port
-||Fixed MAC|Y|Create Port
+|Create Port|Fixed IP|Y|Create Port(depend on the overlay network)
+||Fixed MAC|Y|Create Port + modify the lxc configuations
 |Delete Port||Y|Delete Port
 |Update Port||Y|Update Port
 
@@ -80,3 +81,28 @@ We just analyse the APIs of PORT, and other functions just depend on the overlay
 ### API Analysis
 Heat just depend on the APIs of Nova/Neutron/Cinder. Because we haven't modified the APIs of Nova/Neutron/Cinder, yet all APIs of Heat can be supported.
 
+#Can the hybrid-cloud APIs be supported?
+## Images Sync accross Clouds
+**Solution 1: The same model in all clouds**
+We will offer the micro-VM in hybrid cloud, and in the OpenStack private cloud there will be one LXC container in a VM. In this solution, we tell users that their images will run in a LXC container, so they need use our image transfer tool to change thire VM's image to a LXC image. So that, we will sync the LXC image from one cloud to another cloud.
+
+Advantages:
+* Easy to implement: We need not change the images automatically, so that the way is more safty and easy to implement.
+
+Shortages:
+* Performances reduce: We will run a container in a VM of OpenStack private cloud, this way will reduce the performances of compute and network. **(The detail data will be given)**
+
+**Solution 2: Change the image automatically**
+We will use a tool to change the common VM's image to the LXC container's image or change the LXC container's image to the common VM's image automatically.
+
+Advantages:
+* Best performance
+
+Shortages:
+* Complex implement
+* Different limits when applications running in a LXC container: When the applications running in micro-VM(a LXC container), "top" command will give differnet result and "udev" can't be used.
+
+**Sugestion**
+Select solution 1.
+
+## Migrate accross Clouds
