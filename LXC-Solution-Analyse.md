@@ -3,6 +3,7 @@ We will analyse the LXC solution from the following respects:
 * What are the differences between applications running in a LXC container and in a VM?
 * Call all OpenStack APIs be supported in the LXC solution?
 * Can the hybrid-cloud APIs be supported?
+* Analysis about LXD
 * The analysis about jeVM(vmWare)
 * The LXC solution that we suggest
 
@@ -111,8 +112,8 @@ Select solution 1.
 ## Migrate accross Clouds
 ### Data Volume Migration
 
-There will be two differences from the current implement:
-* Deployment: We can run the agent in the VM, and using the agent to implement migration.
+There will be two differences from the current solution:
+* Deployment: We can deploy a "V2V" agent in the VM.
 * Reduce the applications stopping time: We can migrate the data volume incrementally, so that we can reduce the applications stopping time.
 
 ### System Volume Migration
@@ -121,4 +122,46 @@ Just like the "Images Sync accross Clouds" feature.
 
 ## Scaling accross Clouds
 
-We implement the scaling group accross clouds
+We implement the scaling group accross clouds using Heat, so it is the same with the current solution.
+
+## DR accross Clouds
+
+There will be two differences from the current solution:
+* Deployment: We can deploy a "DR" agent in the VM.
+* Not related with storage: We can use the "IO Replication" technoligy to implement the DR accross clouds.
+
+## Docker accross Clouds
+
+There is no differences from the current solution, and we just create a common VM without LXC container.
+
+# Analysis about LXD
+LXD offers the Restful APIs. These APIs support to create containers, import the image and get the state of the container. The functions offered by LXD are enough. Next step we will test the functions.
+LXD's Restful APIs as following:
+    /1.0/certificates
+        /1.0/certificates/<fingerprint>
+    /1.0/containers
+        /1.0/containers/<name>
+            /1.0/containers/<name>/exec
+        /1.0/containers/<name>/files
+        /1.0/containers/<name>/snapshots
+        /1.0/containers/<name>/snapshots/<name>
+        /1.0/containers/<name>/state
+        /1.0/containers/<name>/logs
+        /1.0/containers/<name>/logs/<logfile>
+    /1.0/events
+    /1.0/images
+        /1.0/images/<fingerprint>
+            /1.0/images/<fingerprint>/export
+    /1.0/images/aliases
+        /1.0/images/aliases/<name>
+    /1.0/networks
+        /1.0/networks/<name>
+    /1.0/operations
+        /1.0/operations/<uuid>
+            /1.0/operations/<uuid>/wait
+        /1.0/operations/<uuid>/websocket
+    /1.0/profiles
+        /1.0/profiles/<name>
+
+* The analysis about jeVM(vmWare)
+* The LXC solution that we suggest
