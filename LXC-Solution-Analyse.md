@@ -26,6 +26,36 @@ From this view, we suggest that we offer the "Container VM" in the hybrid-cloud 
 
 # Call all OpenStack APIs be supported in the LXC solution?
 ## Compute
+### Summary
+
+There are two solutins about the sys-volume of a container.
+
+**Solution 1: Share the sys-volume with the VM**
+
+The container shares the sys-volume with the VM, and put the container's rootfs in the VM's sys-volume.
+
+Advantages:
+* Reduce the expense of hybrid agents: Share the space of the sys-volume, when the agents'peak occurs.
+
+Shortages:
+* Difficult to create the image of the container: We need copy the rootfs of the container as the image.
+* Difficult to create the snapshot: The agents can not store the local status, otherwise the new volume created by the snapshot will bring the mess.
+
+**Solution 2: Create an independent volume as the sys-volume of the container**
+
+We create an independent volume as the sys-volume of the container.
+
+Advantages:
+* Isolate the disk space well
+* Easy to create the image and snapshot: We can just use the VM volume's function to create snapshot and image.
+
+Shortages:
+* More system expenses than Solution 1
+
+**Suggestion**
+
+We will give the real data about the disk space needed by the agents. I think Solution 2 is better.
+
 ### API Analysis
 |OpenStack API|Sub API|Support|Solution|
 |:--|:--|:--|:--|:--
@@ -47,12 +77,39 @@ From this view, we suggest that we offer the "Container VM" in the hybrid-cloud 
 |Detach Volume||Y|Detach Volume
 |Attach Port||Y|OVS/BR command + modify lxc configuation
 |Detach Port||Y|OVS/BR command + modify lxc configuation
-|Create Image|Create from Image|lxc-stop + copy rootfs
-||Create from Volume|lxc-stop + Create Image
+|Create Image|Create from Image|Y|lxc-stop + copy rootfs
+||Create from Volume|Y|lxc-stop + Create Image
 |MetaData||Y|depend on the overlay network
 |Keypair||Y|depend on the overlay network
 
 ## Block Storage
+### Summary
+
+There are two solutions to attach a volume.
+
+**Solution 1: Mount the VM's "/dev" directory**
+
+The container mounts the VM's "/dev" directory. When a new volume attaching or detaching a volume, the container will attach a volume or detach a volume.
+
+Shortages:
+* Applications running in the container will see the VM's sys-volume but can't access it.
+* Can't modify the dev name in the container: The dev name in the container will be the same with the dev name in the VM. **The Cinder Attach API's dev name function will not be supported**
+
+**Solution 2: Using "lxc-device" command to attach a volume to the container**
+
+We can use "lxc-device add" command to attach a volume to the container with a specfied dev name. But there is no "lxc-device delete" or "lxc-device remove" command.
+
+Advantages:
+* We can support user to name the device using OpenStack API.
+* Applications running in the container just see volumes belonging to the container.
+
+Shortages:
+* Can't detach the volume.
+
+**Suggestion**
+
+I suggest that we use the solution 1 now, and maybe LXC will support "lxc-device delete" soonly, then we will change our solution.
+
 ### API Analysis
 |OpenStack API|Sub API|Support|Solution|
 |:--|:--|:--|:--|:--
@@ -135,32 +192,58 @@ There will be two differences from the current solution:
 There is no differences from the current solution, and we just create a common VM without LXC container.
 
 # Analysis about LXD
-LXD offers the Restful APIs. These APIs support to create containers, import the image and get the state of the container. The functions offered by LXD are enough. Next step we will test the functions.
+LXD offers the Restful APIs. These APIs support to create containers, import the image and get the state of the container. The functions offered by LXD maybe are not enough (lack of the lxc-cgroup API). Next step we will test the functions.
+
 LXD's Restful APIs as following:
+
     /1.0/certificates
+
         /1.0/certificates/<fingerprint>
+
     /1.0/containers
+
         /1.0/containers/<name>
+
             /1.0/containers/<name>/exec
+
         /1.0/containers/<name>/files
+
         /1.0/containers/<name>/snapshots
+
         /1.0/containers/<name>/snapshots/<name>
+
         /1.0/containers/<name>/state
+
         /1.0/containers/<name>/logs
+
         /1.0/containers/<name>/logs/<logfile>
+
     /1.0/events
+
     /1.0/images
+
         /1.0/images/<fingerprint>
+
             /1.0/images/<fingerprint>/export
+
     /1.0/images/aliases
+
         /1.0/images/aliases/<name>
+
     /1.0/networks
+
         /1.0/networks/<name>
+
     /1.0/operations
+
         /1.0/operations/<uuid>
+
             /1.0/operations/<uuid>/wait
+
         /1.0/operations/<uuid>/websocket
+
     /1.0/profiles
+
         /1.0/profiles/<name>
 
 # The analysis about jeVM(vmWare)
