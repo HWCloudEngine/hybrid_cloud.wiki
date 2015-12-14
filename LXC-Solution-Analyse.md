@@ -6,7 +6,7 @@ We will analyse the LXC solution from the following respects:
 * The analysis about jeVM(vmWare)
 * The LXC solution that we suggest
 
-## What are the differences between applications running in a LXC container and in a VM?
+# What are the differences between applications running in a LXC container and in a VM?
 The applications running in a LXC container will feel the following differences rather than the applications running in the VMs:
 * top
 
@@ -23,7 +23,11 @@ The LXC container has the different rootfs with the host os, so more space will 
 The container has the same kernel with the host, and it has no virtual-hardware layer, so the differences must be known by the applications running in the container.
 From this view, we suggest that we offer the "Container VM" in the hybrid-cloud rather than "Common VM".
 
-## Call all OpenStack APIs be supported in the LXC solution?
-### Compute
+# Call all OpenStack APIs be supported in the LXC solution?
+## Compute
 
 |OpenStack API|Sub API|Support|Solution|
+|:--|:--|:--|:--|:--
+|Create Server|from Image|Y|Create VM + lxc-create
+||from volume|Y|
+
