@@ -30,7 +30,7 @@ In OpenStack, there three kinds of commnications between OpenStack agents and Op
 ### Compute
 
 |Message Description|Message Type|Period|
-|:-)|:-)|:-)
+|:--|:--|:--
 
 ### Block Storage
 
