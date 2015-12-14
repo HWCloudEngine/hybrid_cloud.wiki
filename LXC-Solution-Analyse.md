@@ -259,4 +259,6 @@ LXD's Restful APIs as following:
 We suggest that the container(LXC or LXD?) will be runed in all clouds, and tell the users that we will offered a new type VM called "micro VM", and users need use our tool to change thire VM's images to the container, finnaly they will use the hybrid cloud using the OpenStack APIs.
 
 # APPENDIX
-**1 Differeces between the backend storages**
+*Differeces between the backend storages*
+**Directory**
+Directory based containers will work on any filesystem or storage. Users don't have to think about storage, at all. Containers simply work wherever you put them.
