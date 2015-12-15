@@ -273,9 +273,15 @@ ZFS developed by Sun(now Oracle), combined filesystem, logical volume manager an
 * Expensive RAID controllers are unnecessary
 
 
+Btrfs(B-tree) is next generation file system, benefits:
+* High scalability
+* Data integrity, support checksum
+* Snapshot and clone
+* Subvolume, Delay allocation, Inline file, SSD optimization
 
 
-Btrfs based containers will give you the benefits of instant snapshots, CoW clones, disk quotas.
+
+based containers will give you the benefits of instant snapshots, CoW clones, disk quotas.
 
 With overlayfs recently merged into the kernel you get the additional benefits of layered snapshots, that are linked and not standalone clones of the original containers.
 
