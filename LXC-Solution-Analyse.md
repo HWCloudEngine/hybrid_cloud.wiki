@@ -287,7 +287,9 @@ If the lxc-create command detects its on a Btrfs file system it will automatical
 
 ### LVM
 Logical Volume Management utilizes the kernel's device-mapper feature to provide a system of partitions independent of underlying disk layout.
+
 LXC with LVM, the benefit here is you get LVM thinly provisioned volumes and thin snapshots thanks to the new device mapper thin volume and snapshot capabilities. EXT4 with LVM thin volumes gives you the same instant efficient CoW snapshots you would get from Btrfs, and without the performance issues around databases.
+
 But with LVM you need to create a volume group and pool and define container sizes upfront, you are instantly give up storage flexibility.
 
 ### Overlayfs
