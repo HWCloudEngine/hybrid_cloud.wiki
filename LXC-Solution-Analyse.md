@@ -285,6 +285,7 @@ ZFS(Last word in file system) developed by Sun(now Oracle), combined filesystem,
 * Expensive RAID controllers are unnecessary
 
 LXC with ZFS, just like the Btrfs, due to the COW, the benefit here is you can quickly clone your containers without taking up any extra space.
+
 But due to licensing issues ZFS is not in the mainline kernel so users are on their own.
 
 ### LVM
