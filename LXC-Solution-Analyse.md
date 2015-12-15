@@ -266,23 +266,26 @@ LXC is file system neutral and doesn't care about the underlying file system, bu
 The default directory based storage of LXC containers is simple, fast, and flexible. By abstracting storage away you take away one of the chief headaches of virtualization and make containers simple to use. Users don't have to think about storage, at all. Containers simply work wherever you put them.
 
 
-ZFS developed by Sun(now Oracle), combined filesystem, logical volume manager and RAID, benefits:
+ZFS(Last word in file system) developed by Sun(now Oracle), combined filesystem, logical volume manager and RAID, benefits:
 * COW sequentializes random writes
 * Single volume size limit of 16 EiB
 * Zero fsck time
 * Expensive RAID controllers are unnecessary
 
 
-Btrfs(B-tree) is next generation file system, benefits:
+Btrfs(B-tree) is next generation file system, use BTree to manage the metadata to support efficient search, insert and delete, benefits:
 * High scalability
 * Data integrity, support checksum
 * Snapshot and clone
 * Subvolume, Delay allocation, Inline file, SSD optimization
 
+If the lxc-create command detects its on a Btrfs file system it will automatically create the container in a subvolume. Containers in Btrfs subvolumes gives users a great degree of flexibility. For instance cloning and snapshots becomes near instantaneous and with near zero extra cost in space.
 
-
-based containers will give you the benefits of instant snapshots, CoW clones, disk quotas.
-
-With overlayfs recently merged into the kernel you get the additional benefits of layered snapshots, that are linked and not standalone clones of the original containers.
 
 Besides the CoW clone and snapshot, LVM based containers will give you the thinly provisioning clone and more performance nearly as fast as bare ext4.
+
+
+Overlayfs(or Unionfs) is a filesystem service that uses union mount to mount different filesystems hierarchies to appear as one unified filesystem. The overlay-filesystem overlays one  filesystem above the other into a layered representation. When a directory appears in both layers, overlayfs forms a merged directory for both of them. In case of two files have the same name in both layers, only one is served from the  upper or the lower layer, but if a file only exists in the lower layer and an edit needs to be done on that file, a copy of this file is created on the upper layer to be edited.
+
+
+With overlayfs recently merged into the kernel you get the additional benefits of layered snapshots, that are linked and not standalone clones of the original containers.
