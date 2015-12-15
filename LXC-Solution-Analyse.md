@@ -259,7 +259,7 @@ LXD's Restful APIs as following:
 We suggest that the container(LXC or LXD?) will be runed in all clouds, and tell the users that we will offered a new type VM called "micro VM", and users need use our tool to change thire VM's images to the container, finnaly they will use the hybrid cloud using the OpenStack APIs.
 
 # APPENDIX
-## Differeces between the backend storages
+## Container Storage Options
 LXC is file system neutral and doesn't care about the underlying file system, but supports a number of file system functions internally so when you create, clone or snapshot containers in a btrfs, zfs, and other supported file system for instance LXC will automatically use the native functions of the file system for these operations.
 
 So if you are using Btrfs for instance LXC supports subvolume clones. Similarly for LVM Thinpools, LXC supports thinly provisioned volumes and thin snapshots. For disk quota support in LXC you need to use either Btrfs or LVM.
