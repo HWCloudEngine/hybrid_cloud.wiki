@@ -273,7 +273,7 @@ ZFS(Last word in file system) developed by Sun(now Oracle), combined filesystem,
 * Expensive RAID controllers are unnecessary
 
 
-Btrfs(B-tree) is next generation file system, use BTree to manage the metadata to support efficient search, insert and delete, benefits:
+Btrfs(B-tree) is next generation file system, use BTree to manage the metadata, support efficient search, insert and delete, benefits:
 * High scalability
 * Data integrity, support checksum
 * Snapshot and clone
@@ -284,8 +284,6 @@ If the lxc-create command detects its on a Btrfs file system it will automatical
 
 Besides the CoW clone and snapshot, LVM based containers will give you the thinly provisioning clone and more performance nearly as fast as bare ext4.
 
-
 Overlayfs(or Unionfs) is a filesystem service that uses union mount to mount different filesystems hierarchies to appear as one unified filesystem. The overlay-filesystem overlays one  filesystem above the other into a layered representation. When a directory appears in both layers, overlayfs forms a merged directory for both of them. In case of two files have the same name in both layers, only one is served from the  upper or the lower layer, but if a file only exists in the lower layer and an edit needs to be done on that file, a copy of this file is created on the upper layer to be edited.
 
-
-With overlayfs recently merged into the kernel you get the additional benefits of layered snapshots, that are linked and not standalone clones of the original containers.
+LXC with overlayfs, you get the additional benefits of layered snapshots.
