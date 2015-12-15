@@ -267,10 +267,10 @@ The default directory based storage of LXC containers is simple, fast, and flexi
 
 
 ZFS developed by Sun(now Oracle), combined filesystem, logical volume manager and RAID, benefits:
-1. COW sequentializes random writes
-2. Single volume size limit of 16 EiB
-3. Zero fsck time
-4. Expensive RAID controllers are unnecessary
+/1. COW sequentializes random writes
+/2. Single volume size limit of 16 EiB
+/3. Zero fsck time
+/4. Expensive RAID controllers are unnecessary
 
 
 
