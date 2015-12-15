@@ -117,12 +117,15 @@ If there are 10,000 VMs which have two virtual nics, 1000 tenants which have 2 v
    Server Status(Service Status): 10,000 * 60s/60s * 1KB = 10MB
    Port Status: 10,000 * 2 * 60s/120s * 1KB = 10MB
    vRouter Status: 1000 * 2 * 60s/120s * 1KB = 1MB
+
 If we just get the changed status, the flow maybe just be the half.
 
 the flow of resources reports per minute will be:
+
     Resources report: 10,000 * (1 + 2) * 60s/60s * 1KB = 30MB
 
 Totaly, the flow will be:
+
     status report: < 20MB + resources report: 30MB = 50MB
 
 It means, each 10,000 VMs will cost < 50MB flow.
@@ -131,9 +134,11 @@ It means, each 10,000 VMs will cost < 50MB flow.
 ### Control Message
 
 **About Sync Messages**
+
 Using "PUT/POST/DELETE + GET" to implement the sync control messages.
 
 **About Async Messages**
+
 Using "PUT/POST/DELETE" to implement the async control messages.
 
 ### Status & Resources Report Message
