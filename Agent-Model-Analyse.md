@@ -8,6 +8,8 @@ There are some challenges of the agents running in the VM using MQ as following:
 
 * Unsafe: If the applications running in the container have cracked the VM, they can crack the hybrid cloud system through the MQ messages easily.
 
+* Difficult to decouple with the cloud: Agents running in the container need some configuations, but each cloud maybe can't offer the same way to transport the configuations. For example, in AWS we used metadata to transport the configuations, but vCloud can't offer the service, and we need transport it using ISO.
+
 # Solution Analysis
 
 We can change the model of the agents running in the container, and we will change the model of "agents push the messages to the server" to the model "the server pull the data through the Restful API offered by the agents". So that we can solve the above three chanleges.
@@ -17,6 +19,8 @@ We can change the model of the agents running in the container, and we will chan
 * Easy to scale out: Using Restful API, we change the MQ messages' sync model to the async model, so that we need not the strict time out demands.
 
 * Safely: We pull data from the agent, so that the applications can not crack our system.
+
+* Decouple with the cloud: First agents need not find the server, and they don't need the related server information. If agents need some necessary configuations, we can call the APIs offed by agents.
 
 In OpenStack, there three kinds of commnications between OpenStack agents and OpenStack servers:
 * Controle Messages: OpenStack server will call the functions offered by the agents. This kind of messages can be changed to Restful API through "PUT/POST/DELETE + GET(optional)" method. This king messages just be sent when users operate the virtual resources.
@@ -40,7 +44,7 @@ In OpenStack, there three kinds of commnications between OpenStack agents and Op
 |Attach/Detach Volume|Control Message|-|Y
 |Attach/Detach Port|Control Message|-|Y
 |Create Image|Control Message|-|N
-|Service Status|Status Report|10s|Y
+|Service Status|Status Report|10s|Y(we can adjust the period to 60s, and just use the server status as the service status)
 |Server Status|Status Report|60s|Y
 |Resources|Status Report|60s|N
 
@@ -105,6 +109,23 @@ In OpenStack, there three kinds of commnications between OpenStack agents and Op
 |Message Description|Message Type|Period|Used in Hybrid Cloud
 |:--|:--|:--|:--
 |Server Info|Resource Report|60s|Y
+
+### Summary
+
+If there are 10,000 VMs which have two virtual nics, 1000 tenants which have 2 vRouters, one status report package is 1KB, the flow of status reports per minute will be:
+ 
+   Server Status(Service Status): 10,000 * 60s/60s * 1KB = 10MB
+   Port Status: 10,000 * 2 * 60s/120s * 1KB = 10MB
+   vRouter Status: 1000 * 2 * 60s/120s * 1KB = 1MB
+If we just get the changed status, the flow maybe just be the half.
+
+the flow of resources reports per minute will be:
+    Resources report: 10,000 * (1 + 2) * 60s/60s * 1KB = 30MB
+
+Totaly, the flow will be:
+    status report: < 20MB + resources report: 30MB = 50MB
+
+It means, each 10,000 VMs will cost < 50MB flow.
 
 ## Suggested Solution
 ### Control Message
