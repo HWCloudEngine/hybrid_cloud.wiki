@@ -282,7 +282,7 @@ Btrfs(B-tree) is next generation file system, use BTree to manage the metadata, 
 * Quick snapshot and clone
 * Subvolume, Delay allocation, Inline file, SSD optimization
 
-If the lxc-create command detects its on a Btrfs file system it will automatically create the container in a subvolume. Containers in Btrfs subvolumes gives users a great degree of flexibility. For instance cloning and snapshots becomes near instantaneous and with near zero extra cost in space.
+LXC with Btrfs, the benefit here is containers in Btrfs subvolumes gives users a great degree of flexibility. With COW transaction and checksum, instance cloning and snapshots becomes near instantaneous and with near zero extra cost in space.
 
 
 ### LVM
