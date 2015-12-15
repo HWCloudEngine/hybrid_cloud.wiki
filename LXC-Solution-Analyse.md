@@ -260,6 +260,8 @@ We suggest that the container(LXC or LXD?) will be runed in all clouds, and tell
 
 # APPENDIX
 ## Differeces between the backend storages
+LXC is file system neutral and doesn't care about the underlying file system, but supports a number of file system functions internally so when you create, clone or snapshot containers in a btrfs, zfs, and other supported file system for instance LXC will automatically use the native functions of the file system for these operations.
+
 Directory based containers will work on any filesystem or storage. Users don't have to think about storage, at all. Containers simply work wherever you put them.
 
 Btrfs based containers will give you the benefits of instant snapshots, CoW clones, disk quotas.
