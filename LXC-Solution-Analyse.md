@@ -279,14 +279,16 @@ ZFS(Last word in file system) developed by Sun(now Oracle), combined filesystem,
 Btrfs(B-tree) is next generation file system, use BTree to manage the metadata, support efficient search, insert and delete, benefits:
 * High scalability
 * Data integrity, support checksum
-* Snapshot and clone
+* Quick snapshot and clone
 * Subvolume, Delay allocation, Inline file, SSD optimization
 
 If the lxc-create command detects its on a Btrfs file system it will automatically create the container in a subvolume. Containers in Btrfs subvolumes gives users a great degree of flexibility. For instance cloning and snapshots becomes near instantaneous and with near zero extra cost in space.
 
 
 ### LVM
-
+Logical Volume Management utilizes the kernel's device-mapper feature to provide a system of partitions independent of underlying disk layout.
+LXC with LVM, the benefit here is you get LVM thinly provisioned volumes and thin snapshots thanks to the new device mapper thin volume and snapshot capabilities. EXT4 with LVM thin volumes gives you the same instant efficient CoW snapshots you would get from Btrfs, and without the performance issues around databases.
+But with LVM you need to create a volume group and pool and define container sizes upfront, you are instantly give up storage flexibility.
 
 ### Overlayfs
 Overlayfs(or Unionfs) is a filesystem service that uses union mount to mount different filesystems hierarchies to appear as one unified filesystem. The overlay-filesystem overlays one  filesystem above the other into a layered representation. 
