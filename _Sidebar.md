@@ -10,3 +10,4 @@
  - [[Agent Model Analyse | Agent Model Analyse]]
 - API Reference
  - [[Migration accross clouds | Migration accross clouds]]
+ - [[FS Gateway API v1.0 | FS Gateway API v1.0]]
