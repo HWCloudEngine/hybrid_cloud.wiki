@@ -295,7 +295,7 @@ LXC with LVM, the benefit here is you get LVM thinly provisioned volumes and thi
 
 But with LVM you need to create a volume group and pool and define container sizes upfront, you are instantly give up storage flexibility.
 
-### Overlayfs
+### Union Filesystems
 Overlayfs(or Unionfs) is a filesystem service that uses union mount to mount different filesystems hierarchies to appear as one unified filesystem. The overlay-filesystem overlays one  filesystem above the other into a layered representation. 
 
 When a directory appears in both layers, overlayfs forms a merged directory for both of them. In case of two files have the same name in both layers, only one is served from the  upper or the lower layer, but if a file only exists in the lower layer and an edit needs to be done on that file, a copy of this file is created on the upper layer to be edited.
