@@ -107,3 +107,12 @@ In OpenStack, there three kinds of commnications between OpenStack agents and Op
 |Server Info|Resource Report|60s|Y
 
 ## Suggested Solution
+### Control Message
+
+**About Sync Messages**
+Using "PUT/POST/DELETE + GET" to implement the sync control messages.
+
+**About Async Messages**
+Using "PUT/POST/DELETE" to implement the async control messages.
+
+### Status & Resources Report Message
