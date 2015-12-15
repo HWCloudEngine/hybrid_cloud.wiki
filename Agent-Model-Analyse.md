@@ -29,13 +29,81 @@ In OpenStack, there three kinds of commnications between OpenStack agents and Op
 
 ### Compute
 
-|Message Description|Message Type|Period|
-|:--|:--|:--
+|Message Description|Message Type|Period|Used in Hybrid Cloud's Agent
+|:--|:--|:--|:--
+|Create Server|Control Message|-|Y
+|Delete Server|Control Message|-|Y
+|Stop Server|Control Message|-|Y
+|Start Server|Control Message|-|Y
+|Pause Server|Control Message|-|Y
+|Restart Server|Control Message|-|Y
+|Attach/Detach Volume|Control Message|-|Y
+|Attach/Detach Port|Control Message|-|Y
+|Create Image|Control Message|-|N
+|Service Status|Status Report|10s|Y
+|Server Status|Status Report|60s|Y
+|Resources|Status Report|60s|N
 
 ### Block Storage
 
+|Message Description|Message Type|Period|Used in Hybrid Cloud
+|:--|:--|:--|:--
+|Service Status|Status Report|60s|N
+|Create/Delete Volume|Control Message|-|Y
+|Create/Delete Snapshot|Control Message|-|N
+|Create/Delete/Restaore Backup|Control Message|-|N
+|Create/Delete Image|Control Message|-|N
+
 ### Network
 
+**neutron-openvswitch-agent**
+
+|Message Description|Message Type|Period|Used in Hybrid Cloud
+|:--|:--|:--|:--
+|Port Status|Status Report|120s|Y
+|Create/Delete/Update Port|Control Message|-|Y
+|Create/Delete/Update Security Group|Control Message|-|Y
+
+**neutron-l3-agent**
+
+|Message Description|Message Type|Period|Used in Hybrid Cloud
+|:--|:--|:--|:--
+|Create/Delete Router|Control Message|-|Y
+|Add/Remove Interface|Control Message|-|Y
+|Create/Delete/Update FloatingIP|Control Message|-|Y
+|l3 service Status|Status Report|120s|Y
+
+**neutron-dhcp-agent**
+
+|Message Description|Message Type|Period|Used in Hybrid Cloud
+|:--|:--|:--|:--
+|service Status|Status Report|120s|N
+|Create/Delete/Update Network/Subnet/Port|Control Message|-|N
+
+**neutron-metadata-agent**
+
+|Message Description|Message Type|Period|Used in Hybrid Cloud
+|:--|:--|:--|:--
+|service Status|Status Report|120s|N
+
 ### Metrics
+
+**ceilometer-agent-central**
+
+|Message Description|Message Type|Period|Used in Hybrid Cloud
+|:--|:--|:--|:--
+|Volume Info|Resource Report|60s|N
+
+**ceilometer-agent-hardware**
+
+|Message Description|Message Type|Period|Used in Hybrid Cloud
+|:--|:--|:--|:--
+|Host Info|Resource Report|60s|N
+
+**ceilometer-agent-compute**
+
+|Message Description|Message Type|Period|Used in Hybrid Cloud
+|:--|:--|:--|:--
+|Server Info|Resource Report|60s|Y
 
 ## Suggested Solution
