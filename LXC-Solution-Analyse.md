@@ -263,17 +263,20 @@ We suggest that the container(LXC or LXD?) will be runed in all clouds, and tell
 LXC is file system neutral and doesn't care about the underlying file system, but supports a number of file system functions internally so when you create, clone or snapshot containers in a btrfs, zfs, and other supported file system for instance LXC will automatically use the native functions of the file system for these operations.
 
 
-### The default directory based storage of LXC containers is simple, fast, and flexible. By abstracting storage away you take away one of the chief headaches of virtualization and make containers simple to use. Users don't have to think about storage, at all. Containers simply work wherever you put them.
+### Directory
+The default directory based storage of LXC containers is simple, fast, and flexible. By abstracting storage away you take away one of the chief headaches of virtualization and make containers simple to use. Users don't have to think about storage, at all. Containers simply work wherever you put them.
 
 
-### ZFS(Last word in file system) developed by Sun(now Oracle), combined filesystem, logical volume manager and RAID, benefits:
+### ZFS
+ZFS(Last word in file system) developed by Sun(now Oracle), combined filesystem, logical volume manager and RAID, benefits:
 * COW sequentializes random writes
 * Single volume size limit of 16 EiB
 * Zero fsck time
 * Expensive RAID controllers are unnecessary
 
 
-### Btrfs(B-tree) is next generation file system, use BTree to manage the metadata, support efficient search, insert and delete, benefits:
+### Btrfs
+Btrfs(B-tree) is next generation file system, use BTree to manage the metadata, support efficient search, insert and delete, benefits:
 * High scalability
 * Data integrity, support checksum
 * Snapshot and clone
@@ -284,6 +287,7 @@ If the lxc-create command detects its on a Btrfs file system it will automatical
 
 Besides the CoW clone and snapshot, LVM based containers will give you the thinly provisioning clone and more performance nearly as fast as bare ext4.
 
-### Overlayfs(or Unionfs) is a filesystem service that uses union mount to mount different filesystems hierarchies to appear as one unified filesystem. The overlay-filesystem overlays one  filesystem above the other into a layered representation. When a directory appears in both layers, overlayfs forms a merged directory for both of them. In case of two files have the same name in both layers, only one is served from the  upper or the lower layer, but if a file only exists in the lower layer and an edit needs to be done on that file, a copy of this file is created on the upper layer to be edited.
+### Overlayfs
+Overlayfs(or Unionfs) is a filesystem service that uses union mount to mount different filesystems hierarchies to appear as one unified filesystem. The overlay-filesystem overlays one  filesystem above the other into a layered representation. When a directory appears in both layers, overlayfs forms a merged directory for both of them. In case of two files have the same name in both layers, only one is served from the  upper or the lower layer, but if a file only exists in the lower layer and an edit needs to be done on that file, a copy of this file is created on the upper layer to be edited.
 
 LXC with overlayfs, you get the additional benefits of layered snapshots.
