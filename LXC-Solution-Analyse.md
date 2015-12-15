@@ -285,9 +285,12 @@ Btrfs(B-tree) is next generation file system, use BTree to manage the metadata, 
 If the lxc-create command detects its on a Btrfs file system it will automatically create the container in a subvolume. Containers in Btrfs subvolumes gives users a great degree of flexibility. For instance cloning and snapshots becomes near instantaneous and with near zero extra cost in space.
 
 
-Besides the CoW clone and snapshot, LVM based containers will give you the thinly provisioning clone and more performance nearly as fast as bare ext4.
+### LVM
+
 
 ### Overlayfs
-Overlayfs(or Unionfs) is a filesystem service that uses union mount to mount different filesystems hierarchies to appear as one unified filesystem. The overlay-filesystem overlays one  filesystem above the other into a layered representation. When a directory appears in both layers, overlayfs forms a merged directory for both of them. In case of two files have the same name in both layers, only one is served from the  upper or the lower layer, but if a file only exists in the lower layer and an edit needs to be done on that file, a copy of this file is created on the upper layer to be edited.
+Overlayfs(or Unionfs) is a filesystem service that uses union mount to mount different filesystems hierarchies to appear as one unified filesystem. The overlay-filesystem overlays one  filesystem above the other into a layered representation. 
+
+When a directory appears in both layers, overlayfs forms a merged directory for both of them. In case of two files have the same name in both layers, only one is served from the  upper or the lower layer, but if a file only exists in the lower layer and an edit needs to be done on that file, a copy of this file is created on the upper layer to be edited.
 
 LXC with overlayfs, you get the additional benefits of layered snapshots.
