@@ -266,6 +266,15 @@ LXC is file system neutral and doesn't care about the underlying file system, bu
 The default directory based storage of LXC containers is simple, fast, and flexible. By abstracting storage away you take away one of the chief headaches of virtualization and make containers simple to use. Users don't have to think about storage, at all. Containers simply work wherever you put them.
 
 
+ZFS developed by Sun(now Oracle), combined filesystem, logical volume manager and RAID, benefits:
+1. COW sequentializes random writes
+2. Single volume size limit of 16 EiB
+3. Zero fsck time
+4. Expensive RAID controllers are unnecessary
+
+
+
+
 Btrfs based containers will give you the benefits of instant snapshots, CoW clones, disk quotas.
 
 With overlayfs recently merged into the kernel you get the additional benefits of layered snapshots, that are linked and not standalone clones of the original containers.
