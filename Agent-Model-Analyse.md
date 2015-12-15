@@ -126,7 +126,7 @@ the flow of resources reports per minute will be:
 
     Resources report: 10,000 * (1 + 2) * 60s/60s * 1KB = 30MB
 
-Totaly, the flow will be:
+Totally, the flow will be:
 
     status report: < 20MB + resources report: 30MB = 50MB
 
