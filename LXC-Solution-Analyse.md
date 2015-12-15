@@ -267,14 +267,6 @@ LXC is file system neutral and doesn't care about the underlying file system, bu
 The default directory based storage of LXC containers is simple, fast, and flexible. By abstracting storage away you take away one of the chief headaches of virtualization and make containers simple to use. Users don't have to think about storage, at all. Containers simply work wherever you put them.
 
 
-### ZFS
-ZFS(Last word in file system) developed by Sun(now Oracle), combined filesystem, logical volume manager and RAID, benefits:
-* COW sequentializes random writes
-* Single volume size limit of 16 EiB
-* Zero fsck time
-* Expensive RAID controllers are unnecessary
-
-
 ### Btrfs
 Btrfs(B-tree) is next generation file system, use BTree to manage the metadata, support efficient search, insert and delete, benefits:
 * High scalability
@@ -284,6 +276,16 @@ Btrfs(B-tree) is next generation file system, use BTree to manage the metadata, 
 
 LXC with Btrfs, the benefit here is containers in Btrfs subvolumes gives users a great degree of flexibility. With COW transaction and checksum, instance cloning and snapshots becomes near instantaneous and with near zero extra cost in space.
 
+
+### ZFS
+ZFS(Last word in file system) developed by Sun(now Oracle), combined filesystem, logical volume manager and RAID, benefits:
+* COW sequentializes random writes
+* Single volume size limit of 16 EiB
+* Zero fsck time
+* Expensive RAID controllers are unnecessary
+
+LXC with ZFS, just like the Btrfs, due to the COW, the benefit here is you can quickly clone your containers without taking up any extra space.
+But due to licensing issues ZFS is not in the mainline kernel so users are on their own.
 
 ### LVM
 Logical Volume Management utilizes the kernel's device-mapper feature to provide a system of partitions independent of underlying disk layout.
