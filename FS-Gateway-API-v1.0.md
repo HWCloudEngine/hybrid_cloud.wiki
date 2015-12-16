@@ -1,4 +1,10 @@
 # FS Gateway API v1.0
+This page lists the FS Gateway API operations in the following order:
+* [[Users|FS-Gateway-API-v1.0#users]]
+* [[Project Association|FS-Gateway-API-v1.0#project-association]]
+* [[Flavor Association|FS-Gateway-API-v1.0#flavor-association]]
+* [[Image aSsociation|FS-Gateway-API-v1.0#image-association]]
+
 ##Users
 	
 ###GET           _/v1.0/users_            **List users**
