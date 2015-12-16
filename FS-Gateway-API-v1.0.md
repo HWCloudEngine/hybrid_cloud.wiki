@@ -340,7 +340,7 @@ Response body:
 
 Normal response codes: 200
 
-Error response codes:  In Use(409), Not Found(404)
+Error response codes:  Not Found(404)
 
 ####Request parameters
 |Parameter|Style|Type|Description|
@@ -508,7 +508,7 @@ Response body:
 
 Normal response codes: 200
 
-Error response codes:  In Use(409), Not Found(404)
+Error response codes:  Not Found(404)
 
 ####Request parameters
 |Parameter|Style|Type|Description|
@@ -676,7 +676,7 @@ Response body:
 
 Normal response codes: 200
 
-Error response codes:  In Use(409), Not Found(404)
+Error response codes:  Not Found(404)
 
 ####Request parameters
 |Parameter|Style|Type|Description|
