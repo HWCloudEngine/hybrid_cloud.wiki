@@ -44,6 +44,7 @@ Advantages:
 Shortages:
 * Difficult to create the image of the container: We need copy the rootfs of the container as the image.
 * Difficult to create the snapshot: The agents can not store the local status, otherwise the new volume created by the snapshot will bring the mess.
+* Poor reliability: Applications maybe impact the agents when applications cost more resources at the exception time.
 
 **Solution 2: Create an independent volume as the sys-volume of the container**
 
