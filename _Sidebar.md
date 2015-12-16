@@ -8,6 +8,7 @@
 - Solutions Analyse
  - [[LXC Solution Analyse | LXC Solution Analyse]]
  - [[Agent Model Analyse | Agent Model Analyse]]
+ - [[Hybrid Cloud Networking Analyse | Hybrid Cloud Networking Analyse]]
 - API Reference
  - [[Migration accross clouds | Migration accross clouds]]
  - [[FS Gateway API v1.0 | FS Gateway API v1.0]]
