@@ -10,7 +10,7 @@ There are some challenges of the agents running in the VM using MQ as following:
 
 * Difficult to decouple with the cloud: Agents running in the container need some configuations, but each cloud maybe can't offer the same way to transport the configuations. For example, in AWS we used metadata to transport the configuations, but vCloud can't offer the service, and we need transport it using ISO.
 
-# Solution Analysis
+# Messages Analysis
 
 We can change the model of the agents running in the container, and we will change the model of "agents push the messages to the server" to the model "the server pull the data through the Restful API offered by the agents". So that we can solve the above three chanleges.
 
