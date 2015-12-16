@@ -116,9 +116,9 @@ If there are 10,000 VMs which have two virtual nics, 1000 tenants which have 2 v
  
    Server Status(Service Status): 10,000 * 60s/60s * 1KB = 10MB
 
-   Port Status: 10,000 * 2 * 60s/120s * 1KB = 10MB
+   `Port Status: 10,000 * 2 * 60s/120s * 1KB = 10MB`
 
-   vRouter Status: 1000 * 2 * 60s/120s * 1KB = 1MB
+   `vRouter Status: 1000 * 2 * 60s/120s * 1KB = 1MB`
 
 If we just get the changed status, the flow maybe just be the half.
 
