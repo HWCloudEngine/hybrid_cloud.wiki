@@ -1,7 +1,7 @@
 # CMS(Cloud Manager Service) API v1.0
 This page lists the CMS API operations in the following order:
-* [[Clouds|Cloud-Manager-Service-API-v1.0#Clouds]]
-* [[Users|Cloud-Manager-Service-API-v1.0#Users]]
+* [[Clouds|Cloud-Manager-Service-API-v1.0#clouds]]
+* [[Users|Cloud-Manager-Service-API-v1.0#users]]
 * [[Project Association|Cloud-Manager-Service-API-v1.0#project-association]]
 * [[Flavor Association|Cloud-Manager-Service-API-v1.0#flavor-association]]
 * [[Image Association|Cloud-Manager-Service-API-v1.0#image-association]]
