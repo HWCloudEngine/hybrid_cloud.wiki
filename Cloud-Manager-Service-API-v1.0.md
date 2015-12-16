@@ -69,7 +69,7 @@ Response body:
             }, 
             { 
               "id": uuid,
-              "availability_zone"": string,
+              "availability_zone": string,
               "region": string,
               "cloud_type": "OpenStack",
               "cloud_info": {
@@ -98,7 +98,7 @@ Request body:
 >
     {
         "cloud": {
-            "availability_zone"": string,
+            "availability_zone": string,
             "region": string,
             "cloud_type": "OpenStack",
             "cloud_info": {
@@ -121,7 +121,7 @@ Response body:
     {
         "cloud": {
             "id": uuid,
-            "availability_zone"": string,
+            "availability_zone": string,
             "region": string,
             "cloud_type": "OpenStack",
             "cloud_info": {
