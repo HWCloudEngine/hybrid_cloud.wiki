@@ -133,6 +133,30 @@ Totally, the flow per minute will be:
 It means, each 10,000 VMs will cost < 50MB flow per minute.
 
 ## Suggested Solution
+### Networking connective
+
+Three are four solutions:
+
+* via public IP:
+
+Each VM has one public IP, the control command and the data getting via public IP to access the agents with the security group setting.
+
+* via EIP: 
+
+When accessing the service of agents, we allocate one EIP to associate with the VM.
+
+* via VPN: 
+
+Set up the VPN tunnel between OpenStack controllers and VMs. Notice, we need not set up between all nodes, just between the OpenStack controllers and VMs managed by controllers.
+
+* via DNAT
+
+Using DNAT to map the VMs' https service with the same IP and the different port.
+
+**Suggestions:**
+
+We suggest using VPN solution. 
+
 ### Control Message
 
 **About Sync Messages**
