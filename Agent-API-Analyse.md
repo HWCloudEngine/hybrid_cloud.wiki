@@ -126,11 +126,11 @@ the flow of resources reports per minute will be:
 
     Resources report: 10,000 * (1 + 2) * 60s/60s * 1KB = 30MB
 
-Totally, the flow will be:
+Totally, the flow per minute will be:
 
     status report: < 20MB + resources report: 30MB = 50MB
 
-It means, each 10,000 VMs will cost < 50MB flow.
+It means, each 10,000 VMs will cost < 50MB flow per minute.
 
 ## Suggested Solution
 ### Control Message
