@@ -130,6 +130,7 @@ Error response codes:  Conflict(409), Not Found(404)
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
 |user_id|URI|capi:uuid|The user ID.
+|user|plain|xsd:dict|The user object.
 |name(Optional)|plain|xsd:string|The user name.
 |password(Optional)|plain|xsd:string|The user password.
 |region(Optional)|plain|xsd:string|The region name the user belongs to.
@@ -147,7 +148,9 @@ Error response codes:  Conflict(409), Not Found(404)
 Request body:
 >
     {
-         "password": "test123456"
+        "user": {
+           "password": "test123456"
+        }
     }
 
 Response body:
@@ -201,7 +204,7 @@ Response body:
 			   "region": "az01.authgateway--fusionsphere",
 			   "project": "d30518514fa246f48d3cf57db4d2c593", 
 			   "id": "1e258859-f54d-572c-b39b-8c6b85d2ebc4"
-			   "userid": "786d4723-9a49-4f77-ba63-c0814f19b8f8",
+			   "userid": "786d4723-9a49-4f77-ba63-c0814f19b8f8"
            },
 		   {
 			   "hproject": "b04bb77b34a84e4499718e81a31af646",
@@ -245,7 +248,7 @@ Request body:
 			   "hproject": "d39518514fa246f48d3cf57db4d2c593",
 			   "region": "az01.authgateway--fusionsphere",
 			   "project": "d30518514fa246f48d3cf57db4d2c593", 
-			   "userid": "786d4723-9a49-4f77-ba63-c0814f19b8f8",
+			   "userid": "786d4723-9a49-4f77-ba63-c0814f19b8f8"
         }
     }
 
@@ -257,7 +260,7 @@ Response body:
 			   "region": "az01.authgateway--fusionsphere",
 			   "project": "d30518514fa246f48d3cf57db4d2c593", 
 			   "userid": "786d4723-9a49-4f77-ba63-c0814f19b8f8",
-			   "id": "75607e38-f14e-43f1-976f-84f7cd54205a",
+			   "id": "75607e38-f14e-43f1-976f-84f7cd54205a"
         }
     }
 	
@@ -306,6 +309,7 @@ Error response codes:  Conflict(409), Not Found(404)
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
 |association_id|URI|capi:uuid|The project association ID.
+|association|plain|xsd:dict|A association object.
 |hproject(Optional)|plain|xsd:string|The hybrid project.
 |project(Optional)|plain|xsd:string|The project.
 |region(Optional)|plain|xsd:string|The region name that the project belongs to.
@@ -324,10 +328,12 @@ Error response codes:  Conflict(409), Not Found(404)
 Request body:
 >
     {
-         "hproject": "b04bb77b34a84e4499718e81a31af646",
-         "project": "b9340111eae24f36918dd1883c8cb54f",
-         "region": "az01.authgateway--fusionsphere",
-         "userid": "786d4723-9a49-4f77-ba63-c0814f19b8f8"
+        "association": {
+           "hproject": "b04bb77b34a84e4499718e81a31af646",
+           "project": "b9340111eae24f36918dd1883c8cb54f",
+           "region": "az01.authgateway--fusionsphere",
+           "userid": "786d4723-9a49-4f77-ba63-c0814f19b8f8"
+        }
     }
 
 Response body:
@@ -386,7 +392,7 @@ Response body:
 			   "hflavor": "1",
 			   "id": "65d8644c-cd81-4e72-ae0b-22df702e7dea",
 			   "flavor": "1",
-			   "region": "az01.authgateway--fusionsphere",
+			   "region": "az01.authgateway--fusionsphere"
 		   },
 		]
     }
@@ -420,7 +426,7 @@ Request body:
         "association": {
 			   "hflavor": "1",
 			   "region": "az01.authgateway--fusionsphere",
-			   "flavor": "2", 
+			   "flavor": "2" 
         }
     }
 
@@ -431,7 +437,7 @@ Response body:
 			   "hflavor": "1",
 			   "region": "az01.authgateway--fusionsphere",
 			   "flavor": "2", 
-			   "id": "d8b0fcd1-0938-4fd8-a5b5-8adbdbf769bc",
+			   "id": "d8b0fcd1-0938-4fd8-a5b5-8adbdbf769bc"
         }
     }
 	
@@ -463,7 +469,7 @@ Response body:
            "hflavor": "1",
            "id": "d8b0fcd1-0938-4fd8-a5b5-8adbdbf769bc",
            "flavor": "1",
-           "region": "az01.authgateway--fusionsphere",
+           "region": "az01.authgateway--fusionsphere"
         }
     }
 
@@ -478,6 +484,7 @@ Error response codes:  Conflict(409), Not Found(404)
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
 |association_id|URI|capi:uuid|The flavor association ID.
+|association|plain|xsd:dict|A association object.
 |hflavor(Optional)|plain|xsd:string|The hybrid flavor.
 |flavor(Optional)|plain|xsd:string|The flavor.
 |region(Optional)|plain|xsd:string|The region name that the flavor belongs to.
@@ -494,9 +501,11 @@ Error response codes:  Conflict(409), Not Found(404)
 Request body:
 >
     {
-         "hflavor": "1",
-         "flavor": "2",
-         "region": "az01.authgateway--fusionsphere",
+        "association": {
+           "hflavor": "1",
+           "flavor": "2",
+           "region": "az01.authgateway--fusionsphere"
+        }
     }
 
 Response body:
@@ -554,7 +563,7 @@ Response body:
 			   "himage": "3dbda3da-6dcf-47a8-b2ea-8f15843af97d"
 			   "id": "75607e38-f14e-43f1-976f-84f7cd54205a",
 			   "image": "e32db476-b918-4c00-a10c-ec73cde6b356"
-			   "region": "az01.authgateway--fusionsphere",
+			   "region": "az01.authgateway--fusionsphere"
 		   },
 		]
     }
@@ -599,7 +608,7 @@ Response body:
 			   "himage": "bbe586a4-aa4b-4721-b334-b6a806616473"
 			   "region": "az01.authgateway--fusionsphere",
 			   "image": "e32db476-b918-4c00-a10c-ec73cde6b356"
-			   "id": "75607e38-f14e-43f1-976f-84f7cd54205a",
+			   "id": "75607e38-f14e-43f1-976f-84f7cd54205a"
         }
     }
 	
@@ -631,7 +640,7 @@ Response body:
            "himage": "bbe586a4-aa4b-4721-b334-b6a806616473"
            "id": "75607e38-f14e-43f1-976f-84f7cd54205a",
            "image": "e32db476-b918-4c00-a10c-ec73cde6b356"
-           "region": "az01.authgateway--fusionsphere",
+           "region": "az01.authgateway--fusionsphere"
         }
     }
 
@@ -646,6 +655,7 @@ Error response codes:  Conflict(409), Not Found(404)
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
 |association_id|URI|capi:uuid|The image association ID.
+|association|plain|xsd:dict|A association object.
 |himage(Optional)|plain|xsd:string|The hybrid image.
 |image(Optional)|plain|xsd:string|The image.
 |region(Optional)|plain|xsd:string|The region name that the image belongs to.
@@ -662,9 +672,10 @@ Error response codes:  Conflict(409), Not Found(404)
 Request body:
 >
     {
-         "himage": "bbe586a4-aa4b-4721-b334-b6a806616473"
-         "image": "e32db476-b918-4c00-a10c-ec73cde6b356"
-         "region": "az01.authgateway--fusionsphere",
+        "association": {
+           "himage": "bbe586a4-aa4b-4721-b334-b6a806616473"
+           "region": "az01.authgateway--fusionsphere"
+        }
     }
 
 Response body:
