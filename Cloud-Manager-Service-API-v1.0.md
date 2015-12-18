@@ -1,4 +1,3 @@
-# CMS API v1.0
 # CMS(Cloud Manager Service) API v1.0
 This page lists the CMS API operations in the following order:
 * [[Clouds|Cloud-Manager-Service-API-v1.0#clouds]]
