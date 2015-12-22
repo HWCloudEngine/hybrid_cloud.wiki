@@ -29,7 +29,7 @@ Cascading OpenStack, AZ01, AZ11 use one layer 2 physical network as the Tunnel p
 
 ## External Plane
 
-The External plane just exists in the cascading OpenStack, and the External plane shares the physical network(the same VLAN) with the API plane. 
+The External plane just exists in the cascading OpenStack, and we just create only one External plane. Now the External plane shares the physical network(the same VLAN) with the API plane. 
 
 # The Networking Analysis
 
