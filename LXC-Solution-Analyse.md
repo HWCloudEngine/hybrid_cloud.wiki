@@ -253,7 +253,8 @@ LXD's Restful APIs as following:
 
 # The analysis about jeVM(vmWare)
 
-**TO BE DONE**
+The container wrapper is something VMware has dubbed "jeVM", for "just enough virtual machine". We have not found other more informations about that, just the introduction in brief:
+> The container wrapper is something VMware has dubbed “jeVM,” for “just enough virtual machine.” Not only does jeVM wrap itself around the container component, but it also isolates that component unto itself. New versions of vSphere will actually serve as the Linux kernel and as the Docker engine, for the benefit of vSphere containers. These resources will become available within a resource pool inside the vCenter monitoring portal, as "Virtual Container Host". The jeVM wrapper will include the new version of Photon OS, which effectively "knows" it’s being run within vSphere. It’s Photon OS that serves as the vSphere container’s link with vSphere.
 
 # The LXC solution that we suggest
 
