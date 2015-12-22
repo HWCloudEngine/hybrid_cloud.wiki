@@ -7,7 +7,7 @@ There are six types of logical network plan in our system.
 |Base|It is used to the system components' connecting.|Y|No
 |API|It is used to call the cascaded/cascading OpenStack's APIs.|Y|Yes. It can share the physical network with External or OM.
 |Tunnel(Data)|It is used as the VxLan tunnel.|Y|No
-|External|It is used as the tenants' external network.|Y|It can share the physical network with API or OM.
+|External|It is used as the tenants' external network.|Y|Yes. It can share the physical network with API or OM.
 |OM|It is used to maintain the system.|N|Yes. It can share the physical network with External or API.
 |Storage|It is used to connect the storage devices or software distributed storage system.|N|No
 
