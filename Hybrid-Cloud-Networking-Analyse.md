@@ -1,6 +1,6 @@
-# The Logical Network Plane in Hybrid Cloud
+# The Logical Network Planes in Hybrid Cloud
 
-There are six types of logical network plan in our system.
+There are six types of logical network planes in our system.
 
 |Type|Function|Is used in the hybrid-cloud technical project?|Can it share the physical network with the same VLAN?|
 |:--|:--|:--|:--|:--
@@ -13,4 +13,24 @@ There are six types of logical network plan in our system.
 
 # Current Version's Networking introduction
 
+Now in our hybrid-technical project, we deploy the cascading OpenStack in the physical server.
+
+## Base Plane
+
+Cascading OpenStack, AZ01(private OpenStack cloud), AZ11(cascaded OpenStack in vCloud), AZ31(cascaded OpenStack in AWS) has the independent and different Base plane.
+
+## API Plane
+
+Cascading OpenStack, AZ01, AZ11 use one layer 2 physical network as the API plane, and they communicate with AZ31 through one VPN gateway VM running in vCenter.
+
+## Tunnel Plane
+
+Cascading OpenStack, AZ01, AZ11 use one layer 2 physical network as the Tunnel plane, and they communicate with AZ31 through one VPN gateway VM running in vCenter. And the VPN gateway VM for API plane and Tunnel plane is just the same one.
+
+## External Plane
+
+The External plane just exists in the cascading OpenStack, and the External plane shares the physical network(the same VLAN) with the API plane. 
+
 # The Networking Analysis
+
+## The New Demands from The New Deplyment Solution and The Independent External Network Solution
