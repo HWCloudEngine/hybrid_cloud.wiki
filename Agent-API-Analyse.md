@@ -167,6 +167,10 @@ Using "PUT/POST/DELETE + GET" to implement the sync control messages.
 
 Using "PUT/POST/DELETE" to implement the async control messages.
 
+**About the OVS control**
+
+In fact, we can use openflow to control the OVS instead of the Restful APIs.
+
 ### Status & Resources Report Message
 
 Status and resources report is the most largest flow. We can use the "Server -> Agent -> Client" model to implemet a framework to collect the status. OpenStack drivers will be the server. Each VM will be deployed the "Agent/Client". Each period, "Server" will collect the status of each dozens of VMs in bulk, and "Server" will send a list to any one of the batch, the one will the "Agent", and it will collect all status of VMs in the list then response to the "Server".
