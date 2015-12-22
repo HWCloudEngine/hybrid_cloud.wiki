@@ -2,7 +2,7 @@
 
 There are six types of logical network plan in our system.
 
-|Type|Function|Is used in hybrid-cloud?|Can it share the physical network with the same VLAN?|
+|Type|Function|Is used in the hybrid-cloud technical project?|Can it share the physical network with the same VLAN?|
 |:--|:--|:--|:--|:--
 |Base|It is used to the system components' connecting. There is only one Base plane in the system.|Y|No
 |API|It is used to call the cascaded/cascading OpenStack's APIs. There is only one API plane in the system.|Y|Yes. It can share the physical network with External or OM.
