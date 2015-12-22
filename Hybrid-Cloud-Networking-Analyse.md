@@ -17,7 +17,7 @@ Now in our hybrid-technical project, we deploy the cascading OpenStack in the ph
 
 ## Base Plane
 
-Cascading OpenStack, AZ01(private OpenStack cloud), AZ11(cascaded OpenStack in vCloud), AZ31(cascaded OpenStack in AWS) has the independent and different Base plane.
+Cascading OpenStack, AZ01(private OpenStack cloud), AZ11(cascaded OpenStack in vCenter), AZ31(cascaded OpenStack in AWS) has the independent and different Base plane.
 
 ## API Plane
 
