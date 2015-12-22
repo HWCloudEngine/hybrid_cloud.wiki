@@ -252,8 +252,9 @@ LXD's Restful APIs as following:
         /1.0/profiles/<name>
 
 These Restful APIs support simple operation of the container and image, does not support lxc-device command or container-config modify, to support OpenStack API, we need more other operations:
+
 |OpenStack API|Sub API|More operation|
-|:--|:--|:--|:--|:--
+|:--|:--|:--|:--
 |Create Server|from volume|Modify the config to support volume auto discovery
 ||with multi-port|Modify the config to support multi-port or directly add port to namespace
 |Start Server||Start Sever + lxc-start
