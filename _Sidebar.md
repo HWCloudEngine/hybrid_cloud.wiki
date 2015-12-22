@@ -9,6 +9,7 @@
  - [[LXC Solution Analyse | LXC Solution Analyse]]
  - [[Agent API Analyse | Agent API Analyse]]
  - [[Hybrid Cloud Networking Analyse | Hybrid Cloud Networking Analyse]]
+ - [[Hybrid Cloud As a Service Portal | Hybrid Cloud As a Service Portal Analyse]]
 - API Reference
  - [[Migration accross clouds | Migration accross clouds]]
  - [[FS Gateway API v1.0 | FS Gateway API v1.0]]
