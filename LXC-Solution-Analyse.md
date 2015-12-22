@@ -251,6 +251,31 @@ LXD's Restful APIs as following:
 
         /1.0/profiles/<name>
 
+|OpenStack API|Sub API|Support|Solution|
+|:--|:--|:--|:--|:--
+|Create Server|from Image|Y|Create VM + lxc-create
+||from volume|Y|Create + Attach Volume to Server + lxc-create
+||with multi-volume|Y|Create + Attach Volume to Server + lxc-create
+||with multi-port|Y|Create + Attach Port to Server + lxc-create
+||with fixed IP|Y|depend on the overlay network
+||DHCP|Y|depend on the overlay network
+||Security Group|Y|depend on the overlay network
+|Delete Server|Terminate Volumes|Y|Delete Server
+||Not Terminate Volumes|Y|Delete Server
+|Start Server||Y|Start Sever + lxc-start
+|Stop Server||Y|lxc-stop + Stop Server
+|Pause ||Y|lxc-freeze
+|Restart Server||Y|lxc-stop + Retart Server + lxc-start
+|Resize||Y|Create New Server + Data Copy + Delete Old Server
+|Attach Volume||Y|Attach Volume
+|Detach Volume||Y|Detach Volume
+|Attach Port||Y|OVS/BR command + modify lxc configuation
+|Detach Port||Y|OVS/BR command + modify lxc configuation
+|Create Image|Create from Image|Y|lxc-stop + copy rootfs
+||Create from Volume|Y|lxc-stop + Create Image
+|MetaData||Y|depend on the overlay network
+|Keypair||Y|depend on the overlay network
+
 # The analysis about jeVM(vmWare)
 
 The container wrapper is something VMware has dubbed "jeVM", for "just enough virtual machine". We have not found other more informations about that, just the introduction in brief:
