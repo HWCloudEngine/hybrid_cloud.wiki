@@ -255,13 +255,14 @@ These Restful APIs support simple operation of the container and image, does not
 
 |OpenStack API|Sub API|More operation|
 |:--|:--|:--|:--
-|Create Server|from volume|Modify the config to support volume auto discovery
-||with multi-port|Modify the config to support multi-port or directly add port to namespace
-|Start Server||Start Sever + lxc-start
+|Create Server|from volume|modify lxc configuation to support volume auto discovery
+||with multi-port|modify lxc configuation to support multi-port or directly add port to namespace
 |Attach Volume||Modify the config to support volume discovery
 |Attach Port||OVS/BR command + modify lxc configuation
 |Detach Port||OVS/BR command + modify lxc configuation
 |Create Image|Create from Image|modify lxc configuration + copy rootfs
+
+On the other hand, LXD is still under very active development, its REST API isn't stable yet. So 
 
 # The analysis about jeVM(vmWare)
 
