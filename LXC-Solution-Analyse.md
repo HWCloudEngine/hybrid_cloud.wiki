@@ -262,7 +262,7 @@ These Restful APIs support simple operation of the container and image, does not
 |Detach Port||OVS/BR command + modify lxc configuation
 |Create Image|Create from Image|modify lxc configuration + copy rootfs
 
-On the other hand, LXD is still under very active development, its REST API isn't stable yet. So 
+On the other hand, LXD is still under development, its REST API isn't stable yet, so LXD does not meet our all needs.
 
 # The analysis about jeVM(vmWare)
 
