@@ -78,3 +78,14 @@ There are two cases:
 ![CASE2](http://d3.freep.cn/3tb_151223164048bdlf558034.png)
 
 _Notice: Maybe the External plane and API plane are seprate in private clouds, so VPN gateway will have 3 vnics at this time._
+
+### Cascaded OpenStacks' Communications between Each Other
+
+There are two cases, too:
+
+* One is that API and Data plane of each private cloud is connective in layer 3. It means that the API and Data direct network which are connective with other private clouds can be offered in vCloud. This time the private clouds will be connective with doing nothing.
+
+![3](http://d3.freep.cn/3tb_151223171549ltah558034.png)
+
+* The other one is that API and Data plane of each private cloud need connect using VPN.
+
