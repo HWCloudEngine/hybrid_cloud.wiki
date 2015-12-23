@@ -35,4 +35,30 @@ The External plane just exists in the cascading OpenStack, and we just create on
 
 # The Networking Analysis
 
-## The New Demands from The New Deplyment Solution and The Independent External Network Solution
+## Why need we modify the networking?
+
+There are some reasons why we need modify the networking as following:
+
+* Cascading OpenStack will be deployed in the public cloud instead of the servers in a DC.
+
+* OpenStack private cloud and vCloud private cloud maybe exist before using hybrid cloud, so, first maybe OpenStack private cloud is not in the same DC with the vCloud private cloud, they can't share the VPN gateway, or the communications between them need via VPN; the second maybe the External plane can't share the physical network with API plane.
+
+* If we add L2-gateway component, the Data plane will not need connect with each OpenStack's Data plane in layer 3.
+
+* DR function has not been added in the networking.
+
+Now, we will give the networking of the hybrid cloud, and we will observe the following rules:
+
+* **When the networking can be controlled by ourselves, we will give just one solution which is the most reasonable and uses the least resources.** For example, cascading OpenStack will be deployed in public cloud, so we can control the networking.
+
+* **We will try not to modify the networking which can't be controlled by ourselves, and we will give the corresponding solution according to each existing case.**
+
+## Networking Design of Cascading OpenStack
+
+In fact, there are no differences between cascading OpenStack deployed in the servers and in public cloud. Because the networking can be controlled by ourselves.
+Offcause, it is the best way to seprate the API plane and the External plane to avoid interacting each other. But we just use the External plane in some demo shows, and the more money will cost when we seprate the two plane. So we will keep the networking design in cascading OpenStack without l2-gateway. (We will give the networking design in a seprate section.)
+
+![CASCADINGOPENSTACK_NETWORKING_DESIGN_WITHOUT_L2GATEWAY](http://d3.freep.cn/3tb_151223154945c0y8558034.png)
+
+## Networking Design of Private Cloud
+
