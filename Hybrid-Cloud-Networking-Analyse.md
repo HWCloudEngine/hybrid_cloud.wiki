@@ -43,6 +43,8 @@ There are some reasons why we need modify the networking as following:
 
 * OpenStack private cloud and vCloud private cloud maybe exist before using hybrid cloud, so, first maybe OpenStack private cloud is not in the same DC with the vCloud private cloud, they can't share the VPN gateway, or the communications between them need via VPN; the second maybe the External plane can't share the physical network with API plane.
 
+* We will deploy the cascaded OpenStack for vCloud private cloud in vCloud instead of vCenter.
+
 * If we add L2-gateway component, the Data plane will not need connect with each OpenStack's Data plane in layer 3.
 
 * DR function has not been added in the networking.
@@ -56,9 +58,18 @@ Now, we will give the networking of the hybrid cloud, and we will observe the fo
 ## Networking Design of Cascading OpenStack
 
 In fact, there are no differences between cascading OpenStack deployed in the servers and in public cloud. Because the networking can be controlled by ourselves.
-Offcause, it is the best way to seprate the API plane and the External plane to avoid interacting each other. But we just use the External plane in some demo shows, and the more money will cost when we seprate the two plane. So we will keep the networking design in cascading OpenStack without l2-gateway. (We will give the networking design in a seprate section.)
+Offcause, it is the best way to seprate the API plane and the External plane to avoid interacting each other. But we just use the External plane in some demo shows, and the more money will cost when we seprate the two plane. So we will keep the networking design in cascading OpenStack without l2-gateway. (We will give the networking design of l2-gateway in a seprate section.)
 
 ![CASCADINGOPENSTACK_NETWORKING_DESIGN_WITHOUT_L2GATEWAY](http://d3.freep.cn/3tb_151223154945c0y8558034.png)
 
 ## Networking Design of Private Cloud
 
+### Cascaded OpenStacks' Communications with Cascading OpenStack
+
+There are two cases:
+
+*  One is all private clouds are not in the same one DC, and the private clouds can not share one VPN gateway, they need use the seprate VPN gateway belonged to themselves.
+
+![CASCADEDOPENSTACK_COMMUNICATE_WITH_CASCADINGOPENSTACK](http://d2.freep.cn/3tb_151223163204jhl5558034.png)
+
+_Notice: Maybe the External plane and API plane are seprate in private clouds, so VPN gateway will have 3 vnics at this time._
