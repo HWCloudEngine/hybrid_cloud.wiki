@@ -81,11 +81,18 @@ _Notice: Maybe the External plane and API plane are seprate in private clouds, s
 
 ### Cascaded OpenStacks' Communications between Each Other
 
-There are two cases, too:
+There are three cases, too:
 
-* One is that API and Data plane of each private cloud is connective in layer 3. It means that the API and Data direct network which are connective with other private clouds can be offered in vCloud. This time the private clouds will be connective with doing nothing.
+* One is that API and Data plane of each private cloud is connective in layer 2. This time the private clouds will be connective with doing nothing, and in vCloud the API/Data plane network should be the direct network. 
+
+![4](http://d2.freep.cn/3tb_151223173936k92b558034.png)
+
+* The second one is that API and Data plane of each private cloud is connective in layer 3. This time we need use vCloud Edge component to avaoid modifying the route rules in each VM.
 
 ![3](http://d3.freep.cn/3tb_151223171549ltah558034.png)
 
 * The other one is that API and Data plane of each private cloud need connect using VPN.
 
+![5](http://d2.freep.cn/3tb_151223171550kb1n558034.png)
+
+_Notice: Big layer 2 accross clouds need Data plane connecting with the one in other clouds, and migrationg & DR need API plane connecting with the one in other clouds. _
