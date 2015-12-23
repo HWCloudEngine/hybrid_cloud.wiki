@@ -68,8 +68,13 @@ Offcause, it is the best way to seprate the API plane and the External plane to 
 
 There are two cases:
 
-*  One is all private clouds are not in the same one DC, and the private clouds can not share one VPN gateway, they need use the seprate VPN gateway belonged to themselves.
+*  One is that all private clouds are not in the same one DC, and the private clouds can not share one VPN gateway, they need use the seprate VPN gateway belonged to themselves.
 
 ![CASCADEDOPENSTACK_COMMUNICATE_WITH_CASCADINGOPENSTACK](http://d2.freep.cn/3tb_151223163204jhl5558034.png)
+
+* The other one is that private clouds can share one VPN gateway. Offcause we can use the VPN function of OpenStack or vCloud, now we just give the networking design of the seprate VPN gateway, and it will be easy to chage when we use the VPN function of the private clouds.
+
+![CASE1](http://d3.freep.cn/3tb_15122316404718iq558034.png)
+![CASE2](http://d3.freep.cn/3tb_151223164048bdlf558034.png)
 
 _Notice: Maybe the External plane and API plane are seprate in private clouds, so VPN gateway will have 3 vnics at this time._
