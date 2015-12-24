@@ -26,6 +26,6 @@
 - API Reference
  - [[Migration accross clouds | Migration accross clouds]]
  - [[FS Gateway API v1.0 | FS Gateway API v1.0]]
- - [[Cloud Manager Service API v1.0 |Cloud Manager Service API v1.0]]
+ - [[Cloud Management Service (CMS) API v1.0 |Cloud Management Service (CMS) API v1.0]]
 - Testing Report
  - [[CI Test Report | CI Test Report]]
