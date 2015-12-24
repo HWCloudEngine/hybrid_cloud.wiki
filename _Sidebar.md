@@ -5,13 +5,14 @@
  - [[Weekly Meeting (2015.11.24)| 2015.11.24 Weekly Meeting]]
  - [[Weekly Meeting (2015.11.16~17)| 2015.11.16~17]]
  - [[Weekly Meeting (2015.11.4)| 2015.11.4]]
-- Solutions Analyse
+- Alternative Analyse
  - [[LXC Solution Analyse | LXC Solution Analyse]]
  - [[Agent API Analyse | Agent API Analyse]]
  - [[Hybrid Cloud Networking Analyse | Hybrid Cloud Networking Analyse]]
  - [[Hybrid Cloud As a Service Portal | Hybrid Cloud As a Service Portal Analyse]]
  - [[How to add OpenStack private cloud | How to add OpenStack private cloud]]
  - [[How to add vCloud private cloud | How to add vCloud private cloud]]
+- Solution Design
 - API Reference
  - [[Migration accross clouds | Migration accross clouds]]
  - [[FS Gateway API v1.0 | FS Gateway API v1.0]]
