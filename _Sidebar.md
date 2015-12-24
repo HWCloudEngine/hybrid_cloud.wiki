@@ -1,5 +1,6 @@
 - [[Home | Home]]
-- [[Hybrid Cloud Features | Hybrid Cloud Supported Features]]
+- Features and Roadmaps
+ - [[Hybrid Cloud Features | Hybrid Cloud Supported Features]]
 - Meeting Minutes
  - [[Weekly Meeting (2015.12.01) | Weekly Meeting(2015.12.01)]]
  - [[Weekly Meeting (2015.11.24)| 2015.11.24 Weekly Meeting]]
@@ -17,3 +18,4 @@
  - [[Migration accross clouds | Migration accross clouds]]
  - [[FS Gateway API v1.0 | FS Gateway API v1.0]]
  - [[Cloud Manager Service API v1.0 |Cloud Manager Service API v1.0]]
+- Testing Report
