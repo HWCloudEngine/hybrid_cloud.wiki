@@ -14,8 +14,18 @@
  - [[How to add OpenStack private cloud | How to add OpenStack private cloud]]
  - [[How to add vCloud private cloud | How to add vCloud private cloud]]
 - Solution Design
+ - [[AWS Jacket | AWS Jacket]]
+ - [[vCloud Jacket | vCloud Jacket]]
+ - [[FS Gateway | FS Gateway]]
+ - [[HWS Gateway | HWS Gateway]]
+ - [[Cloud Scaling | Cloud Scaling]]
+ - [[Cloud Management Service (CMS) | Cloud Management Service (CMS)]]
+ - [[Independent External Network | Independent External Network]]
+ - [[V2V Service(Birdie) | V2V Service(Birdie)]]
+ - [[V2V Gateway | V2V Gateway]]
 - API Reference
  - [[Migration accross clouds | Migration accross clouds]]
  - [[FS Gateway API v1.0 | FS Gateway API v1.0]]
  - [[Cloud Manager Service API v1.0 |Cloud Manager Service API v1.0]]
 - Testing Report
+ - [[CI Test Report | CI Test Report]]
