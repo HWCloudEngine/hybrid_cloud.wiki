@@ -95,4 +95,4 @@ There are three cases, too:
 
 ![5](http://d2.freep.cn/3tb_151223171550kb1n558034.png)
 
-_Notice: Big layer 2 accross clouds need Data plane connecting with the one in other clouds, and migrationg & DR need API plane connecting with the one in other clouds. _
+_ Notice: Big layer 2 accross clouds need Data plane connecting with the one in other clouds, and migrationg & DR need API plane connecting with the one in other clouds. _
