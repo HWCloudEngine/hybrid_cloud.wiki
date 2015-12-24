@@ -1,10 +1,10 @@
 # Cloud Management Service (CMS) API v1.0
 This page lists the CMS API operations in the following order:
-* [[Clouds|Cloud-Manager-Service-API-v1.0#clouds]]
-* [[Users|Cloud-Manager-Service-API-v1.0#users]]
-* [[Project Association|Cloud-Manager-Service-API-v1.0#project-association]]
-* [[Flavor Association|Cloud-Manager-Service-API-v1.0#flavor-association]]
-* [[Image aSsociation|Cloud-Manager-Service-API-v1.0#image-association]]
+* [[Clouds|Cloud-Management-Service-(CMS)-API-v1.0#clouds]]
+* [[Users|Cloud-Management-Service-(CMS)-API-v1.0#users]]
+* [[Project Association|Cloud-Management-Service-(CMS)-API-v1.0#project-association]]
+* [[Flavor Association|Cloud-Management-Service-(CMS)-API-v1.0#flavor-association]]
+* [[Image aSsociation|Cloud-Management-Service-(CMS)-API-v1.0#image-association]]
 
 ##Clouds
 #### Parameters
@@ -1152,4 +1152,3 @@ Error response codes:  Not Found(404)
 |association_id|URI|capi:uuid|The id of the association.
 
 #### No Response parameters
-
