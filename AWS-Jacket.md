@@ -23,30 +23,30 @@
 # Feature Specifications
 
 ## Function
-|OpenStack API|Sub API|Support|Solution|
-|:--|:--|:--|:--|:--
-|Create Server|from Image|Y|Create VM + lxc-create
-||from volume|Y|Create + Attach Volume to Server + lxc-create
-||with multi-volume|Y|Create + Attach Volume to Server + lxc-create
-||with multi-port|Y|Create + Attach Port to Server + lxc-create
-||with fixed IP|Y|depend on the overlay network
-||DHCP|Y|depend on the overlay network
-||Security Group|Y|depend on the overlay network
-|Delete Server|Terminate Volumes|Y|Delete Server
-||Not Terminate Volumes|Y|Delete Server
-|Start Server||Y|Start Sever + lxc-start
-|Stop Server||Y|lxc-stop + Stop Server
-|Pause ||Y|lxc-freeze
-|Restart Server||Y|lxc-stop + Retart Server + lxc-start
-|Resize||Y|Create New Server + Data Copy + Delete Old Server
-|Attach Volume||Y|Attach Volume
-|Detach Volume||Y|Detach Volume
-|Attach Port||Y|OVS/BR command + modify lxc configuation
-|Detach Port||Y|OVS/BR command + modify lxc configuation
-|Create Image|Create from Image|Y|lxc-stop + copy rootfs
-||Create from Volume|Y|lxc-stop + Create Image
-|MetaData||Y|depend on the overlay network
-|Keypair||Y|depend on the overlay network
+|OpenStack API|Sub API|Support|
+|:--|:--|:--|:--
+|Create Server|from Image|Y
+||from volume|Y
+||with multi-volume|Y
+||with multi-port|Y
+||with fixed IP|Y
+||DHCP|Y
+||Security Group|Y
+|Delete Server|Terminate Volumes|Y
+||Not Terminate Volumes|Y
+|Start Server||Y
+|Stop Server||Y
+|Pause ||Y
+|Restart Server||Y
+|Resize||Y
+|Attach Volume||Y
+|Detach Volume||Y
+|Attach Port||Y
+|Detach Port||Y
+|Create Image|Create from Image|Y
+||Create from Volume|Y
+|MetaData||Y
+|Keypair||Y
 
 ## Performance
 In accordance with supporting at least 1000 vms, the installation and deployment of virtual machine specification as follows:
