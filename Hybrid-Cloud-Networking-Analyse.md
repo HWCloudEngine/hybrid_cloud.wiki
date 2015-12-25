@@ -58,13 +58,13 @@ Now, we will give the networking of the hybrid cloud, and we will observe the fo
 ## Networking Design of Cascading OpenStack
 
 In fact, there are no differences between cascading OpenStack deployed in the servers and in public cloud. Because the networking can be controlled by ourselves.
-Offcause, it is the best way to seprate the API plane and the External plane to avoid interacting each other. But we just use the External plane in some demo shows, and the more money will cost when we seprate the two plane. So we will keep the networking design in cascading OpenStack without l2-gateway. (We will give the networking design of l2-gateway in a seprate section.)
+Ofcause, it is the best way to seprate the API plane and the External plane to avoid interacting each other. But we just use the External plane in some demo shows, and the more money will cost when we seprate the two plane. So we will keep the networking design in cascading OpenStack without l2-gateway. (We will give the networking design of l2-gateway in a seprate section.)
 
 ![CASCADINGOPENSTACK_NETWORKING_DESIGN_WITHOUT_L2GATEWAY](http://d3.freep.cn/3tb_151223154945c0y8558034.png)
 
 ## Networking Design of Private Cloud
 
-### Cascaded OpenStacks' Communications with Cascading OpenStack
+### Cascaded OpenStacks' Communications with Cascading OpenStack Analysis
 
 There are two cases:
 
@@ -72,14 +72,14 @@ There are two cases:
 
 ![CASCADEDOPENSTACK_COMMUNICATE_WITH_CASCADINGOPENSTACK](http://d2.freep.cn/3tb_151223163204jhl5558034.png)
 
-* The other one is that private clouds can share one VPN gateway. Offcause we can use the VPN function of OpenStack or vCloud, now we just give the networking design of the seprate VPN gateway, and it will be easy to chage when we use the VPN function of the private clouds.
+* The other one is that private clouds can share one VPN gateway. Ofcause we can use the VPN function of OpenStack or vCloud, now we just give the networking design of the seprate VPN gateway, and it will be easy to chage when we use the VPN function of the private clouds.
 
 ![CASE1](http://d3.freep.cn/3tb_15122316404718iq558034.png)
 ![CASE2](http://d3.freep.cn/3tb_151223164048bdlf558034.png)
 
 _Notice: Maybe the External plane and API plane are seprate in private clouds, so VPN gateway will have 3 vnics at this time._
 
-### Cascaded OpenStacks' Communications between Each Other
+### Cascaded OpenStacks' Communications between Each Other Analysis
 
 There are three cases, too:
 
@@ -95,4 +95,35 @@ There are three cases, too:
 
 ![5](http://d2.freep.cn/3tb_151223171550kb1n558034.png)
 
-_ Notice: Big layer 2 accross clouds need Data plane connecting with the one in other clouds, and migrationg & DR need API plane connecting with the one in other clouds. _
+_Notice: Big layer 2 accross clouds need Data plane connecting with the one in other clouds, and migrationg & DR need API plane connecting with the one in other clouds._
+
+# Solution
+
+## External & API Plane in Cascaded OpenStack
+
+About the External & API plane in OpenStack private cloud, we need not modify the networking design of the existing OpenStack cloud.
+
+About the External & API plane in vCloud, it will have the best performance if the directly connected network is offered to the cascaded OpenStack VM. But in our demo, I suggest that the External and API network connect to one vCloud Edge, we set the route ruls in the vCloud Edge. And the API and External planes in cascaded OpenStack in vCloud can share one virtual network connectting to the vCloud Edge. This way, we can simplify the networking design.
+
+## VPN Gateway
+
+When vCloud cloud and OpenStack cloud are in the same DC and they can connect with each other in layer 3, it is the best to share the same VPN gateway. But we suggest that each cloud have the seprate VPN gateway to simplify the networking design. 
+
+![7](http://d3.freep.cn/3tb_151225152017ob8i558034.png)
+
+![8](http://d3.freep.cn/3tb_151225152018i3bq558034.png)
+
+## Communications between Private Clouds
+
+There are two cases, one case is that OpenStack cloud can communicate with vCloud in layer 3, the other one is not. 
+
+Case 1: we set the route rules in the vCloud Edge and vRouter in OpenStack to make the API & Data planes connective.
+
+Case 2: we make the API & Data planes connective via VPN gateway.
+
+# Suggestion Solution
+
+![9](http://d3.freep.cn/3tb_151225160502aqtt558034.png)
+
+
+### Case 2
