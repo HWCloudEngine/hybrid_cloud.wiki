@@ -2,11 +2,15 @@
 
 ## Layer 0
 
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-level-0.PNG)
+
 ### Modules Description
 Cloud Management Service (CMS) is the main project in the HybridCloud Orchestration program. It implements an orchestration engine to access multiple types of cloud, such as aws public cloud, Vmware private cloud, and Openstack cloud, to the HybridCloud system, and then, the HybridCloud system can mange the resource in the accessed cloud. Cloud Management Service provides standard Restful interface, but you can also use heat to call the private python interface to use it.
 ### Interfaces Description
 
 ## Layer 1
+
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-level-1.PNG)
 
 ### Modules Description
 **cms-api**
@@ -46,6 +50,10 @@ cms-object-manager map the object of the HybridCloud system to the object of ano
 # Object Design
 
 # Key Feature Design
+
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-add-aws-cloud.PNG)
+
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-delete-aws-cloud.PNG)
 
 # Feature Specifications
 
