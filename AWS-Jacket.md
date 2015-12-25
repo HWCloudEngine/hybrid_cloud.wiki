@@ -27,8 +27,12 @@
 ## Function
 
 ## Performance
-In accordance with the 1000 vm, the installation and deployment of virtual machine specification as follows:
+In accordance with supporting at least 1000 vms, the installation and deployment of virtual machine specification as follows:
 
 |Resource|Specification|
 |:--|:--
-|Create Server|from Image|
+|vCpu|20|
+|Memory|256G|
+|Disk|500G|
+|IOPS of the Disk|150|
+|Bandage of vNic|1G|
