@@ -9,7 +9,8 @@ Cloud Management Service (CMS) is the main project in the HybridCloud Orchestrat
 ## Layer 1
 
 ### Modules Description
-**cms-api
+**cms-api**
+
 The cms-api component provides a native ReST API that processes API requests by sending them to the cms-access-manager and cms-object-manager over RPC.
 **cms-access-manager**
 The cms-access-manager does the main work of installing the component, i.e., vpn, HybridCloud cascaded vm, over layer storage cluster in access cloud, and proxy service in local system, which are necessary to the HybridCloud system. The cms-access will then configure the HybridCloud system and the installed component.
