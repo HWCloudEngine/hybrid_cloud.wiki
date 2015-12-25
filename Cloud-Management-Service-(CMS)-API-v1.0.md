@@ -1,10 +1,13 @@
 # Cloud Management Service (CMS) API v1.0
 This page lists the CMS API operations in the following order:
-* [[Clouds|Cloud-Management-Service-(CMS)-API-v1.0#clouds]]
-* [[Users|Cloud-Management-Service-(CMS)-API-v1.0#users]]
-* [[Project Association|Cloud-Management-Service-(CMS)-API-v1.0#project-association]]
-* [[Flavor Association|Cloud-Management-Service-(CMS)-API-v1.0#flavor-association]]
-* [[Image aSsociation|Cloud-Management-Service-(CMS)-API-v1.0#image-association]]
+
+* [Clouds](#clouds)
+* [Users](#users)
+* [Project Association](#project-association)
+* [Flavor Association](#flavor-association)
+* [Image aSsociation](#image-association)
+
+
 
 ##Clouds
 #### Parameters
