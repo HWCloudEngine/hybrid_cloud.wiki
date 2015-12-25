@@ -53,4 +53,4 @@ In accordance with supporting at least 1000 vms, the installation and deployment
 |Memory|256G|
 |Disk|500G|
 |IOPS of the Disk|150|
-|Bandage of vNic|1G|
+|Bandwidth of vNic|1G|
