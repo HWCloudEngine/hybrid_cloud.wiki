@@ -4,8 +4,10 @@
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/aws-jacket.PNG)
 ### Modules Description
 - AWS-compute-driver:
- - 1
- - 2
+ - Abstracts the AWS provider cloud APIs and services through Apache libcloud, providing nova driver computing APIs.
+ - Plug_vif and unplug_vif for instance running in the AWS.
+- AWS-volume-driver:
+ - Abstracts the AWS provider cloud APIs and services through Apache libcloud, providing cinder volume APIs.
 
 ### Interfaces Description
 **ITF-NCI** : Fully compatible with standard openstack nova compute driver south plugin APIs
