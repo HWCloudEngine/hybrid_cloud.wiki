@@ -8,6 +8,8 @@
  - Plug_vif and unplug_vif for instance running in the AWS.
 - AWS-volume-driver:
  - Abstracts the AWS provider cloud APIs and services through Apache libcloud, providing cinder volume APIs.
+- Apache libcloud:
+ - Apache Libcloud is a Python library which can allows to manage different cloud resources through a unified and easy to use API.
 
 ### Interfaces Description
 **ITF-NCI** : Fully compatible with standard openstack nova compute driver south plugin APIs
