@@ -12,11 +12,11 @@
  - Apache Libcloud is a Python library which can allows to manage different cloud resources through a unified and easy to use API.
 
 ### Interfaces Description
-**ITF-NCI : ** Fully compatible with standard openstack nova compute driver south plugin APIs
+**ITF-NCI :** Fully compatible with standard openstack nova compute driver south plugin APIs
 
-**ITF-CBI : ** Fully compatible with standard openstack cinder volume driver south plugin APIs
+**ITF-CBI :** Fully compatible with standard openstack cinder volume driver south plugin APIs
 
-**ITF-AWI : ** Use Apache Libcloud unified interface call standard AWS provider APIs
+**ITF-AWI :** Use Apache Libcloud unified interface call standard AWS provider APIs
 
 # Key Feature Design
 
