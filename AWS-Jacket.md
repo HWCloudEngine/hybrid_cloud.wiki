@@ -38,13 +38,10 @@
 |Stop Server||Y
 |Pause ||Y
 |Restart Server||Y
-|Resize||Y
 |Attach Volume||Y
 |Detach Volume||Y
 |Attach Port||Y
 |Detach Port||Y
-|Create Image|Create from Image|Y
-||Create from Volume|Y
 |MetaData||Y
 |Keypair||Y
 
