@@ -36,7 +36,6 @@
 ||Not Terminate Volumes|Y
 |Start Server||Y
 |Stop Server||Y
-|Pause ||Y
 |Restart Server||Y
 |Attach Volume||Y
 |Detach Volume||Y
