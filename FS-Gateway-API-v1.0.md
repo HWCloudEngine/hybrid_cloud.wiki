@@ -1,9 +1,10 @@
 # FS Gateway API v1.0
 This page lists the FS Gateway API operations in the following order:
-* [[Users|FS-Gateway-API-v1.0#users]]
-* [[Project Association|FS-Gateway-API-v1.0#project-association]]
-* [[Flavor Association|FS-Gateway-API-v1.0#flavor-association]]
-* [[Image aSsociation|FS-Gateway-API-v1.0#image-association]]
+* [Users](#users)
+* [Project Association](#project-association)
+* [Flavor Association](#flavor-association)
+* [Image aSsociation](#image-association)
+* [Network aSsociation](#network-association)
 
 ##Users
 	
@@ -702,3 +703,172 @@ Error response codes:  Not Found(404)
 
 #### No Response parameters
 
+##Network Association
+	
+###GET           _/v1.0/network_association_            **List network associations**
+
+Normal response codes: 200
+
+#### No Request parameters
+
+#### Response parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|associations|plain|xsd:list|A list of association objects.
+|id|plain|csapi:uuid|The id of the association.
+|hnetwork|plain|xsd:string|The hybrid network.
+|network|plain|xsd:string|The network.
+|region|plain|xsd:string|The region name that the network belongs to.
+
+Response body:
+>
+    {
+        "associations": [ 
+		   {
+			   "hnetwork": "bbe586a4-aa4b-4721-b334-b6a806616473"
+			   "region": "az01.authgateway--fusionsphere",
+			   "network": "e32db476-b918-4c00-a10c-ec73cde6b356"
+			   "id": "1e258859-f54d-572c-b39b-8c6b85d2ebc4"
+           },
+		   {
+			   "hnetwork": "3dbda3da-6dcf-47a8-b2ea-8f15843af97d"
+			   "id": "75607e38-f14e-43f1-976f-84f7cd54205a",
+			   "network": "e32db476-b918-4c00-a10c-ec73cde6b356"
+			   "region": "az01.authgateway--fusionsphere"
+		   },
+		]
+    }
+	
+###POST            _/v1.0/network_association_            **Create a network association**
+
+Normal response codes: 201
+
+Error response codes:  Conflict(409)
+
+#### Request parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|association|plain|xsd:dict|A association object.
+|hnetwork|plain|xsd:string|The hybrid network.
+|network|plain|xsd:string|The network.
+|region|plain|xsd:string|The region name that the network belongs to.
+
+#### Response parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|association|plain|xsd:dict|A association object.
+|id|plain|csapi:uuid|The id of the association.
+|hnetwork|plain|xsd:string|The hybrid network.
+|network|plain|xsd:string|The network.
+|region|plain|xsd:string|The region name that the network belongs to.
+
+Request body:
+>
+    {
+        "association": {
+			   "hnetwork": "bbe586a4-aa4b-4721-b334-b6a806616473"
+			   "region": "az01.authgateway--fusionsphere",
+			   "network": "e32db476-b918-4c00-a10c-ec73cde6b356"
+        }
+    }
+
+Response body:
+>
+    {
+        "association": {
+			   "hnetwork": "bbe586a4-aa4b-4721-b334-b6a806616473"
+			   "region": "az01.authgateway--fusionsphere",
+			   "network": "e32db476-b918-4c00-a10c-ec73cde6b356"
+			   "id": "75607e38-f14e-43f1-976f-84f7cd54205a"
+        }
+    }
+	
+	
+###GET           _/v1.0/network_association/{association_id}_            **Show network association details**
+
+Normal response codes: 200
+
+Error response codes:  Not Found(404)
+
+#### Request parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|association_id|URI|capi:uuid|The network association ID.
+
+#### Response parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|association|plain|xsd:dict|A association object.
+|id|plain|csapi:uuid|The id of the association.
+|hnetwork|plain|xsd:string|The hybrid network.
+|network|plain|xsd:string|The network.
+|region|plain|xsd:string|The region name that the network belongs to.
+
+Response body:
+>
+    {
+        "association": {
+           "hnetwork": "bbe586a4-aa4b-4721-b334-b6a806616473"
+           "id": "75607e38-f14e-43f1-976f-84f7cd54205a",
+           "network": "e32db476-b918-4c00-a10c-ec73cde6b356"
+           "region": "az01.authgateway--fusionsphere"
+        }
+    }
+
+
+###PUT            _/v1.0/network_association/{association_id}_            **Update a network association**
+
+Normal response codes: 200
+
+Error response codes:  Conflict(409), Not Found(404)
+
+#### Request parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|association_id|URI|capi:uuid|The network association ID.
+|association|plain|xsd:dict|A association object.
+|hnetwork(Optional)|plain|xsd:string|The hybrid network.
+|network(Optional)|plain|xsd:string|The network.
+|region(Optional)|plain|xsd:string|The region name that the network belongs to.
+
+#### Response parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|association|plain|xsd:dict|A association object.
+|id|plain|csapi:uuid|The id of the association.
+|hnetwork|plain|xsd:string|The hybrid network.
+|network|plain|xsd:string|The network.
+|region|plain|xsd:string|The region name that the network belongs to.
+
+Request body:
+>
+    {
+        "association": {
+           "hnetwork": "bbe586a4-aa4b-4721-b334-b6a806616473"
+           "region": "az01.authgateway--fusionsphere"
+        }
+    }
+
+Response body:
+>
+    {
+        "association": {
+           "hnetwork": "bbe586a4-aa4b-4721-b334-b6a806616473"
+           "network": "e32db476-b918-4c00-a10c-ec73cde6b356"
+           "region": "az01.authgateway--fusionsphere",
+           "id": "44d9990a-8bd0-4235-a287-254c53968b62"
+        }
+    }
+	
+###DELETE           _/v1.0/network_association/{association_id}_            **Delete a network association**
+
+Normal response codes: 200
+
+Error response codes:  Not Found(404)
+
+####Request parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|association_id|URI|capi:uuid|The id of the association.
+
+#### No Response parameters
