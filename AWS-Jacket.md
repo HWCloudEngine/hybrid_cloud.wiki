@@ -11,12 +11,6 @@
 
 **ITF-AWI** : Use Apache Libcloud unified interface call standard AWS provider APIs
 
-## Layer 1
-
-### Modules Description
-
-### Interfaces Description
-
 # Object Design
 
 # Key Feature Design
