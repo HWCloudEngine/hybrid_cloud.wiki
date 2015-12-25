@@ -1,7 +1,7 @@
 # Architecture Design
 
 ## Layer 0
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/AWS-jacket.JPG)
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/aws-jacket.PNG)
 ### Modules Description
 
 ### Interfaces Description
