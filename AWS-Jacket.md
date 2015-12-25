@@ -3,7 +3,9 @@
 ## Layer 0
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/aws-jacket.PNG)
 ### Modules Description
-_AWS-compute-driver_:
+- AWS-compute-driver:
+ - 1
+ - 2
 
 ### Interfaces Description
 **ITF-NCI** : Fully compatible with standard openstack nova compute driver south plugin APIs
