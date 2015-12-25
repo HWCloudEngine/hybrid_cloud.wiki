@@ -5,9 +5,11 @@
 ### Modules Description
 
 ### Interfaces Description
-**ITF-NCI**:Fully compatible with standard openstack nova compute driver south plugin api
-**ITF-CBI**:Fully compatible with standard openstack cinder volume driver south plugin api
-**ITF-AWI**: Use Apache Libcloud unified interface call standard AWS provider APIs.
+**ITF-NCI**:Fully compatible with standard openstack nova compute driver south plugin APIs
+
+**ITF-CBI**:Fully compatible with standard openstack cinder volume driver south plugin APIs
+
+**ITF-AWI**: Use Apache Libcloud unified interface call standard AWS provider APIs
 
 ## Layer 1
 
