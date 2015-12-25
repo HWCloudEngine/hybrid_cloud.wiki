@@ -51,7 +51,11 @@ cms-object-manager map the object of the HybridCloud system to the object of ano
 
 # Key Feature Design
 
+**add aws cloud**
+
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-add-aws-cloud.PNG)
+
+**delete aws cloud**
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-delete-aws-cloud.PNG)
 
