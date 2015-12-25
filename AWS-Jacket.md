@@ -28,6 +28,7 @@
 
 ## Performance
 In accordance with the 1000 vm, the installation and deployment of virtual machine specification as follows:
+
 |Resource|Specification|
 |:--|:--
 |Create Server|from Image|
