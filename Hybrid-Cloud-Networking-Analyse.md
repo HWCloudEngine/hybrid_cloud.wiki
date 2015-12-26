@@ -125,5 +125,10 @@ Case 2: we make the API & Data planes connective via VPN gateway.
 
 ![9](http://d3.freep.cn/3tb_151225160502aqtt558034.png)
 
+**VPN Gateway**
 
-### Case 2
+VPN Gateway need support two vnics and three vnics, because in OpenStack cloud there will be a seprate external network from API network.
+
+**About the Data network of Cascaded OpenStack in vCloud**
+
+In fact we need the hybrid-cloud manager to offer a directly connected network and a segment IP addresses for the cascaded OpenStack in vCloud as the Data plane, because if they want the big layer 2 between the OpenStack cloud and vCloud in the same DC. To simplify the networking desgin, we just need the manager offer one virtual network which is connected with OpenStack cloud Data network in layer3 and one IP address, and we make the VPN gateway as a router to  make the vCloud Data plane connected with OpenStack cloud in layer 3.
