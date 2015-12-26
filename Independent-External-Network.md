@@ -10,7 +10,9 @@
 and provides IP addressing
   - Based on some policy, neutron server select a appropriate l3_proxy, send the proxy the related layer-3 operation, create router、add interface to router、update router gw info、create floatingip.....
 - l3 proxy:
-  - 
+  - receive request from cascading openstack by messaging queue,convert the request to restful request,send to the responding cascaded openstack
+  - mapping objects between cascading openstack and cascaded openstack
+  - synchronization between cascading openstack and cascaded openstack
 - neutron server in cascaded openstack:
   - 
 - l3 agent:
