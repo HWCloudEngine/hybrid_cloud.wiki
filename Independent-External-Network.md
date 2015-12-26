@@ -16,7 +16,9 @@ and provides IP addressing
 - neutron server in cascaded openstack:
   - similar as neturon server in cascading openstack, the difference is the reqeust from l3 proxy, not from user.
 - l3 agent:
-  - 
+  - in floating ip operation && router gw operation, map aws elastic ip to internal ip,then map internal ip to user vm ip
+  - use boto libary to operate aws network
+  - user namespace to operate user router
 - boto libary
   - 
 - router in namespace:
