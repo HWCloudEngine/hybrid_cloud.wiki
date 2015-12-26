@@ -23,13 +23,13 @@ without compromising usability.
 # Typical Use Case: 3-Tier Cloud App
 
 3-Tier Cloud App Web/App/DB
-![](https://raw.githubusercontent.com/openstack/smaug/master/doc/images/3-tirApp.png)
+![](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/dpaas/3-tirApp.png)
 
 In order to provide full Protection for this typical use case, we would
 have to protect many resources, which have some dependency between them.
 The following diagram demonstrates how this dependency looks, in the
 form of a tree:
-![](https://raw.githubusercontent.com/openstack/smaug/master/doc/images/     resource_tree_architecture.pnghttps://raw.githubusercontent.com/openstack/smaug/master/doc/images/resource_tree_architecture.png)
+![](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/dpaas/resource_tree_architecture.png)
 
 These resources can be divided into groups, each of which will be
 handled by a different  plugin in Smaug:
@@ -122,7 +122,7 @@ between the resources being backed up.
 
 # High Level Architecture
 
-![](https://raw.githubusercontent.com/openstack/smaug/master/doc/images/high_level_architecture.png)
+![](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/dpaas/high_level_architecture.png)
    
 
 The system is built from independent services and a scalable *Workflow
