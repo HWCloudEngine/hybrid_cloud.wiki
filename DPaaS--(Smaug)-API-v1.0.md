@@ -1,1 +1,0 @@
-[smaug rest api](http://editor.swagger.io/#/?import=http:%2F%2Ffpaste.org%2F303974%2F50792296%2Fraw%2F)
