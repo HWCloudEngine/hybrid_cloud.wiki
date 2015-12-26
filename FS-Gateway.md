@@ -24,7 +24,7 @@ Two main functions:
 ### Interfaces Description
 |Interface|Model|Description
 |:--|:--|:--
-|ITF-FS-GWI|Restful|Forwarding hybrid request and Object mapping manager.
+|ITF-FSGI|Restful|Forwarding hybrid request and Object mapping manager.
 |ITF-OpenStack|Restful|Call openstack api.
 |ITF-Sql|?|?
 
