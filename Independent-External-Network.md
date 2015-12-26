@@ -28,7 +28,7 @@ and provides IP addressing
   - the aws network function as the underlay physical network in the hybrid cloud.
   - the aws router function as the physical router in overlay network.
 - aws IGW:
-  - 
+  - The IGW is an egress point from a customer's VPC that allows public Elastic IP (EIP) addresses to be mapped to VPC instances. IGW provides public address mapping that allows VPN instances in each VPC to communicate with each other. 
 - user vm:
   - 
 
