@@ -14,7 +14,7 @@ and provides IP addressing
   - mapping objects between cascading openstack and cascaded openstack
   - synchronization between cascading openstack and cascaded openstack
 - neutron server in cascaded openstack:
-  - similar as neturon server in cascading openstack, the difference is the reqeust from l3 proxy, not from user.
+  - similar as neturon server in cascading openstack, the difference is the reqeust from l3 proxy, not direct from user.
 - l3 agent:
   - in floating ip operation && router gw operation, map aws elastic ip to internal ip,then map internal ip to user vm ip
   - use boto libary to operate aws network
@@ -23,14 +23,14 @@ and provides IP addressing
   - Boto makes it easy to integrate your Python application, library, or script with AWS services including Amazon S3, Amazon EC2, Amazon DynamoDB, and more.
 - router in namespace:
   - Each router has one gateway that is connected to a network and many interfaces that are connected to user subnets.
-  - Like a physical router, subnets can access machines on other subnets that are connected to the same router, and machines can access the outside network through the gateway for the router.
+  - To user，like a physical router, subnets can access machines on other subnets that are connected to the same router, and machines can access the outside network through the gateway for the router.
 - aws router:
   - the aws network function as the underlay physical network in the hybrid cloud.
   - the aws router function as the physical router in overlay network.
 - aws IGW:
   - The IGW is an egress point from a customer's VPC that allows public Elastic IP (EIP) addresses to be mapped to VPC instances. IGW provides public address mapping that allows VPN instances in each VPC to communicate with each other. 
 - user vm:
-  - 
+  - the virtual machine of user
 
 ### Interfaces Description
 
