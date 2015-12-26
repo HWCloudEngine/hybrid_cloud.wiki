@@ -37,7 +37,7 @@ and provides IP addressing
 
 **ITF-2 :** 
 
-**ITF-3 :** 
+**ITF-3 :** Fully compatible with standard openstack neutron north APIs
 
 **ITF-4 :** 
 
