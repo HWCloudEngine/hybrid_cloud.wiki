@@ -18,6 +18,27 @@
 
 **ITF-AWI :** Use Pyvcloud unified interface call standard vCloud provider APIs
 
+## Layer 1
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/lay1-vcloud.PNG)
+### Modules Description
+- Nova-driver:
+ - Nova compute driver implements for vCloud.
+ - Plug_vif and unplug_vif for instance running in the vCloud.
+- Cinder volume-driver:
+ - Cinder volume driver implements for vCloud.
+- vCloud client:
+ - vCloud client util tools, used for login, session check, api call.
+- Hyper API:
+ - Provide vm interface info query for hyper agent.
+ - Plug_vif and unplug_vif for instance.
+ - Create/Start/Stop/Delete/Config container for instance.
+
+### Interfaces Description
+**ITF-NCI :** Fully compatible with standard openstack nova compute driver south plugin APIs
+
+**ITF-CBI :** Fully compatible with standard openstack cinder volume driver south plugin APIs
+
+**ITF-AWI :** Use Pyvcloud unified interface call standard vCloud provider APIs
 # Key Feature Design
 
 # Feature Specifications
