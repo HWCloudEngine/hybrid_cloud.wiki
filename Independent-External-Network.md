@@ -1,7 +1,7 @@
 # Architecture Design
 
 ## Layer 0
-![](http://f1.freep.cn/558151/2015-12-26_132500.jpg)
+
 ### Modules Description
 
 ### Interfaces Description
