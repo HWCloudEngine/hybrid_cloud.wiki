@@ -49,8 +49,8 @@ In accordance with supporting at least 1000 vms, the installation and deployment
 
 |Resource|Specification|
 |:--|:--
-|vCpu|20|
-|Memory|256G|
-|Disk|500G|
+|vCpu|4|
+|Memory|8G|
+|Disk|250G|
 |IOPS of the Disk|150|
 |Bandwidth of vNic|1G|
