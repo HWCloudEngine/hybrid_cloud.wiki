@@ -21,7 +21,11 @@ Last, hybrid-cloud manager can add the private cloud using the hybrid-cloud's "A
 
 When hybrid-cloud manager add the OpenStack private cloud, the following parameters are need:
 
-
+|Parameter|Type|Description|
+|:--|:--|:--
+|VPN Public IP||
+|VPN Private IP/Subntet||
+|AZ||
 
 ## Which Configuations Modified?
 
