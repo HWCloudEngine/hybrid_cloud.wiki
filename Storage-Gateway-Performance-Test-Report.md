@@ -8,7 +8,6 @@ To give a fair view of ceph performance in virtualization environment, we give t
 1. We give a high end hardware configuration to ceph, and compare it with Huawei's high end storage: Dsware.
 
 2. We give a low end hardware configuration to ceph, and compare it with ceph cluster running above Vmware EsxServer and AWS with comparable virtualization configuration.
-
 # Baseline test
 ## Deployment graph
 ### Ceph
@@ -22,7 +21,6 @@ To give a fair view of ceph performance in virtualization environment, we give t
 |mon node (2288)| 1 instance share with osd node|2 CPU: intel xeon 152620, 96G memory,  8 hdd (sata per 60 IOPS, 4T), 1 ssd(100K IOPS, 1.6T)
 |osd node (2288)| 3 PCS|2 CPU: intel xeon 152620, 96G memory,  8 hdd (sata per 60 IOPS, 4T), 1 ssd(100K IOPS, 1.6T)
 |network| 3 PCS|10GE
-
 ### DsWare
 |hardware|number|details|
 |:--|:--|:--
@@ -30,7 +28,6 @@ To give a fair view of ceph performance in virtualization environment, we give t
 |compute node（CH121)|4 PCS|半宽单高2P计算刀片CH121（2*CPU【E5-2600系列】+ 16*Mem【16GB】 + 2*2.5" SAS +1*10GE网卡+1*IB网卡）
 |storage node（CH222）|4 PCS|全宽单高2P存储刀片CH222（2*CPU【E5-2600系列】+ 8*Mem【16GB】 + 1 * SSD卡+15*2.5" SAS +1*10GE网卡+1*IB网卡）
 |network| 4 PCS|2*XCUB(24*10GE),2*XCUD（IB switch）
-
 ## Software optimization
 ### Ceph
 **Journaling optimization:**
@@ -44,10 +41,8 @@ we have made one partition of each ssd to be a separate osd, 3 OSDs based on 3 S
 **Ceph client:** 
 
 we tried 2 ways:  1.ceph rbd client with rbd cache; 2.ceph volume as TGT backend and client attach it through iscsi.  
-
 ### DsWare
 unknown
-
 ## Test result
 ### Ceph
 
@@ -60,9 +55,8 @@ unknown
 |1024K_100% seq write|405|415||
 |8K_100% random read|17243|138||
 |8K_100% random write|2971|24||
-　	　	
+	
 ### DsWare
-
 **Single volume**
 
 |test case|IOPS|MBPS|Latency(us)|description|
@@ -74,8 +68,19 @@ unknown
 |8K_100% random write|40290|/||
 
 ## Conclusion
+**1. Big sequential IO**
 
-# Visualization test
+From the single volume test, we can find that with big IO, ceph performs in the same level with DsWare, better in read(30% increase), worse in write (60% loss). 
+
+**2. Small random IO**
+
+However, with small IO, ceph performs much worse than DsWare which seems not comparable.  As the high IOPS depends on the utilization of ssd, this result indicates that ceph doesn't play the full of ssd. It's also proved in the result of resource util that in each ceph node, the ssd util is below 50%.
+
+**3.Latency analysis**
+
+Ceph has almost 20 times latency of DsWare. This result shows a low efficiency of ceph software stack. When we tried to check more details of ceph stack, we find that ceph client costs about 80% of the latency while on osd side each IO costs about 4ms on average.
+
+
 ## Hardware configuration
 ### hardware
 ### virtualization
@@ -89,11 +94,3 @@ unknown
 ### virtualization
 
 ## Conclusion
-
-
-|OpenStack API|Sub API|Support|Solution|
-|:--|:--|:--|:--|:--
-|Create Port|Fixed IP|Y|Create Port(depend on the overlay network)
-||Fixed MAC|Y|Create Port + modify the lxc configuations
-|Delete Port||Y|Delete Port
-|Update Port||Y|Update Port
