@@ -14,6 +14,7 @@
  - [[How to add OpenStack private cloud | How to add OpenStack private cloud]]
  - [[How to add vCloud private cloud | How to add vCloud private cloud]]
  - [[How to backup across different clouds |How to backup across different clouds]]
+ - [[Independent External Network Analysis |Independent External Network Analysis]]
 - Solution Design
  - [[AWS Jacket | AWS Jacket]]
  - [[vCloud Jacket | vCloud Jacket]]
