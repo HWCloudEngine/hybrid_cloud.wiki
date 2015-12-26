@@ -14,7 +14,7 @@ and provides IP addressing
   - mapping objects between cascading openstack and cascaded openstack
   - synchronization between cascading openstack and cascaded openstack
 - neutron server in cascaded openstack:
-  - 
+  - similar as neturon server in cascading openstack, the difference is the reqeust from l3 proxy, not from user.
 - l3 agent:
   - 
 - boto libary
