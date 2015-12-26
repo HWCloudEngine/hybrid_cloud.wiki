@@ -1,7 +1,7 @@
 # Architecture Design
 
 ## Layer 0
-
+![](http://f1.freep.cn/558151/IndependentExternalNetwork.jpg)
 ### Modules Description
 
 ### Interfaces Description
