@@ -27,6 +27,7 @@ and provides IP addressing
 - aws router:
   - the aws network as the underlay network of the hybrid cloud.
   - the subnets of aws can access machines on other subnets that are connected to the same router, the aws machine can access the outside network through the gateway for the router.
+  - user vm access user vms in diffrent az and access internet must through aws router
 - aws IGW:
   - 
 - user vm:
