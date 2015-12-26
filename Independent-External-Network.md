@@ -33,11 +33,11 @@ and provides IP addressing
   - the virtual machine of user
 
 ### Interfaces Description
-**ITF-1 :** Fully compatible with standard openstack neutron north APIs
+**ITF-1 :** Fully compatible with standard openstack neutron north restful APIs
 
 **ITF-2 :** 
 
-**ITF-3 :** Fully compatible with standard openstack neutron north APIs
+**ITF-3 :** Fully compatible with standard openstack neutron north restful APIs
 
 **ITF-4 :** 
 
