@@ -8,8 +8,6 @@
  - Plug_vif and unplug_vif for instance running in the vCloud.
 - vCloud-volume-driver:
  - Abstracts the vCloudprovider cloud APIs and services through pyvcloud, providing cinder volume APIs.
-- Pyvcloud:
- - Pyvlcoud is a Python library which can allows to manage vcloud resources use API.
 
 ### Interfaces Description
 **ITF-NCI :** Fully compatible with standard openstack nova compute driver south plugin APIs
@@ -34,6 +32,8 @@
  - Provide vm interface info query for hyper agent.
  - Plug_vif and unplug_vif for instance.
  - Create/Start/Stop/Delete/Config container for instance.
+- Pyvcloud:
+ - Pyvlcoud is a Python library which can allows to manage vcloud resources use API.
 
 ### Interfaces Description
 
@@ -51,6 +51,7 @@
 |insert_media|Attach iso to vm
 |delete_metadata_iso|Delete iso
 |create_vapp|Create vapp
+|query_task|Query task execute info
 
 #### ITF-BDI : Volume APIs
 
@@ -70,6 +71,10 @@
 |unplug|Unplug virtual interface from vm
 
 # Key Feature Design
+
+## Spawn VM
+
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-futrue1.PNG)
 
 # Feature Specifications
 
