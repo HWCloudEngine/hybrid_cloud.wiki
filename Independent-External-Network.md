@@ -5,6 +5,9 @@
 ### Modules Description
 - neutron server in cascading openstack:
   - Accepts API requests from user, then routes API requests to the appropriate OpenStack Networking plug-in for action.
+  - Networking plug-ins Plugs and unplugs ports, creates networks or subnets.
+  - The Layer-3 networking extension enables OpenStack Networking API users to route packets between subnets, forward packets from internal networks to external ones, and access instances from external networks through Floating IPs.
+and provides IP addressing
 - l3 proxy:
   - 
 - neutron server in cascaded openstack:
