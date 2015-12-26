@@ -16,6 +16,7 @@ Limited data transition, only upload is allowed;
 
 # Alternative 2: Overlay storage of different cloud providers (ceph)
 Above providers' storage, we build a common storage cluster, shared by all of the tenants of hybrid cloud. Instead of directly attaching to providers' storage, we provide a type of 'hybrid' volume  from this overlay storage cluster.
+We considered several options for the storage cluster, such as ZFS or softnas. Both of them are limited to its scalability, which couldn't sustain the whole storage shared by all tenants. Since ceph is an opensource and distributed storage system, it becomes an ideal candidate for our overlay storage.
 ## pros:
 Generic solution, no dependency on any specific storage gateway product.
 No limitation, able to transit data between any two clouds.
