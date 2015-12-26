@@ -16,6 +16,8 @@
 
 **ITF-CBI :** Fully compatible with standard openstack cinder volume driver south plugin APIs
 
+**ITF-HAI :** Plug vif, unplug vif and get vifs for instance
+
 **ITF-AWI :** Use Apache Libcloud unified interface call standard AWS provider APIs
 
 # Key Feature Design
