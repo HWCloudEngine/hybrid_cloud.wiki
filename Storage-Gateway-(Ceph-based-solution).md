@@ -13,6 +13,8 @@ Making use of delta snapshot transmission of ceph, we provide efficient incremen
 Since we have control of the storage, there’s no limitation to move data out of any cloud provider.
 
 # Architecture description:
+![](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/overlay.png)
+
 ## Control plane
 We use cinder backup and restore as control plane API. 
 
@@ -47,5 +49,3 @@ Ceph original backup driver doesn't support backup and restore in two different 
 In hybrid cloud, we need backup data across sites. Take AZ01 and AZ31 as example, we backup AZ01 to AZ31 and backup AZ31 to AZ01. In this case, backup cluster and restore cluster should be different.
 
 The solution we adopt is having admin to configure two AZs as backup pair in CMS. Now, solutions we have verified including: backup FS <-> AWS, FS <-> VCloud, VCloud <-> AWS.
-
-![](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/overlay.png)
