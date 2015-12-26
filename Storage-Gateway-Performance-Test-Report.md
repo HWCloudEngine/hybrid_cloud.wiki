@@ -12,9 +12,9 @@ To give a fair view of ceph performance in virtualization environment, we give t
 # Baseline test
 ## Deployment graph
 ### Ceph
-
+![](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/perf-test/ceph.png)
 ### DsWare
-
+![](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/perf-test/dsware.png)
 ## Hardware configuration
 ### Ceph
 |hardware|number|details|
