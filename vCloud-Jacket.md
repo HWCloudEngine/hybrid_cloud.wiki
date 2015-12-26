@@ -37,16 +37,37 @@
 
 ### Interfaces Description
 
-#### ITF-NDI : vcloud client api
+#### ITF-NDI : compute api
 
-|vCloud API|Type|Describe|
-|:--|:--|:--
-|get_vdc|Rest|Y
+|vCloud API|Describe|
+|:--|:--
+|get_vdc|Query vdc info
+|get_vapp|Query vapp info
+|get_vcloud_vapp_status|Query vapp running status
+|power_off_vapp|Power off vapp
+|power_on_vapp|Power on vapp
+|delete_vapp|Delete vapp
+|reboot_vapp|Soft reboot vapp
+|insert_media|Attach iso to vm
+|delete_metadata_iso|Delete iso
+|create_vapp|Create vapp
 
+#### ITF-BDI : volume api
 
-**ITF-BDI :** Fully compatible with standard openstack cinder volume driver south plugin APIs
+|vCloud API|Describe|
+|:--|:--
+|get_vdc|Query vdc info
+|get_vapp|Query vapp info
+|add_disk|Create an empty disk for vm
+|delete_disk|Delete a disk
 
-**ITF-NHI :** Use Pyvcloud unified interface call standard vCloud provider APIs
+#### ITF-NHI : Nova Compute RPC api
+
+|API Name|Describe|
+|:--|:--
+|get_vifs_for_instance|Query virtural interface for vm
+|plug|Plug virtual interface to vm
+|unplug|Unplug virtual interface from vm
 
 # Key Feature Design
 
