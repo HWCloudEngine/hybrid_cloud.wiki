@@ -21,11 +21,55 @@
 ## Layer 1
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/lay1-aws.PNG)
 ### Modules Description
-
+- Nova-driver:
+ - Nova compute driver implements for vCloud.
+ - Plug_vif and unplug_vif for instance running in the vCloud.
+- Cinder volume-driver:
+ - Cinder volume driver implements for vCloud.
+- Hyper API:
+ - Provide vm interface info query for hyper agent.
+ - Plug_vif and unplug_vif for instance.
+ - Create/Start/Stop/Delete/Config container for instance.
 - Apache libcloud:
  - Apache Libcloud is a Python library which can allows to manage different cloud resources through a unified and easy to use API.
 
 ### Interfaces Description
+
+#### ITF-NDI : Compute APIs
+
+|AWS API|Describe|
+|:--|:--
+|create_node|Create a new EC2 node
+|destroy_node|Destroy a new EC2 node
+|attach_volume|Attach a volume to a EC2 node
+|list_volumes|Query volumes
+|detach_volume|Detach a volume from a EC2 node
+|get_task_info|Query a task info
+|ex_delete_network_interface|Delete a network interface
+|ex_stop_node|Stop a EC2 node
+|ex_start_node|Start a EC2 node
+|reboot_node|Reboot a EC2 node
+
+#### ITF-BDI : Volume APIs
+
+|vCloud API|Describe|
+|:--|:--
+|get_location|Query AWS location info
+|create_volume|Create a new volume
+|list_volumes|List all volumes
+|destroy_volume|Destroy a volume
+|create_volume_snapshot|Create snapshot from volume
+|list_snapshots|List all snapshots
+|destroy_volume_snapshot|destroy snapshot from volume
+
+
+#### ITF-NHI : Nova Compute RPC APIs
+
+|API Name|Describe|
+|:--|:--
+|get_vifs_for_instance|Query virtural interface for vm
+|plug|Plug virtual interface to vm
+|unplug|Unplug virtual interface from vm
 
 # Key Feature Design
 
