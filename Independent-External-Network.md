@@ -33,6 +33,17 @@ and provides IP addressing
   - the virtual machine of user
 
 ### Interfaces Description
+**ITF-1 :** 
+
+**ITF-2 :** 
+
+**ITF-3 :** 
+
+**ITF-4 :** 
+
+**ITF-5 :** 
+
+**ITF-6 :** 
 
 ## Layer 1
 
