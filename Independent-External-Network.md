@@ -33,7 +33,7 @@ and provides IP addressing
   - the virtual machine of user
 
 ### Interfaces Description
-**ITF-1 :** 
+**ITF-1 :** Fully compatible with standard openstack neutron north APIs
 
 **ITF-2 :** 
 
