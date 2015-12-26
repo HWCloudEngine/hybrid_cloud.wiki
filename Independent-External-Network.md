@@ -25,9 +25,8 @@ and provides IP addressing
   - Each router has one gateway that is connected to a network and many interfaces that are connected to user subnets.
   - Like a physical router, subnets can access machines on other subnets that are connected to the same router, and machines can access the outside network through the gateway for the router.
 - aws router:
-  - the aws network as the underlay network of the hybrid cloud.
-  - the subnets of aws can access machines on other subnets that are connected to the same router, the aws machine can access the outside network through the gateway for the router.
-  - user vm access user vms in diffrent az and access internet must through aws router
+  - the aws network function as the underlay physical network in the hybrid cloud.
+  - the aws router function as the physical router in overlay network.
 - aws IGW:
   - 
 - user vm:
