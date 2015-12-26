@@ -13,6 +13,7 @@
  - [[Hybrid Cloud As a Service Portal | Hybrid Cloud As a Service Portal Analyse]]
  - [[How to add OpenStack private cloud | How to add OpenStack private cloud]]
  - [[How to add vCloud private cloud | How to add vCloud private cloud]]
+ - [[How to backup across different clouds |How to backup across different clouds]]
 - Solution Design
  - [[AWS Jacket | AWS Jacket]]
  - [[vCloud Jacket | vCloud Jacket]]
@@ -23,9 +24,15 @@
  - [[Independent External Network | Independent External Network]]
  - [[V2V Service(Birdie) | V2V Service(Birdie)]]
  - [[V2V Gateway | V2V Gateway]]
+ - [[DPaaS(Smaug) | DPaaS(Smaug)]]
+ - [[Cloud Volume Restore | Cloud Volume Restore]]
+ - [[Storage Gateway (Ceph based solution) | Storage Gateway (Ceph based solution)]]
 - API Reference
  - [[Migration accross clouds | Migration accross clouds]]
  - [[FS Gateway API v1.0 | FS Gateway API v1.0]]
  - [[Cloud Management Service (CMS) API v1.0 |Cloud Management Service (CMS) API v1.0]]
+ - [[DPaaS  (Smaug) API v1.0 | DPaaS  (Smaug) API v1.0]]
+ - [[Cloud Volume Restore API v1.0 | Cloud Volume Restore API v1.0]] 
 - Testing Report
  - [[CI Test Report | CI Test Report]]
+ - [[Storage Gateway Performance Test Report| Storage Gateway Performance Test Report]]
