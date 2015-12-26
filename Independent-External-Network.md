@@ -35,11 +35,11 @@ and provides IP addressing
 ### Interfaces Description
 **ITF-1 :** Fully compatible with standard openstack neutron north restful APIs
 
-**ITF-2 :** 
+**ITF-2 :** extended openstack l3 agent north rpc message
 
 **ITF-3 :** Fully compatible with standard openstack neutron north restful APIs
 
-**ITF-4 :** 
+**ITF-4 :** Fully compatible with standard openstack l3 agent north rpc messgae
 
 **ITF-5 :** 
 
