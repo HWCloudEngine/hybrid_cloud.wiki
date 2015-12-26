@@ -41,9 +41,9 @@ and provides IP addressing
 
 **ITF-4 :** Fully compatible with standard openstack l3 agent rpc messgae
 
-**ITF-5 :** 
+**ITF-5 :** the resful api provided by boto library.
 
-**ITF-6 :** 
+**ITF-6 :** Helper method to shell out and execute a command through subprocess
 
 ## Layer 1
 
