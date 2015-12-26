@@ -62,3 +62,6 @@ OpenStack的实现是由neutron server在创建port的时候，根据subnet的IP
 缺点：
 1.需要修改neutron server的l3-plugin代码。
 
+# 结论
+
+演示方案建议走方案一，正式落地方案走方案二。
