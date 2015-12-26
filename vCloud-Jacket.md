@@ -36,7 +36,13 @@
  - Create/Start/Stop/Delete/Config container for instance.
 
 ### Interfaces Description
-**ITF-NDI :** Fully compatible with standard openstack nova compute driver south plugin APIs
+
+#### ITF-NDI : vcloud client api
+
+|vCloud API|Type|Describe|
+|:--|:--|:--
+|get_vdc|Rest|Y
+
 
 **ITF-BDI :** Fully compatible with standard openstack cinder volume driver south plugin APIs
 
