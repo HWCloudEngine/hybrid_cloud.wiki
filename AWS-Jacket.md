@@ -1,7 +1,7 @@
 # Architecture Design
 
 ## Layer 0
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/aws-jacket.PNG)
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/AWS-jacket.PNG)
 ### Modules Description
 - AWS-compute-driver:
  - Abstracts the AWS provider cloud APIs and services through Apache libcloud, providing nova driver computing APIs.
