@@ -21,7 +21,6 @@
  - [[AWS Jacket | AWS Jacket]]
  - [[vCloud Jacket | vCloud Jacket]]
  - [[FS Gateway | FS Gateway]]
- - [[HWS Gateway | HWS Gateway]]
  - [[Cloud Scaling | Cloud Scaling]]
  - [[Cloud Management Service (CMS) | Cloud Management Service (CMS)]]
  - [[Independent External Network | Independent External Network]]
