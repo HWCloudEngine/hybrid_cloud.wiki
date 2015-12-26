@@ -18,7 +18,7 @@ and provides IP addressing
 - l3 agent:
   - in floating ip operation && router gw operation, map aws elastic ip to internal ip,then map internal ip to user vm ip
   - use boto libary to operate aws network
-  - user namespace to operate user router
+  - use namespace to operate user router
 - boto libary
   - Boto makes it easy to integrate your Python application, library, or script with AWS services including Amazon S3, Amazon EC2, Amazon DynamoDB, and more.
 - router in namespace:
