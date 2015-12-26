@@ -16,7 +16,9 @@
 
 **ITF-CBI :** Fully compatible with standard openstack cinder volume driver south plugin APIs
 
-**ITF-AWI :** Use Pyvcloud unified interface call standard vCloud provider APIs
+**ITF-HAI :** Plug vif, unplug vif and get vifs for instance
+
+**ITF-VDI :** Use Pyvcloud unified interface call standard AWS provider APIs
 
 ## Layer 1
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/lay1-vcloud.PNG)
@@ -34,11 +36,12 @@
  - Create/Start/Stop/Delete/Config container for instance.
 
 ### Interfaces Description
-**ITF-NCI :** Fully compatible with standard openstack nova compute driver south plugin APIs
+**ITF-NDI :** Fully compatible with standard openstack nova compute driver south plugin APIs
 
-**ITF-CBI :** Fully compatible with standard openstack cinder volume driver south plugin APIs
+**ITF-BDI :** Fully compatible with standard openstack cinder volume driver south plugin APIs
 
-**ITF-AWI :** Use Pyvcloud unified interface call standard vCloud provider APIs
+**ITF-NHI :** Use Pyvcloud unified interface call standard vCloud provider APIs
+
 # Key Feature Design
 
 # Feature Specifications
