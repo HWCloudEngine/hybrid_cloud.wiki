@@ -22,7 +22,8 @@ and provides IP addressing
 - boto libary
   - Boto makes it easy to integrate your Python application, library, or script with AWS services including Amazon S3, Amazon EC2, Amazon DynamoDB, and more.
 - router in namespace:
-  - Each router has one gateway that is connected to a network and many interfaces that are connected to subnets. Like a physical router, subnets can access machines on other subnets that are connected to the same router, and machines can access the outside network through the gateway for the router.
+  - Each router has one gateway that is connected to a network and many interfaces that are connected to subnets.
+  - Like a physical router, subnets can access machines on other subnets that are connected to the same router, and machines can access the outside network through the gateway for the router.
 - aws router:
   - 
 - aws IGW:
