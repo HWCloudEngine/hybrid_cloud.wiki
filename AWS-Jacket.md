@@ -73,6 +73,10 @@
 
 # Key Feature Design
 
+## Spawn VM from image
+
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-future2.PNG)
+
 # Feature Specifications
 
 ## Function
