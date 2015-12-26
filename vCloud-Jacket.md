@@ -37,7 +37,7 @@
 
 ### Interfaces Description
 
-#### ITF-NDI : compute api
+#### ITF-NDI : Compute APIs
 
 |vCloud API|Describe|
 |:--|:--
@@ -52,7 +52,7 @@
 |delete_metadata_iso|Delete iso
 |create_vapp|Create vapp
 
-#### ITF-BDI : volume api
+#### ITF-BDI : Volume APIs
 
 |vCloud API|Describe|
 |:--|:--
@@ -61,7 +61,7 @@
 |add_disk|Create an empty disk for vm
 |delete_disk|Delete a disk
 
-#### ITF-NHI : Nova Compute RPC api
+#### ITF-NHI : Nova Compute RPC APIs
 
 |API Name|Describe|
 |:--|:--
@@ -77,7 +77,6 @@
 |OpenStack API|Sub API|Support|
 |:--|:--|:--|:--
 |Create Server|from Image|Y
-||from volume|Y
 ||with multi-volume|Y
 ||with multi-port|Y
 ||with fixed IP|Y
