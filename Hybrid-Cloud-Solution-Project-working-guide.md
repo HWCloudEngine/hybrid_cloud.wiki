@@ -1,6 +1,4 @@
 
-Hybrid Cloud Solution Project working guide
-===
 
 >    -- 王烽 (介绍我们的项目运作和管理方式，说明特性提交流程、代码提交流程、CI/CD流程、外部项目的集成流程)
 
