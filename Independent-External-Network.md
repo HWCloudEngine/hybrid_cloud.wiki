@@ -20,7 +20,7 @@ and provides IP addressing
   - use boto libary to operate aws network
   - user namespace to operate user router
 - boto libary
-  - 
+  - Boto makes it easy to integrate your Python application, library, or script with AWS services including Amazon S3, Amazon EC2, Amazon DynamoDB, and more.
 - router in namespace:
   - 
 - aws router:
