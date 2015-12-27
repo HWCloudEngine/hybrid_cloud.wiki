@@ -8,10 +8,14 @@ V2V gateway is the data layer management of V2V service.
 Providing V2V service with data management api.
 #### V2V DataMng
 V2V gateway Data manager
-VToF: copy the vm or data volume to disk file
-FToV: copy the disk file to volume
-Compress: compress disk file 
-Snd-Recv: pull disk file from the other cloud
+
+**VToF**: copy the vm or data volume to disk file
+
+**FToV**: copy the disk file to volume
+
+**Compress**: compress disk file 
+
+**Snd-Recv**: pull disk file from the other cloud
 
 
 ### Interfaces Description
@@ -40,6 +44,5 @@ The main procedure:
 ## Function
 
 ## Performance
-
 
 
