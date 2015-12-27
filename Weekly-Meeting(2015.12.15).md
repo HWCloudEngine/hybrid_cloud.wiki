@@ -1,6 +1,5 @@
 
 Lionel’s code can be found here: https://github.com/lionelz/hybridcloud
-Lionel will be out of the office tomorrow. In case you have any questions please send us an email (CC me) and also you can reach him by his phone number +972526611268
 
 Plan & Action Items:
  - 15/12/2015 – code review – done
