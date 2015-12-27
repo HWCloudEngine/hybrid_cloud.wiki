@@ -36,6 +36,7 @@ AWS-DRIVER is utilized to install the components in AWS cloud.
 vCloud-DRIVER is utilized to install the components in vmwarw private cloud.
 
 ***OpenStack-DRICER***
+
 OpenStack-DRICER is utilized to install the components in OpenStack cloud.
 
 **CMS-CONFENGINE**
@@ -50,20 +51,20 @@ CMS-CONFENGINE does the main work of configurating the HybridCloud system and th
 
 **add aws cloud**
 
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-add-aws-cloud.PNG)
-
 1. distribute network configuration, such as subnet and IP, for each component. Each cloud should have different network configuration.
 2. Install vpn, HybridCloud cascaded vm, over layer storage cluster in aws cloud, and install proxy service in local system.
 3. Configure the HybridCloud system and the installed components.
 4. Register cloud to the CMS-OBJMAP.
 
-**delete aws cloud**
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-add-aws-cloud.PNG)
 
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-delete-aws-cloud.PNG)
+**delete aws cloud**
 
 1. Uninstall components which we installed on AWS cloud.
 2. Configure cascading host and proxy service, delete the cloud information.
 3. Unregister cloud from the CMS-OBJMAP.
+
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-delete-aws-cloud.PNG)
 
 # Feature Specifications
 
