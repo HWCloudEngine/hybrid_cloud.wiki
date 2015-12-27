@@ -24,6 +24,7 @@
  - [[Independent External Network Analysis |Independent External Network Analysis]]
  - [[Hybrid-cloud AAS Analysis |Hybrid-cloud AAS Analysis]]
  - [[v2v gateway analysis |v2v gateway analysis]]
+ - [[EC2 VM integration analysis | EC2 VM integration analysis]]
 - Solution Design
  - [[AWS Jacket | AWS Jacket]]
  - [[vCloud Jacket | vCloud Jacket]]
