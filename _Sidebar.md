@@ -11,6 +11,7 @@
  - [[Weekly Meeting (2015.10.20) | Weekly Meeting (2015.10.20)]]
  - [[Weekly Meeting (2015.09.08) | Weekly Meeting (2015.09.08)]]
  - [[Interim meeting (2015.07.16) | interim meeting (2015.07.16)]]
+ - [[Weekly Meeting (2015.07.15) | Weekly Meeting (2015.07.15)]]
 - Alternative Analyse
  - [[LXC Solution Analyse | LXC Solution Analyse]]
  - [[Agent API Analyse | Agent API Analyse]]
