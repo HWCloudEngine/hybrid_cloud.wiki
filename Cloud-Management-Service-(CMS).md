@@ -46,7 +46,8 @@ CMS-CONFENGINE does the main work of configurating the HybridCloud system and th
 ### Interfaces Description
 
 Cloud Management Service (CMS) API v1.0
-[Cloud Management Service (CMS) API v1.0]
+
+see [[Cloud Management Service (CMS) API v1.0|Cloud Management Service (CMS) API v1.0]] for api details.
 
 # Object Design
 
