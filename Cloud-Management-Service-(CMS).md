@@ -49,6 +49,15 @@ see [[Cloud Management Service (CMS) API v1.0|Cloud Management Service (CMS) API
 
 # Object Design
 
+**AWS CLOUD**
+|Object|Description|
+|:--|:--
+|cloud_id|id of the cloud.
+|region_name|the region name on AWS cloud the cloud install.
+|az|the availability zone id on AWS cloud the cloud install.
+|az_name|the name of the cloud in hybrid cloud system.
+|EnableNetworkCrossClouds|whether the cloud can connect to other cloud.
+
 # Key Feature Design
 
 **add aws cloud**
