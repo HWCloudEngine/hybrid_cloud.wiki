@@ -13,6 +13,7 @@ Cloud Management Service (CMS) is the main project in the HybridCloud Orchestrat
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-level-1.PNG)
 
 ### Modules Description
+
 **CMS-API**
 
 The CMS-API component provides a native ReST API that processes API requests by sending them to the CMS-ADDCLOUDENGINE, FS-GATEWAY and HWS-GATEWAY over RPC.
@@ -31,10 +32,16 @@ The CMS-ADDCLOUDENGINE use different install driver to install component in diff
 AWS-DRIVER is utilized to install the components in AWS cloud.
 
 ***vCloud-DRIVER***
-vcloud-installer-adapter is utilized to install the components in vmwarw private cloud.
-OpenStack-DRICER: OpenStack-install-adapter is utilized to install the components in OpenStack cloud.
-CMS-CONFENGINE
+
+vCloud-DRIVER is utilized to install the components in vmwarw private cloud.
+
+***OpenStack-DRICER***
+OpenStack-DRICER is utilized to install the components in OpenStack cloud.
+
+**CMS-CONFENGINE**
+
 CMS-CONFENGINE does the main work of configurating the HybridCloud system and the installed component.
+
 ### Interfaces Description
 
 # Object Design
@@ -45,9 +52,18 @@ CMS-CONFENGINE does the main work of configurating the HybridCloud system and th
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-add-aws-cloud.PNG)
 
+1. distribute network configuration, such as subnet and IP, for each component. Each cloud should have different network configuration.
+2. Install vpn, HybridCloud cascaded vm, over layer storage cluster in aws cloud, and install proxy service in local system.
+3. Configure the HybridCloud system and the installed components.
+4. Register cloud to the CMS-OBJMAP.
+
 **delete aws cloud**
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-delete-aws-cloud.PNG)
+
+1. Uninstall components which we installed on AWS cloud.
+2. Configure cascading host and proxy service, delete the cloud information.
+3. Unregister cloud from the CMS-OBJMAP.
 
 # Feature Specifications
 
