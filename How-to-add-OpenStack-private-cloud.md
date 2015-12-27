@@ -23,15 +23,22 @@ When hybrid-cloud manager add the OpenStack private cloud, the following paramet
 
 |Parameter|Type|Description|
 |:--|:--|:--
-|VPN Public IP|Strig|VPN Gateway's public IP
+|VPN Public IP|String|VPN Gateway's public IP
 |VPN Private API IP|String|VPN Gateway's API private IP
 |VPN Private API Subntet|String|VPN Gateway's subnet for VPN tunnel
 |VPN Private Data IP|String|VPN Gateway's Data private IP
 |VPN Private Data Subnet|String|VPN Gateway's Data private subnet for VPN tunnel
 |Domain|String|OpenStack private cloud's domain
-|AZ|Strig|OpenStack private cloud's avaiability zone
+|AZ|String|OpenStack private cloud's avaiability zone
 
 ## Which Configuations Modified?
 
-### 
+If we want to use the big layer 2 accross clouds, we need to modify the following configuations.
 
+### Neutron Server
+
+We need modify the configuation of neutron-server to use the cascaded-population.
+
+### Route Rule
+
+We need to add the source route rule for the Data plane, add the default route rule to the VPN gateway.
