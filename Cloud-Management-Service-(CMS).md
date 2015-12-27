@@ -50,6 +50,7 @@ see [[Cloud Management Service (CMS) API v1.0|Cloud Management Service (CMS) API
 # Object Design
 
 **AWS CLOUD**
+
 |Object|Description|
 |:--|:--
 |cloud_id|id of the cloud.
