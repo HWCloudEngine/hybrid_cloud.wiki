@@ -89,3 +89,11 @@ see [[Cloud Management Service (CMS) API v1.0|Cloud Management Service (CMS) API
 |disaster recovery|Y|-|-
 
 ## Performance
+
+|Resource|Specification|
+|:--|:--
+|vCpu|4|
+|Memory|8G|
+|Disk|250G|
+|IOPS of the Disk|150|
+|Bandwidth of vNic|1G|
