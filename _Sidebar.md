@@ -29,6 +29,7 @@
  - [[DPaaS(Smaug) | DPaaS(Smaug)]]
  - [[Cloud Volume Restore | Cloud Volume Restore]]
  - [[Storage Gateway (Ceph based solution) | Storage Gateway (Ceph based solution)]]
+ - [[WAN Virtualization | WAN Virtualization]]
 - API Reference
  - [[Migration accross clouds | Migration accross clouds]]
  - [[FS Gateway API v1.0 | FS Gateway API v1.0]]
