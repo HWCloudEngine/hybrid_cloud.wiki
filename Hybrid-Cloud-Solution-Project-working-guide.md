@@ -19,7 +19,8 @@ We are trying to push these projects to openstack community and we will create n
  
 > ***Note***: 
 > *This guide is for '**shadow projects**' only,  openstack projects should follow opentack workflow these 'shadow projects' are **NOT** Real opensource projects, so we don't accept the code contribution except Huawei team.*
- 
+
+![Working Flow](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/master/doc/image/working_guide/flow_chart.png)
 
 ----------
 
