@@ -13,38 +13,28 @@ Cloud Management Service (CMS) is the main project in the HybridCloud Orchestrat
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Cloud-Management-Service/image/cms-level-1.PNG)
 
 ### Modules Description
-**cms-api**
+**CMS-API**
 
-The cms-api component provides a native ReST API that processes API requests by sending them to the cms-access-manager and cms-object-manager over RPC.
+The CMS-API component provides a native ReST API that processes API requests by sending them to the CMS-ADDCLOUDENGINE, FS-GATEWAY and HWS-GATEWAY over RPC.
 
-**cms-access-manager**
+**CMS-OBJMAP**
 
-The cms-access-manager does the main work of installing the component, i.e., vpn, HybridCloud cascaded vm, over layer storage cluster in access cloud, and proxy service in local system, which are necessary to the HybridCloud system. The cms-access will then configure the HybridCloud system and the installed component.
-The cms-access-manager use different install driver to install component in different cloud.
+CMS-OBJMAP map the object of the HybridCloud system to the object of another access cloud.
 
-**aws-installer-adapter**
+**CMS-ADDCLOUDENGINE**
 
-aws-installer-adapter is utilized to install the components in AWS cloud.
+The CMS-ADDCLOUDENGINE does the main work of installing the component, i.e., vpn, HybridCloud cascaded vm, over layer storage cluster in access cloud, and proxy service in local system, which are necessary to the HybridCloud system. The cms-access will then configure the HybridCloud system and the installed component.
+The CMS-ADDCLOUDENGINE use different install driver to install component in different cloud.
 
-**vcloud-installer-adapter**
+***AWS-DRIVER***
 
+AWS-DRIVER is utilized to install the components in AWS cloud.
+
+***vCloud-DRIVER***
 vcloud-installer-adapter is utilized to install the components in vmwarw private cloud.
-
-**OpenStack-install-adapter**
-
-OpenStack-install-adapter is utilized to install the components in OpenStack cloud.
-
-**Proxy-install-adapter**
-
-Proxy-install-adapter is utilized to install the proxy service in local system.
-
-**Configuration-manager**
-
-Configuration-manager does the main work of configurating the HybridCloud system and the installed component.
-
-**cms-object-manager**
-
-cms-object-manager map the object of the HybridCloud system to the object of another access cloud.
+OpenStack-DRICER: OpenStack-install-adapter is utilized to install the components in OpenStack cloud.
+CMS-CONFENGINE
+CMS-CONFENGINE does the main work of configurating the HybridCloud system and the installed component.
 ### Interfaces Description
 
 # Object Design
