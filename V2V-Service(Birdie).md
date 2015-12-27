@@ -23,7 +23,7 @@ Do truly data operators, mainly transferring and compressing data.
 
 |Interface|Model|Description
 |:--|:--|:--
-|ITF-V2VCOMI|V2V Composite interface.
+|ITF-V2VCOMI|Restful|V2V Composite interface.
 |ITF-V2VI|Restful|Forwarding hybrid request and Object mapping manager.
 |ITF-V2VGWI|RPC|Telling v2v gateway to do data operators.
 |ITF-OpenStack|Restful|Call openstack api.
