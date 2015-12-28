@@ -58,5 +58,8 @@ Work flow as following:
 ![](http://f1.freep.cn/558151/CreateFloatingIP.jpg)
 
 # Feature Specifications
+## Function
+|OpenStack API|Sub API|Support|
+|:--|:--|:--|:--
 
 
