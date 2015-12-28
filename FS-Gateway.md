@@ -60,28 +60,33 @@ See [[FS Gateway API v1.0|https://github.com/Hybrid-Cloud/hybrid_cloud/wiki/FS-G
 
 # Key Feature Design
 
-The main parts to be replaced are url path, request body, header, and response body.
+The main parts to be replaced are url path, request body, header, and response body. 
+We can define rules by modifying a configuration file instead of code.
 
-|Part|Resource|Description
-|:--|:--|:--
-|Path|Project|Replace it with the cloud project id.
-||Image|Replace it with the cloud image id.
-|Header|HTTP_X_AUTH_TOKEN|Replace it with the cloud token.
-|Request body|Project|Replace it with the cloud project id.
-||Image|Replace it with the cloud image id.
-||Flavor|Replace it with the cloud flavor id.
-|Response|None|None|
+    # Example of config file
+    # [name]
+    ## header is field name, others is a python regular expression
+    # path = regexp
+    # header = field name
+    # request = regexp
+    # response = regexp
+    
+    [project]
+    path = (?<=^/+v[-0-9.]+/)[0-9a-f]{32}
+    request = (?<="tenant_id": ")[0-9a-f]{32}\b
 
-The table below shows how to get the hybrid resource id:
 
-|Resource|Part|Retrieve Rule|
+The following table shows currently internal rules.
+
+|Resource|Part|Rule|
 |:--|:--|:--|:--
-|Project|Path|regexp: ^/+(v[-0-9.]+)/(?P\<project_id>[0-9a-f]{32})|
+|Project|Path|regexp: (?<=^/+v[-0-9.]+/)[0-9a-f]{32}
 ||Path|Keystone api [[/tokens/{HTTP_X_AUTH_TOKEN}|http://developer.openstack.org/api-ref-identity-v2.html]]
-||Request body|regexp: "tenant_id": "(?P\<project_id>[0-9a-f]{32})"
-|Image|Path|regexp: ^/+(v[-0-9.]+)/images/(?P\<image_id>[-0-9a-zA-Z]+)
-||Request body|regexp: "imageRef": "(?P\<image_id>[-0-9a-zA-Z]+)"
-|Flavor|Request body|regexp: "flavorRef": "(?P\<flavor_id>[-0-9a-zA-Z]+)"
+||Request body|regexp: (?<="tenant_id": ")[0-9a-f]{32}\b
+|Header|HTTP_X_AUTH_TOKEN|Replace it with the new generated cloud token.
+|Image|Path|regexp: (?<=^/+v[-0-9.]+/images/)[-0-9a-zA-Z]+
+||Request body|regexp: (?<="imageRef": ")[-0-9a-zA-Z]+
+|Flavor|Request body|regexp: (?<="flavorRef": ")[-0-9a-zA-Z]+
 
 
 # Feature Specifications
@@ -96,9 +101,9 @@ The table below shows how to get the hybrid resource id:
 ||Delete|Delete a user.|
 |Association|Add|Add a resource association object(project, flavor, image, network).|
 ||List|List all the specified resouce association.|
-||Show|Show a association detail.|
-||Update|Update a association information.|
-||Delete|Delete a association.|
+||Show|Show an association detail.|
+||Update|Update an association information.|
+||Delete|Delete an association.|
 
 
 ## Performance
@@ -106,6 +111,7 @@ The table below shows how to get the hybrid resource id:
 |Resource|Specification|Description|
 |:--|:--|:--
 |Request|Parallel = 500| Support 500 parallel requests.|
+|Availability Zone|Number = 100| Support 100 AZs.|
 |||
 |User|name = 255|user name at most 255 characters.|
 ||password = 255|password at most 255.|
@@ -122,8 +128,3 @@ The table below shows how to get the hybrid resource id:
 |Network association|hnetwork = 36|hybrid network id at most 36.|
 ||network = 36|cloud network id at most 36.|
 ||region = 255|cloud region name at most 255.|
-
-
-
-
-
