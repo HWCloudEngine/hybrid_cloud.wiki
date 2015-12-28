@@ -21,7 +21,10 @@ In traditional private cloud solution, if one enterprise user want to recovery a
 
 # Hybrid Cloud Challenges
 The first challenge to provide a good hybrid cloud solution is the API Model. Different clouds are using very different model to manage their resources. For example, AWS use subnet based ACL rules and VM based security group to enforce the tenant security, Openstack use tenant project based Firewall and VM based security group instead, while Vmware vCloud only prvide tenant based firewall. AWS use AMI as the image management method, Openstack use Qcow2, vCloud use OVF, and Azure use VHD. Different clouds also have some basic function different, if we take Openstack as an API function baseline, AWS have 90% same API functions, Vmware vCloud only have 60%, and Azure have about 70%. 
-In traditional Cloud Broker solution, user need to know the different between under-layer clouds. Even the user have a unified Portal and API to operate under-layer clouds, they still need to specify different parameters when applying resource in different cloud.
+In traditional Cloud Broker solution, user need to know the difference between under-layer clouds. Even the solution provide a unified Portal and API for the user to operate under-layer clouds, user still need to specify different parameters when applying resource in different cloud. Even worse thing is that user need to learn the new hybrid API model as well as all the underlay cloud model.
+Could we find a new solution which could provide unified and seamless API model across different cloud? And the API should be one of industry standard API.
+
+
 
    
 
