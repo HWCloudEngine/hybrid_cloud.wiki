@@ -1,8 +1,12 @@
-![](http://f1.freep.cn/558151/UpdateRouterGWInfo.jpg)# Architecture Design
+# Architecture Design
 
-## Layer 0
+Work flow as following:
+![](http://f1.freep.cn/558151/UpdateRouterGWInfo.jpg)
+
+Architeture as following:
 ![](http://f1.freep.cn/558151/IndependentExternalNetwork.jpg)
-### Modules Description
+
+## Modules Description
 - neutron server in cascading openstack:
   - Accepts API requests from user, then routes API requests to the appropriate OpenStack Networking plug-in for action.
   - Networking plug-ins Plugs and unplugs ports, creates networks or subnets.
@@ -32,7 +36,7 @@ and provides IP addressing
 - user vm:
   - the virtual machine of user
 
-### Interfaces Description
+## Interfaces Description
 **ITF-1 :** Fully compatible with standard openstack neutron north restful APIs
 
 **ITF-2 :** extended openstack l3 agent rpc message
@@ -45,14 +49,9 @@ and provides IP addressing
 
 **ITF-6 :** Helper method to shell out and execute a command through subprocess
 
-## Layer 1
-
-### Modules Description
-
-### Interfaces Description
-
 # Object Design
    Based on the tricile project, no addtional object added
+
 # Key Feature Design
 ## Create Router
 ![](http://f1.freep.cn/558151/CreateRouter.jpg)
@@ -60,8 +59,7 @@ and provides IP addressing
 ![](http://f1.freep.cn/558151/UpdateRouterGWInfo.jpg)
 ##Create Floating IP
 ![](http://f1.freep.cn/558151/CreateFloatingIP.jpg)
+
 # Feature Specifications
 
-## Function
 
-## Performance
