@@ -55,7 +55,7 @@ and provides IP addressing
    Based on the tricile project, no addtional object added
 # Key Feature Design
 ## Create Router
-
+![](http://f1.freep.cn/558151/CreateRouter.jpg)
 ## Update external Gw info
 
 ##Create Floating IP
