@@ -43,6 +43,15 @@ The main procedure:
 
 ## Function
 
+|Specification|Supported?|Description
+|:--|:--|:--
+|Clone vm |Y|clone vms having no data volume in different clouds
+|Clone data volume |Y|clone only volume in different clouds
+|Clone vm and data volume |Y|clone vms and its data volume in different clouds
+
 ## Performance
+
+during the clone vm ,the business interruption time less than ten minutes. The near versions,we will use LXC incremental copy 
+to achieve business without interruption
 
 
