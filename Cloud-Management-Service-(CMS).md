@@ -102,7 +102,7 @@ see [[Cloud Management Service (CMS) API v1.0|Cloud Management Service (CMS) API
 |Function|AWS|vCloud|Openstack|
 |:--|:--|:--|:--
 |add cloud|Y|-|-
-|2 layer network connectivity|Y|-|-|
+|Layer 2 HyperNet over clouds|Y|-|-|
 |disaster recovery|Y|-|-
 
 ## Performance
