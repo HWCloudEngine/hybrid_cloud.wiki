@@ -55,6 +55,7 @@ Work flow as following:
 Create Router as following:
   - user send openstack restful api request to neutron server for creating a router.
   - Nuetron server receive api request,create openstack object, and store them in database
+
 ## Update external Gw info
 ![](http://f1.freep.cn/558151/UpdateRouterGWInfo.jpg)
 Create Router as following:
