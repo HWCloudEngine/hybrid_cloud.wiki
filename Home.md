@@ -38,6 +38,26 @@ Could we find a new solution which could provide a smooth workload move or clone
 To solve all the above challenges, we setup this hybrid cloud solution project. 
 In this solution, we will have two parts of building blocks. One is the Cloud Broker part, it works like a traditional multi-cloud broker, which proxy all kinds of under-layer clouds including vmware private cloud, openstack private cloud, and public clouds like AWS, Azure, and also Openstack based public cloud. The big different between this new cloud broker with a traditional cloud broker is that the new broker will fully compatible with standard Openstack API. This have a very big advantage, user can integrate their services or third-party services with the hybrid cloud. Once the user could manage Openstack, he or she could manage AWS and Vmware cloud without changing any code.
 The second part is the Cloud GW (GW is short for Gateway). The Cloud GW is cloud related, each cloud have different Cloud GW. The cloud GW is also feature dependent, different features requires different gateway. The features may include unified management feature, layer 2 or layer 3 network across cloud feature, migration across cloud feature, disaster recovery feature and so on.
+![Hybrid Cloud Solution Introduction](https://help.github.com/assets/images/site/fork-a-repo.gif)
+
+# Hybrid Cloud Features and Demos
+We will summarize the finished POC features here, the following contents will be changed after each release. Please find the more detailed technical info inside the project.
+
+## Feature 1 Unified Management of Multiple Clouds
+User can use standard Openstack API to manage Vmware vCloud, Openstack private and public cloud, AWS cloud and so on. User can use a unified identity account doing Instance Management, Volume Management, Network Management, Image Management and so on. User can see resource summary according different clouds.
+![Unified Management of Multiple Clouds](https://help.github.com/assets/images/site/fork-a-repo.gif)
+
+## Feature 2 App scaling across Clouds
+User can use Openstack Heat Orchestrataion functions to scale APP from one cloud to another cloud. User can define a lunch configuration template which could be used in any cloud, and then user can scale application to each different cloud with just one click by given the target cloud instance number. User can also define a calendar schedule policy, and system will automatically scale the app across clouds.
+![App scaling across Clouds](https://help.github.com/assets/images/site/fork-a-repo.gif)
+
+## Feature 3 App migrating across Clouds
+User can use extended inter-cloud migration API to move APP from one cloud to another cloud. User just need specify the VM and .
+![App scaling across Clouds](https://help.github.com/assets/images/site/fork-a-repo.gif)
+
+
+
+
 
 
 
