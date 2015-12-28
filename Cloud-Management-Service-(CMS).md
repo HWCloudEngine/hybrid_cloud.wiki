@@ -47,8 +47,7 @@ CMS-CONFENGINE does the main work of configurating the HybridCloud system and th
 #### heat resource type
 We add a new resource type in Heat, so we can also use heat-engine to add a cloud to hybrid cloud system.
 
-** Cloud
-#### Parameters
+*** Cloud
 |Parameter|Type|Description|
 |:--|:--|:--|:--
 |CLOUD_TYPE|string|"AWS", "vCloud", "OpenStack".
@@ -57,10 +56,10 @@ We add a new resource type in Heat, so we can also use heat-engine to add a clou
 |AZNAME|string|The name of the Availability zone.
 |ACCESS_KEY|string|Acesskey of aws.
 |SECRET_KEY|string|Secretkey of aws.
-|public_ip|plain|string|Public ip of the cloud.
 |ENABLE_NETWORK_CROSS_CLOUDS|boolean|Layer 2 HyperNet over this cloud to others.
 |DRIVER_TYPE|string|"agent"or"agentless".
 
+#### CMS-ReST API
 see [[Cloud Management Service (CMS) API v1.0|Cloud Management Service (CMS) API v1.0]] for api details.
 
 # Object Design
