@@ -52,7 +52,7 @@ and provides IP addressing
 ### Interfaces Description
 
 # Object Design
-
+   Based on the tricile project, no addtional object added
 # Key Feature Design
 
 # Feature Specifications
