@@ -87,6 +87,38 @@ How to get the hybrid resource id.
 # Feature Specifications
 
 ## Function
+|Object|Action|Description|
+|:--|:--|:--
+|User|Add|Add a cloud user object.|
+||List|List all users.|
+||Show|Show a user detail.|
+||Update|Update a user information.|
+||Delete|Delete a user.|
+|Association|Add|Add a resource association object(project, flavor, image, network).|
+||List|List all the specified resouce association.|
+||Show|Show a association detail.|
+||Update|Update a association information.|
+||Delete|Delete a association.|
+
 
 ## Performance
 
+|Resource|Specification|Description|
+|:--|:--|:--
+|Request|Parallel = 500| Support 500 parallel request|
+|||
+|User|name = 255|user name at most 255 characters|
+||password = 255|password at most 255|
+||description = 1023|optional description at most 1023|
+|Project association|hproject = 36|hybrid project id at most 26|
+||project = 36|cloud project id at most 36|
+||region = 255|cloud region name at most 255|
+|Flavor association|hflavor = 36|hybrid flavor id at most 26|
+||flavor = 36|cloud flavor id at most 36|
+||region = 255|cloud region name at most 255|
+|Image association|himage = 36|hybrid image id at most 26|
+||image = 36|cloud image id at most 36|
+||region = 255|cloud region name at most 255|
+|Network association|hnetwork = 36|hybrid network id at most 26|
+||network = 36|cloud network id at most 36|
+||region = 255|cloud region name at most 255|
