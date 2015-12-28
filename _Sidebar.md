@@ -43,6 +43,7 @@
  - [[Migration accross clouds | Migration accross clouds]]
  - [[FS Gateway API v1.0 | FS Gateway API v1.0]]
  - [[Cloud Management Service (CMS) API v1.0 |Cloud Management Service (CMS) API v1.0]]
+ - [[Cloud Scaling API v1.0 | Cloud Scaling API v1.0]] 
  - [[DPaaS  (Smaug) API v1.0 | DPaaS  (Smaug) API v1.0]]
  - [[Cloud Volume Restore API v1.0 | Cloud Volume Restore API v1.0]] 
 - Testing Report
