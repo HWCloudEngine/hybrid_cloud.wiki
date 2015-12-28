@@ -58,6 +58,8 @@ and provides IP addressing
 
 ## Update external Gw info
 
+##Create Floating IP
+
 
 # Feature Specifications
 
