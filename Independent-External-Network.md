@@ -57,6 +57,12 @@ Create Router as following:
   - Nuetron server receive api request,create openstack object, and store them in database
 ## Update external Gw info
 ![](http://f1.freep.cn/558151/UpdateRouterGWInfo.jpg)
+Create Router as following:
+  - user send openstack restful api request to neutron server for update router gw info.
+  - Nuetron server receive api request,update openstack ojbect and database
+  - neutron server based on the gateway_external_network_id info of proxy and the ext net of router, schedule the router to an appropriate l3 proxy, inform the proxy the info of the router
+  - the proxy receive the router's info from cascading openstack neutron server by message queue, mapping the object between cascanding openstack and cascadedd openstack, convert the rpc message to stand openstack api request and send them to cascaded openstack
+  - cascaded openstack receive restful api request, creating openstack object and store them in database.
 ##Create Floating IP
 ![](http://f1.freep.cn/558151/CreateFloatingIP.jpg)
 
