@@ -67,6 +67,7 @@ Create Router as following:
 ##Create Floating IP
 ![](http://f1.freep.cn/558151/CreateFloatingIP.jpg)
   - similar as the process of creating router
+
 # Feature Specifications
 ## Function
 |OpenStack API|Sub API|Support|
