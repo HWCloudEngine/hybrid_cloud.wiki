@@ -51,9 +51,9 @@ A url to handle the alarm using native API.
 
 >resources:
 
-  ...
+>  ...
 
-  the_resource:
+>  the_resource:
 
     type: OS::Heat::ReglarScalingPolicy
 
