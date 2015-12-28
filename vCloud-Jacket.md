@@ -72,9 +72,17 @@
 
 # Key Feature Design
 
-## Spawn VM
+## Spawn VM from image
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-futrue1.PNG)
+
+Main process:
+- Find the associated vapp template in vCloud Director/vCloud Air.
+- Prepare server metadata and create vapp with proper network interface.
+- When the instance started, with the metadata info, it will be configured to connect to hyper-api and neutron server.
+- Hyper-agent will get the tenant vm info(image, port...),  then fetch the images from the image Repo, create and config the container.
+- Start neutron openvswitch agent, security group and tunnel will be configured. 
+- Start the container.
 
 # Feature Specifications
 
