@@ -47,8 +47,6 @@ A url to handle the alarm using native API.
 
 >heat_template_version: 2015-04-30
 
-...
-
 resources:
 
   the_resource:
