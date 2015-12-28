@@ -2,7 +2,7 @@
 
 We use the Hear resource type to implement the scaling group accross clouds and the scaling policy.
 
-![1](http://d3.freep.cn/3tb_1512281111153qbx558034.png)
+![1](http://d2.freep.cn/3tb_151228145417py4v558034.png)
 
 ## Modules Description
 
