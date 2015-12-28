@@ -6,10 +6,17 @@ A traditional Cloud Broker can provider a basic multi-cloud management function,
 >This Hybrid Cloud Project is targeting to find such a solution.
 
 # Hybrid Cloud Typical Use Case
-A typical web application is composed with 3 different tiers, the load balancer tier, the web front tier, and the app backend tier. To maximum the bandwidth usages(Public cloud alway have much more internet bandwidth than private cloud), and also keep security sensitive part under control. Deploy non-critical Application (Web Front) in multiple suitable Public cloud and deploy critical application(APP backend) in private cloud is an good practice. Most End-user data flow will be terminated in web front after they access most static web pages, and very few data will come to APP backend. This will obviously improve end-user experience. ![Cross Cloud Deployment Use Case](https://help.github.com/assets/images/site/fork-a-repo.gif)
+A typical web application is composed with 3 different tiers, the load balancer tier, the web front tier, and the app backend tier. To maximum the bandwidth usages(Public cloud alway have much more internet bandwidth than private cloud), and also keep security sensitive part under control. Deploy non-critical Application (Web Front) in multiple suitable Public cloud and deploy critical application(APP backend) in private cloud is an good practice. Most End-user data flow will be terminated in web front after they access most static web pages, and very few data will come to APP backend. This will obviously improve end-user experience. 
+![Cross Cloud Deployment Use Case](https://help.github.com/assets/images/site/fork-a-repo.gif)
 
-Auto Scaling the application into Public Cloud to solve  the “Cloud Burst” challenge & enable Dev&Test in public Cloud instead of private cloud.  
-Easy migrating between Private Cloud and Public Cloud without changing any configuration, which give end-user the freedom to choose suitable cloud in different life cycle.
+In some cases, user would not like to put anything in public cloud if not necessary. User would like to put all parts of the application in private cloud usually, and they would like to scale the web front end in case of there is a 'Cloud Burst' comes. For example, I have a online shopping mall in my private cloud, the system resource and internet bandwidth is enough in normal case. But there will have a bottleneck in big festival period, so I would like to scale out my application to public cloud in that period, and I would like to scale in my application back to private cloud after the big festival. 
+![Cloud Burst Use Case](https://help.github.com/assets/images/site/fork-a-repo.gif)
+
+Public cloud resource is cost saving in some cases, user would use the public cloud resource to do some new system development and testing, and then deploy it into the private cloud for enterprise internal usage. There are also some inverse use case. User would use their private cloud to do the development and testing infrastructure for some security and latency sensitive reason, and then deploy it into the pubic cloud for public usage.
+![Cross Cloud Migrate/Clone Use Case](https://help.github.com/assets/images/site/fork-a-repo.gif)
+
+In traditional private cloud solution, if one enterprise user want to recovery application from disaster, he need create three data center in two different location typically. This is a high cost solution. By introducing hybrid cloud solution, user can use one or two public cloud as his private cloud recovery point.
+![Cross Cloud DR Use Case](https://help.github.com/assets/images/site/fork-a-repo.gif)
 
 
 
