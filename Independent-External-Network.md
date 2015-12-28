@@ -63,7 +63,7 @@ Create Router as following:
   - neutron server based on the gateway_external_network_id info of proxy and the ext net of router, schedule the router to an appropriate l3 proxy, inform the proxy the info of the router
   - the proxy receive the router's info from cascading openstack neutron server by message queue, mapping the object between cascanding openstack and cascadedd openstack, convert the rpc message to stand openstack api request and send them to cascaded openstack
   - cascaded openstack receive restful api request, creating openstack object and store them in database. inform l3 agent a router has been update
- - the l3 agent receive the router's info by message queue, convert the cloud's pulic ip to cloud private ip, by boto(aws) or restful api to inform cloud address association, use linux namespace to create user's router
+  - the l3 agent receive the router's info by message queue, convert the cloud's pulic ip to cloud private ip, by boto(aws) or restful api to inform cloud address association, use linux namespace to create user's router
 ##Create Floating IP
 ![](http://f1.freep.cn/558151/CreateFloatingIP.jpg)
 
