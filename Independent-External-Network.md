@@ -1,8 +1,4 @@
 # Architecture Design
-
-Work flow as following:
-![](http://f1.freep.cn/558151/UpdateRouterGWInfo.jpg)
-
 Architeture as following:
 ![](http://f1.freep.cn/558151/IndependentExternalNetwork.jpg)
 
@@ -53,6 +49,7 @@ and provides IP addressing
    Based on the tricile project, no addtional object added
 
 # Key Feature Design
+Work flow as following:
 ## Create Router
 ![](http://f1.freep.cn/558151/CreateRouter.jpg)
 ## Update external Gw info
