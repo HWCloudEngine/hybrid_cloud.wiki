@@ -1,7 +1,4 @@
 
-
->    -- 王烽 (介绍我们的项目运作和管理方式，说明特性提交流程、代码提交流程、CI/CD流程、外部项目的集成流程)
-
 > ***Note***: 
 > *This guide is for '**shadow projects**' only,  openstack projects should follow opentack workflow these 'shadow projects' are **NOT** Real opensource projects, so we don't accept the code contribution except Huawei team.*
 
