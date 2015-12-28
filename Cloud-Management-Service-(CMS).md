@@ -49,7 +49,7 @@ We add a new resource type in Heat, so we can also use heat-engine to add a clou
 
 *** Cloud ***
 |Parameter|Type|Description|
-|:--|:--|:--|:--
+|:--|:--|:--
 |CLOUD_TYPE|string|"AWS", "vCloud", "OpenStack".
 |REGION_NAME|plain|string|Region name.
 |AVAILABILITY_ZONE|string|Availability zone.
