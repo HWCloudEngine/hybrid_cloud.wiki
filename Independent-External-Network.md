@@ -54,6 +54,10 @@ and provides IP addressing
 # Object Design
    Based on the tricile project, no addtional object added
 # Key Feature Design
+## Create Router
+
+## Update external Gw info
+
 
 # Feature Specifications
 
