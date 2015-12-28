@@ -29,6 +29,7 @@ When hybrid-cloud manager add the OpenStack private cloud, the following paramet
 |VPN Private Data IP|String|VPN Gateway's Data private IP
 |VPN Private Data Subnet|String|VPN Gateway's Data private subnet for VPN tunnel
 |Domain|String|OpenStack private cloud's domain
+|URL|String|OpenStack management url
 |AZ|String|OpenStack private cloud's avaiability zone
 
 ## Which Configuations Modified?
