@@ -52,10 +52,11 @@ User can use Openstack Heat Orchestrataion functions to scale APP from one cloud
 ![App scaling across Clouds](https://help.github.com/assets/images/site/fork-a-repo.gif)
 
 ## Feature 3 App migrating across Clouds
-User can use extended inter-cloud migration API to move APP from one cloud to another cloud. User just need specify the VM and .
-![App scaling across Clouds](https://help.github.com/assets/images/site/fork-a-repo.gif)
+User can use extended inter-cloud migration API to move APP from one cloud to another cloud. User just need specify the VM and target cloud data center and availability zone, system will automatically do the following work including system image snapshot, inter-cloud transport and conversion, network extending from original cloud to target cloud, VM rebuilding, data volume transport and attaching. User could also choose to not move the system image and just rebuild a VM in new cloud and move the data volume to new cloud.
+![App migrating across Clouds](https://help.github.com/assets/images/site/fork-a-repo.gif)
 
-
+## Feature 4 App Disaster Recovery across Clouds
+User can use extended inter-cloud migration API to move APP from one cloud to another cloud. User just need specify the VM and target cloud data center and availability zone, system will automatically do the following work including system image snapshot, inter-cloud transport and conversion, network extending from original cloud to target cloud, 
 
 
 
