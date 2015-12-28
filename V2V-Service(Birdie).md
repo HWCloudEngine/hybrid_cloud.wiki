@@ -8,10 +8,10 @@
 V2V service as a independent service in hybrid-cloud,which is used to migrate virtual machines and data volume cross different cloud.The
 service can Significantly improve migration performance and don't depend on the function of export/import image of provider cloud.
  
-#### v2v service composition api
-the v2v service composition api is the external interface of v2v service,encapsulating v2v service functions.
+#### ResCloneAccrosClouds Service
+the resCloneAccrosClouds service call VMCloneAccrossClouds service's api to clone a tenant's resources to others cloud 
 
-#### v2v service
+#### VMCloneAccrossClouds Service
 * Providing virtual machine migrating and transaction list interface for external calls.
 * Interacting with openstack to do vm/volume operators.
 * Telling v2v gateway to do data operators.
@@ -78,7 +78,7 @@ Transaction object
 |:--|:--|:--
 |vms|100|the count of clone vms in a transaction
 |data volumes |100|the count of clone date volumes in a transaction
-|transaction |10|the count of parallel transactions between different cloud
+|transaction |50|the count of parallel transactions between different cloud
  
 ## Function
 
