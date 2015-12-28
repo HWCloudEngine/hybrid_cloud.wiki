@@ -1,64 +1,77 @@
 # OS::Heat::ScalingGroupAccrossClouds
 
-A resource to manage scaling of OS::Heat::ScalingGroupAccrossClouds.
+An scaling group accross clouds that can scale arbitrary resources.
 
 ## Required Properties
-### adjustment_type
 
-Type of adjustment (absolute or percentage).
+### max_size
 
-String value expected.
+Maximum number of resources in the group.
+
+Integer value expected.
 
 Can be updated without replacement.
 
-Allowed values: Now just support exact_capacity
+The value must be at least 0.
 
-### auto_scaling_group_id
+### min_size
 
-Scaling group accross clouds ID to apply policy to.
+Minimum number of resources in the group.
 
-String value expected.
+Integer value expected.
 
-Updates cause replacement.
+Can be updated without replacement.
 
-### scaling_adjustment
+The value must be at least 0.
 
-A string to describe the size of each availability zone of adjustment.
+### resource
+
+Resource definition for the resources in the group, in HOT format. The value of this property is the definition of a resource just as if it had been declared in the template itself.
+
+Map value expected.
+
+Can be updated without replacement.
+
+## Optional Properties
+
+### desired_capacity
+
+Desired initial number of resources in each availability zone, such as "[az1:1, az2:2, az3:3]".
 
 String value expected.
 
 Can be updated without replacement.
 
 ## Attributes
-### alarm_url
 
-A signed url to handle the alarm.
+### current_size
 
-### show
+The current size of resources in the ScalingGroupAccrossClouds.
 
-Detailed information about resource.
+### outputs
 
-### signal_url
+A map of resource names to the specified attribute of each individual resource. Requires heat_template_version: 2014-10-16 or higher.
 
-A url to handle the alarm using native API.
+### outputs_list
+
+A list of the specified attribute of each individual resource. Requires heat_template_version: 2014-10-16 or higher.
+show
 
 ## HOT Syntax
 
-> heat_template_version: 2015-04-30
-
- resources:
-
-   the_resource:
-
-     type: OS::Heat::ReglarScalingPolicy
-
-     properties:
-
-       adjustment_type: String
-
-       auto_scaling_group_id: String
-
-       scaling_adjustment: String
+heat_template_version: 2015-04-30
+...
+resources:
+  ...
+  the_resource:
+    type: OS::Heat::AutoScalingGroup
+    properties:
+      cooldown: Integer
+      desired_capacity: Integer
+      max_size: Integer
+      min_size: Integer
+      resource: {...}
+      rolling_updates: {"min_in_service": Integer, "max_batch_size": Integer, "pause_time": Number}
 
 
 # OS::Heat::ReglarScalingPolicy
