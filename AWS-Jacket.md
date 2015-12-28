@@ -78,7 +78,11 @@
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-future2.PNG)
 
 Main process:
-- Nova-driver:
+- Find the associated image in EC2.
+- Prepare server metadata and create ec2 instance with proper network interface.
+- When the instance started, with the metadata info, it will be configured to connect to hyper-api and neutron server.
+- Hyper-agent will get the tenant vm info(image, port...),  then fetch the images from the image Repo, create and config the container.
+- Start the container.
 
 # Feature Specifications
 
