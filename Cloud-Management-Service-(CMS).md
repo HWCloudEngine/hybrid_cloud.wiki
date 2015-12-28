@@ -47,7 +47,7 @@ CMS-CONFENGINE does the main work of configurating the HybridCloud system and th
 #### heat resource type
 We add a new resource type in Heat, so we can also use heat-engine to add a cloud to hybrid cloud system.
 
-*** Cloud
+*** Cloud ***
 |Parameter|Type|Description|
 |:--|:--|:--|:--
 |CLOUD_TYPE|string|"AWS", "vCloud", "OpenStack".
