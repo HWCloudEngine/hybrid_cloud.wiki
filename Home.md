@@ -1,4 +1,4 @@
->**More** and more enterprise are thinking about how to leverage the usage of private cloud and public cloud. Public cloud have very good scalability and have cost advantage in many cases, and Private cloud have more security assurance and have more feasibility for IT administrator. It is a hard decision to choose just one of them.
+>**More** and more enterprise are thinking about how to leverage the usage of private cloud and public cloud. Public cloud have very good scalability and have cost advantage in many cases, while Private cloud have more security assurance and have more feasibility for IT administrator. It is a hard decision to choose just one of them.
 A traditional Cloud Broker can provider a basic multi-cloud management function, but it is not a good experience for the administrator, since they still feels like they are using multiple separated clouds with a unified UI style. What's worse is that they need to learn one more type of operational mode and API besides the existing clouds APIs.
 
 >A hybrid cloud solution is required. It should provide smooth inter-cloud management which makes you feels just like managing one cloud, and it should provide a existing standard API and operational mode which makes you shorten learning curve and easy to integrate with industry existing services.
@@ -16,7 +16,14 @@ Public cloud resource is cost saving in some cases, user would use the public cl
 ![Cross Cloud Migrate/Clone Use Case](https://help.github.com/assets/images/site/fork-a-repo.gif)
 
 In traditional private cloud solution, if one enterprise user want to recovery application from disaster, he need create three data center in two different location typically. This is a high cost solution. By introducing hybrid cloud solution, user can use one or two public cloud as his private cloud recovery point.
-![Cross Cloud DR Use Case](https://help.github.com/assets/images/site/fork-a-repo.gif)
+![Cross Cloud DR Use Case](https://help.github.com/assets/images/site/fork-a-repo.gif)  
+
+
+# Hybrid Cloud Challenges
+The first challenge to provide a good hybrid cloud solution is the API Model. Different clouds are using very different model to manage their resources. For example, AWS use subnet based ACL rules and VM based security group to enforce the tenant security, Openstack use tenant project based Firewall and VM based security group instead, while Vmware vCloud only prvide tenant based firewall. AWS use AMI as the image management method, Openstack use Qcow2, vCloud use OVF, and Azure use VHD. Different clouds also have some basic function different, if we take Openstack as an API function baseline, AWS have 90% same API functions, Vmware vCloud only have 60%, and Azure have about 70%. 
+In traditional Cloud Broker solution, user need to know the different between under-layer clouds. Even the user have a unified Portal and API to operate under-layer clouds, they still need to specify different parameters when applying resource in different cloud.
+
+   
 
 
 
