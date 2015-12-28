@@ -1,4 +1,4 @@
-# Architecture Design
+![](http://f1.freep.cn/558151/UpdateRouterGWInfo.jpg)# Architecture Design
 
 ## Layer 0
 ![](http://f1.freep.cn/558151/IndependentExternalNetwork.jpg)
@@ -57,7 +57,7 @@ and provides IP addressing
 ## Create Router
 ![](http://f1.freep.cn/558151/CreateRouter.jpg)
 ## Update external Gw info
-
+![](http://f1.freep.cn/558151/UpdateRouterGWInfo.jpg)
 ##Create Floating IP
 ![](http://f1.freep.cn/558151/CreateFloatingIP.jpg)
 # Feature Specifications
