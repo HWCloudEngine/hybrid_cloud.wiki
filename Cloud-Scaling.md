@@ -22,6 +22,8 @@ We use the Hear resource type to implement the scaling group accross clouds and 
 
 # Object Design
 
+![2](http://d2.freep.cn/3tb_151228102934kxtv558034.png)
+
 # Key Feature Design
 
 # Feature Specifications
