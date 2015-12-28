@@ -59,19 +59,31 @@ show
 
 ## HOT Syntax
 
-heat_template_version: 2015-04-30
-...
-resources:
-  ...
-  the_resource:
-    type: OS::Heat::AutoScalingGroup
-    properties:
-      cooldown: Integer
-      desired_capacity: Integer
-      max_size: Integer
-      min_size: Integer
-      resource: {...}
-      rolling_updates: {"min_in_service": Integer, "max_batch_size": Integer, "pause_time": Number}
+> heat_template_version: 2015-04-30
+>  
+>  ...
+>  
+>  resources:
+>  
+>    ...
+>  
+>    the_resource:
+>  
+>      type: OS::Heat::AutoScalingGroup
+>  
+>      properties:
+>  
+>        cooldown: Integer
+
+>        desired_capacity: Integer
+
+>        max_size: Integer
+
+>        min_size: Integer
+
+>        resource: {...}
+
+>        rolling_updates: {"min_in_service": Integer, "max_batch_size": Integer, "pause_time": Number}
 
 
 # OS::Heat::ReglarScalingPolicy
