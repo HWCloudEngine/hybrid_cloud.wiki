@@ -45,9 +45,9 @@ The main procedure:
 
 |Specification|Supported?|Description
 |:--|:--|:--
-|Clone vm |Y|clone vms having no data volume in different clouds
+|Clone vm without data volume|Y|clone vms having no data volume in different clouds
 |Clone data volume |Y|clone only volume in different clouds
-|Clone vm and data volume |Y|clone vms and its data volume in different clouds
+|Clone vm with data volume |Y|clone vms and its data volume in different clouds
 
 ## Performance
 
