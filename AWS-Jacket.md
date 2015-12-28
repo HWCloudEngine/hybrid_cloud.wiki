@@ -83,7 +83,6 @@
 |OpenStack API|Sub API|Support|
 |:--|:--|:--|:--
 |Create Server|from Image|Y
-||from volume|Y
 ||with multi-volume|Y
 ||with multi-port|Y
 ||with fixed IP|Y
