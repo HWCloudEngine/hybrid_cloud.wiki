@@ -1,6 +1,6 @@
 
 > ***Note***: 
-> *This guide is for '**shadow projects**' only,  openstack projects should follow opentack workflow these 'shadow projects' are **NOT** Real opensource projects, so we don't accept the code contribution except Huawei team.*
+> *This guide is for '**shadow projects**' only,  openstack projects should follow opentack workflow. These 'shadow projects' are **NOT** Real opensource projects, so we don't accept the code contribution except Huawei team.*
 
 
 Hybrid Cloud Technical Project is a research project, initiated by Huawei ITPL. This project is still under development and include several open resource projects on github:
