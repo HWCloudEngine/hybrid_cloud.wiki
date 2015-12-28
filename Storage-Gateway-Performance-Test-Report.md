@@ -107,9 +107,9 @@ Ceph has almost 20 times latency of DsWare. This result shows a low efficiency o
 ### physical
 |item|number|details|
 |:--|:--|:--
-**|cpu|3 PCs| e6000 bh622, each with 2 * Intel(R) Xeon(R) CPU E5-2620 @ 2.00GHz
-**|mem|3 PCs| e6000 bh622, each with 12 * DIMM000,Ramaxel, 8192 MB, 1600 MHz
-**|hdd|3 PCs| e6000 bh622, each with 2 300G SAS
+|cpu|3 PCs| e6000 bh622, each with 2 * Intel(R) Xeon(R) CPU E5-2620 @ 2.00GHz
+|mem|3 PCs| e6000 bh622, each with 12 * DIMM000,Ramaxel, 8192 MB, 1600 MHz
+|hdd|3 PCs| e6000 bh622, each with 2 300G SAS
 |network|3 PCs|1GE
 
 ### virtualization on vmware EsxServer
