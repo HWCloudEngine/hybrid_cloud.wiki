@@ -82,6 +82,7 @@ Main process:
 - Prepare server metadata and create ec2 instance with proper network interface.
 - When the instance started, with the metadata info, it will be configured to connect to hyper-api and neutron server.
 - Hyper-agent will get the tenant vm info(image, port...),  then fetch the images from the image Repo, create and config the container.
+- Start neutron openvswitch agent, security group and tunnel will be configured. 
 - Start the container.
 
 # Feature Specifications
