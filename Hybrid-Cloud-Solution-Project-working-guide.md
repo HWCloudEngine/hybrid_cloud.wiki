@@ -83,48 +83,83 @@ Architect, designers
  architect, project manager,  team leaders, relevant developers
  
 
-
 ----------
 
 
 How to track features and high level design
 ---
 
-The Flow:
+As the working flow above:
 
 1. Open an new issue on [github issue tracker](https://github.com/Hybrid-Cloud/hybrid_cloud/issues),  labeled as *feature*, and include: 
 
    - description of feature
    - the link of High Level Design document. The HLD include the interactive flow of different module(service).
 
-2. Everyone review and discuss the HLD under this feature .
-4. 3.  Document design on [wiki](https://github.com/Hybrid-Cloud/hybrid_cloud/wiki).  
+2. Everyone can review it. Now we use issue to review. We plan to use gerrit to reivew .
+3.  Document HLD design on [wiki](https://github.com/Hybrid-Cloud/hybrid_cloud/wiki).  
+4. After developing and testing, manager close this feature.
+
+> **High Level Design (HLD):**
+> HLD is the design of a feature. HLD treat services as black box and should include:
+> 
+>   -  The interactive flow of different services.
+>   - The functionality of different services.
+>   - The key techniques and component analysis
 
 
-How to track module functions and design
+How to track services functions and design
 ---
+As the working flow above:
 
-
-How to report and track bugs
+ 1. According to HLD, submit BP to different sub-projects
+ 2. Designer design for this BP
+ 3. Core members review it
+ 4. If approved, assign this BP to an developer
+ 
+ How to commit and review code
 ----
+As the working flow above:
 
-How to track other tasks
----
-The task/todos means non-develop tasks, include:
- - List item
-
-except:
- - Features
- - Bugs
-
-
-How to commit and review code
-----
+1. coding
+2. commit the code to gerrit to review. The gerrit configuration guide is [here]()
+3. Core members review the code
+4. if approved, merge codes to github project
 
 How to build and test automatically
 ----
+As the working flow above, we use jekins to build and test daily. 
+
+1. download source code from github projects automatically
+2. Build
+3. Unit Test
+4. Integration Test
+5. Send result
+
+How to report and track bugs
+----
+As the working flow above, 
+
+ 1. report bugs to separated sub-projects, using github issue tracker
+ 2. Core member review it
+ 3. if confirmed, core member assign it to a developer
+ 4. developer coding
+ 5. developer commit codes
+ 6. core member review it.
+ 7. if approved, merge codes to github project
+ 8. automatically testing
+ 9. if passed, core member close this bug
 
 
+How to track other tasks/todos
+---
+These task/todos means some non-develop tasks, like:
 
-How to integrate with FusionSphere
------
+ - Build CI/Environment
+ - Prepare marketing event
+ - Tasks for openstack community contribution
+ - etc...
+
+We use the issue tracker of github project *hybrid_cloud* to track these tasks/todos, which labeled as 'task'
+
+
