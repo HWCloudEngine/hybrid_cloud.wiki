@@ -35,7 +35,7 @@ Could we find a new solution which could provide a smooth workload move or clone
 
 
 # Hybrid Cloud Solution Introduction
-To solve all the above challenges, we setup this hybrid cloud solution project. 
+To solve all the above challenges, Huawei initiate this hybrid cloud solution project. 
 In this solution, we will have two parts of building blocks. One is the Cloud Broker part, it works like a traditional multi-cloud broker, which proxy all kinds of under-layer clouds including vmware private cloud, openstack private cloud, and public clouds like AWS, Azure, and also Openstack based public cloud. The big different between this new cloud broker with a traditional cloud broker is that the new broker will fully compatible with standard Openstack API. This have a very big advantage, user can integrate their services or third-party services with the hybrid cloud. Once the user could manage Openstack, he or she could manage AWS and Vmware cloud without changing any code.
 The second part is the Cloud GW (GW is short for Gateway). The Cloud GW is cloud related, each cloud have different Cloud GW. The cloud GW is also feature dependent, different features requires different gateway. The features may include unified management feature, layer 2 or layer 3 network across cloud feature, migration across cloud feature, disaster recovery feature and so on.
 ![Hybrid Cloud Solution Introduction](https://help.github.com/assets/images/site/fork-a-repo.gif)
@@ -56,20 +56,14 @@ User can use extended inter-cloud migration API to move APP from one cloud to an
 ![App migrating across Clouds](https://help.github.com/assets/images/site/fork-a-repo.gif)
 
 ## Feature 4 App Disaster Recovery across Clouds
-User can use extended inter-cloud migration API to move APP from one cloud to another cloud. User just need specify the VM and target cloud data center and availability zone, system will automatically do the following work including system image snapshot, inter-cloud transport and conversion, network extending from original cloud to target cloud, 
+User can create a volume with disaster recovery feature. When creating a volume in cloud A, user can also specify a replica zone for the volume. If specified, system will do periodical incremental backup across cloud for that volume. If the source cloud became faulty, user could recovery the VM/network/volume with a single click.
+![App Disaster Recovery across Clouds](https://help.github.com/assets/images/site/fork-a-repo.gif)
 
+## Feature 5 Deploy Docker App across clouds in seconds
+With a hybrid cloud infrastructure, user can not only deploy VMs and also deploy Containers across clouds. User can create a kubernetes cluster with multiple MINION nodes across different clouds. Then user could deploy their docker application accross clouds in seconds.
+![Deploy Docker App across clouds in seconds](https://help.github.com/assets/images/site/fork-a-repo.gif)
 
-
-
-
-
-
-
-   
-
-
-
-
-
-
+## Demos
+You can find out a demo recording from the below link. Our live demo system will be online soon, please keep contact with us.
+![Hybrid Cloud Demo](https://help.github.com/assets/images/site/fork-a-repo.gif)
 
