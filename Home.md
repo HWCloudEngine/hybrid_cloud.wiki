@@ -37,6 +37,8 @@ Could we find a new solution which could provide a smooth workload move or clone
 # Hybrid Cloud Solution Introduction
 To solve all the above challenges, we setup this hybrid cloud solution project. 
 In this solution, we will have two parts of building blocks. One is the Cloud Broker part, it works like a traditional multi-cloud broker, which proxy all kinds of under-layer clouds including vmware private cloud, openstack private cloud, and public clouds like AWS, Azure, and also Openstack based public cloud. The big different between this new cloud broker with a traditional cloud broker is that the new broker will fully compatible with standard Openstack API. This have a very big advantage, user can integrate their services or third-party services with the hybrid cloud. Once the user could manage Openstack, he or she could manage AWS and Vmware cloud without changing any code.
+The second part is the Cloud GW (GW is short for Gateway). The Cloud GW is cloud related, each cloud have different Cloud GW. The cloud GW is also feature dependent, different features requires different gateway. The features may include unified management feature, layer 2 or layer 3 network across cloud feature, migration across cloud feature, disaster recovery feature and so on.
+
 
 
 
