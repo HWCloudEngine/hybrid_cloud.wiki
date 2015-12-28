@@ -65,11 +65,8 @@ Work flow as following:
 ||add interface to router|Y
 ||delete interface to router|Y
 ||update gw info|Y
-||floatingip operation|Y
 ||enable snat|Y
-||The ExtraRoute Extension |Y
-||L3 Agent Scheduler |Y
+|floatingip operation||Y
+|The ExtraRoute Extension| |Y
+|L3 Agent Scheduler||Y
 
-## Performance
-|Resource|Specification|
-|:--|:--
