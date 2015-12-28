@@ -64,14 +64,22 @@ Transaction object
       * delete Transaction object
 4. import_transaction:
       * query export_transaction's status
-      * pull data file form other agent vm
-      * create transaction object and update transaction s	        
-      * clear agent vm and data transferring network
+	  * pull data file form other agent vm
+	  * create transaction object and update transaction status
+	  * clear agent vm and data transferring network
 
 [[https://raw.githubusercontent.com/llhuii/hybrid_cloud_images/master/v2v_service_2.png]]
 
 # Feature Specifications
 
+## Function
+
+|object|specifications|Description
+|:--|:--|:--
+|vms|100|the count of clone vms in a transaction
+|data volumes |100|the count of clone date volumes in a transaction
+|transaction |10|the count of parallel transactions between different cloud
+ 
 ## Function
 
 ## Performance
