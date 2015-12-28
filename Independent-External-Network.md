@@ -61,6 +61,7 @@ Work flow as following:
 ## Function
 |OpenStack API|Sub API|Support|
 |:--|:--|:--|:--
-|Create Router||Y
-||with multi-volume|Y
+|Create Router||
+||add interface to router|Y
+||update gw info|Y
 
