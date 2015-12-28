@@ -45,16 +45,18 @@ A url to handle the alarm using native API.
 
 ## HOT Syntax
 
->heat_template_version: 2015-04-30
-resources:
-  the_resource:
-    type: OS::Heat::ReglarScalingPolicy
+> heat_template_version: 2015-04-30
+ resources:
 
-    properties:
+   the_resource:
 
-      adjustment_type: String
+     type: OS::Heat::ReglarScalingPolicy
 
-      auto_scaling_group_id: String
+     properties:
 
-      scaling_adjustment: String
+       adjustment_type: String
+
+       auto_scaling_group_id: String
+
+       scaling_adjustment: String
 
