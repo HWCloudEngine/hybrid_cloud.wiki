@@ -2,7 +2,7 @@
 
 We use the Hear resource type to implement the scaling group accross clouds and the scaling policy.
 
-![1](http://d3.freep.cn/3tb_15122808522691cf558034.png)
+![1](http://d3.freep.cn/3tb_1512281111153qbx558034.png)
 
 ## Modules Description
 
@@ -22,9 +22,32 @@ We use the Hear resource type to implement the scaling group accross clouds and 
 
 # Object Design
 
-![2](http://d2.freep.cn/3tb_151228102934kxtv558034.png)
+![2](http://d2.freep.cn/3tb_151228111115ub68558034.png)
+
+We add two new resource types in Heat, one is ScalingGroupAccrossClouds based on ServerGroup, the other one is RegularScalingPolicy based ScalingPolicy. Their propertiries and attributes are almost same with ScalingGroup and ScalingPolicy, we just descript the differences.
+
+## ScalingGroupAccrossClouds
+
+|property|type|Description
+|:--|:--|:--
+|desired_capacity|String|The desired capacity in the avaiability zones. In the string, users can use the list to describe the capacity in each az, but the total capacity need be less than or equal the max_size, just like:"[az1:2, az2:3]".
+|max_size|Integer|The total max size in the scaling group.
+|min_size|Integer|The total min size in the scaling group.
+|loadbalancer|UUID|Just like the property in AutoScalingGroup.
+|vpc_identify|UUID|Just like the property in AutoScalingGroup.
+
+## RegularScalingPolicy
+
+|property|type|Description
+|:--|:--|:--
+|adjustment_type|String|Just like the property in ScalingPolicy. But we just support "exact_capacity".
+|auto_scaling_group_id|String|The name of the ScalingGroupAccrossClouds.
+|trigger_time|String|The string will give the trigger time, like "2015-07-01 12:00". We just support the minites given.
+|scaling_adjustmen|String|The capacity will be updated. In the string, users can use the list to describe the capacity in each az, but the total capacity need be less than or equal the max_size, just like:"[az1:2, az2:3]".
 
 # Key Feature Design
+
+![3](http://d2.freep.cn/3tb_1512281111151w5d558034.png)
 
 # Feature Specifications
 
