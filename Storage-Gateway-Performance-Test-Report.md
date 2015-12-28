@@ -125,7 +125,7 @@ Ceph has almost 20 times latency of DsWare. This result shows a low efficiency o
 |:--|:--|:--
 |cpu| 3 PCs| each with 1 vcpu
 |mem| 3 PCs| each with 2G mem
-|hdd| 3 PCs| each with 100G hdd
+|hdd| 3 PCs| each with 100G EBS
 |network|3 PCs|low to medium
 
 ## Software configuration
