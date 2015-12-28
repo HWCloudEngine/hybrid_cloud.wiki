@@ -104,22 +104,59 @@ Ceph has almost 20 times latency of DsWare. This result shows a low efficiency o
 
 ## Configuration
 
-### hardware
+### physical
 |item|number|details|
 |:--|:--|:--
+**|cpu|3 PCs| e6000 bh622, each with 2 * Intel(R) Xeon(R) CPU E5-2620 @ 2.00GHz
+**|mem|3 PCs| e6000 bh622, each with 12 * DIMM000,Ramaxel, 8192 MB, 1600 MHz
+**|hdd|3 PCs| e6000 bh622, each with 2 300G SAS
+|network|3 PCs|1GE
 
 ### virtualization on vmware EsxServer
 |item|number|details|
 |:--|:--|:--
+|cpu| 3 PCs| each with 2 vcpus
+|mem| 3 PCs| each with 2G mem
+|hdd| 3 PCs| each with 100G hdd
+|network|3 PCs|1GE
+
+### virtualization on AWS t2.small
+|item|number|details|
+|:--|:--|:--
+|cpu| 3 PCs| each with 1 vcpu
+|mem| 3 PCs| each with 2G mem
+|hdd| 3 PCs| each with 100G hdd
+|network|3 PCs|low to medium
 
 ## Software configuration
-### hardware
-
-### virtualization
-same as hardware software configuration
+In each test group, each node we have one osd on its only hdd, together with its journaling and data. There's no software optimization on all groups.
 
 ## Test result
-### hardware
-### virtualization
+### physical
+|test case|IOPS|MBPS|Latency(us)|description|
+|:--|:--|:--|:--|:--
+|4k rand read|18805|77|1590||
+|4k rand write|470|1.81|63776||
+|1M seq read|111|114|269||
+|1M seq write|108|111|276||
+
+### virtualization on EsxServer
+|test case|IOPS|MBPS|Latency(us)|description|
+|:--|:--|:--|:--|:--
+|4k rand read|15103|56|2000||
+|4k rand write|333|1.28|82271||
+|1M seq read|83|85|336||
+|1M seq write|84|84|337||
+
+### virtualization on Aws 
+|test case|IOPS|MBPS|Latency(ms)|description|
+|:--|:--|:--|:--|:--
+|4k rand read|3011|12|10||
+|4k rand write|62|0.25|479||
+|1M seq read|15|16|1911||
+|1M seq write|27|27|1010||
 
 ## Conclusion
+1. With the private EsxServer virtualization environment, hardware could get stable performance compared with public cloud provider. Here we can find about 20%~30% performance drop compared with physical environment. In item like 8K sequential read (which we didn't show data here), virtualization group even shows about 20% increase than physical group, which we guess thanks to the read-ahead optimization and read cahe in EsxServer platform.
+
+2. However, in the aws group, things are much worse, where we get only 20%~30% performance compared with physical group. Part of reason is we didn't use IO provision hdd nor high end network, but the long latency should come from the interference among VMs in public cloud.  **Pls. check investigation here:**
