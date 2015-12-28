@@ -6,12 +6,6 @@
 
 ## Interfaces Description
 
-## Layer 1
-
-### Modules Description
-
-### Interfaces Description
-
 # Object Design
 
 # Key Feature Design
