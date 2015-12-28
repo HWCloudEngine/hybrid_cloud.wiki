@@ -34,6 +34,9 @@ Could we find a new solution which could provide a smooth workload move or clone
 ![Smoothly move/clone resources Chanllenge](https://help.github.com/assets/images/site/fork-a-repo.gif)  
 
 
+# Hybrid Cloud Solution Introduction
+To solve all the above challenges, we setup this hybrid cloud solution project. 
+In this solution, we will have two parts of building blocks. One is the Cloud Broker part, it works like a traditional multi-cloud broker, which proxy all kinds of under-layer clouds including vmware private cloud, openstack private cloud, and public clouds like AWS, Azure, and also Openstack based public cloud. The big different between this new cloud broker with a traditional cloud broker is that the new broker will fully compatible with standard Openstack API. This have a very big advantage, user can integrate their services or third-party services with the hybrid cloud. Once the user could manage Openstack, he or she could manage AWS and Vmware cloud without changing any code.
 
 
 
