@@ -73,4 +73,17 @@ When the Crond timer trigger, it will call the singal_url offered by the ReglarS
 
 ## Function
 
+|Specification|Supported?|Description
+|:--|:--|:--
+|Scale out/in at the same time|Y|Scaling Group can scale out/in in the different availability zones.
+|Independent external network|N|Support each availability zone has the independent external network.
+|DNSaaS|N|Support DNS service associating with scaling groups.
+|Auto Scaling|N|Support scaling according to the workload of the VMs.
+|Timeout immediately|Y|When users set a passed time, it will be timeout immediately.
+
 ## Performance
+
+|Specification|Value|Description
+|:--|:--|:--
+|Max groups|1000*100|Each tenant can has 1000 scaling groups.
+|Precision|5 minutes|The period can be set using minute, but it will work in the +-5minutes.
