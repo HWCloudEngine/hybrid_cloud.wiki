@@ -77,6 +77,9 @@
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-future2.PNG)
 
+Main process:
+- Nova-driver:
+
 # Feature Specifications
 
 ## Function
