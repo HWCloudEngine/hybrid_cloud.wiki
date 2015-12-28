@@ -107,5 +107,3 @@ In accordance with supporting at least 1000 vms, the installation and deployment
 |vCpu|4|
 |Memory|8G|
 |Disk|250G|
-|IOPS of the Disk|150|
-|Bandwidth of vNic|1G|
