@@ -69,4 +69,5 @@ Work flow as following:
 ||enable snat|Y
 ||The ExtraRoute Extension |Y
 ||L3 Agent Scheduler |Y
-
+|Resource|Specification|
+|:--|:--
