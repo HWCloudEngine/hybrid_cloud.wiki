@@ -63,6 +63,7 @@ Work flow as following:
 |:--|:--|:--|:--
 |Create Router||
 ||add interface to router|Y
+||delete interface to router|Y
 ||update gw info|Y
 ||floatingip operation|Y
 ||enable snat|Y
