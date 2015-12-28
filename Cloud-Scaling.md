@@ -22,7 +22,7 @@ We use the Hear resource type to implement the scaling group accross clouds and 
 
 # Object Design
 
-![2](http://d2.freep.cn/3tb_151228111115ub68558034.png)
+![2](http://d2.freep.cn/3tb_151228111402x6lf558034.png)
 
 We add two new resource types in Heat, one is ScalingGroupAccrossClouds based on ServerGroup, the other one is RegularScalingPolicy based ScalingPolicy. Their propertiries and attributes are almost same with ScalingGroup and ScalingPolicy, we just descript the differences.
 
@@ -47,7 +47,27 @@ We add two new resource types in Heat, one is ScalingGroupAccrossClouds based on
 
 # Key Feature Design
 
+## Create/Update/Delete A ScalingGroupAccross Clouds
+
 ![3](http://d2.freep.cn/3tb_1512281111151w5d558034.png)
+
+Just like the flow above. We implement the methods of ScalingGroupAccross resource type: handle_create, handle_update and handle_delete.
+
+* handle_create: When we create a stack with the ScalingGroupAccross resouces, we will create a nested stack with the template. In the template, we will description multiply ServerGroups, and each ServerGroup will be give the desired capacity in the avaiability zone.
+* handle_update: When users modify the template of ScalingGroupAccross, handle_update will analyse which properties are modified, and modify the properties in the template of the nested stack.
+* handle_delete: In this method, we will destory the nested stack, and the ServerGroups will be destroied the same time.
+
+## ReglarScalingPolicy
+
+![4](http://d3.freep.cn/3tb_151228113248lxff558034.png)
+
+When create/delete/update the policy, it will call the restful APIs offered by RglTskMng module to create/delete/update the timer. RglTskMng module will call the command to create the timer offred by Crond.
+
+## Trigger
+
+![5](http://d3.freep.cn/3tb_151228113248opbs558034.png)
+
+When the Crond timer trigger, it will call the singal_url offered by the ReglarScalingPolicy. In the handle_signal of ReglarScalingPolicy, it will call the update the template of ScalingGroupAccross, at last the capacity of the ServerGroup in each avaiability zone will be updated.
 
 # Feature Specifications
 
