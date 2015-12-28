@@ -21,9 +21,21 @@ In traditional private cloud solution, if one enterprise user want to recovery a
 
 # Hybrid Cloud Challenges
 The first challenge to provide a good hybrid cloud solution is the API Model. Different clouds are using very different model to manage their resources. For example, AWS use subnet based ACL rules and VM based security group to enforce the tenant security, Openstack use tenant project based Firewall and VM based security group instead, while Vmware vCloud only prvide tenant based firewall. AWS use AMI as the image management method, Openstack use Qcow2, vCloud use OVF, and Azure use VHD. Different clouds also have some basic function different, if we take Openstack as an API function baseline, AWS have 90% same API functions, Vmware vCloud only have 60%, and Azure have about 70%. 
-![Unified API Model Chanllenge](https://help.github.com/assets/images/site/fork-a-repo.gif)  
 In traditional Cloud Broker solution, user need to know the difference between under-layer clouds. Even the solution provide a unified Portal and API for the user to operate under-layer clouds, user still need to specify different parameters when applying resource in different cloud. Even worse thing is that user need to learn the new hybrid API model as well as all the underlay cloud model.
-Could we find a new solution which could provide unified and seamless API model across different cloud? Could we make the hybrid API same as one of existing industry standard API?
+Could we find a new solution which could provide a real unified API model across different clouds? Could we make the hybrid API same as one of existing industry standard API?
+![Unified API Model Chanllenge](https://help.github.com/assets/images/site/fork-a-repo.gif)  
+
+The second challenge is how to simplify the network connectivity across different clouds. In traditional Cloud Broker solution, user need to connect one virtual network in cloud A with anther virtual network in cloud B, by using some manually created VPN or dedicated line. This method makes the network management very hard, user need to do a lots of configuration work after they create a virtual network in any cloud, and user do not know when would the IP address in one cloud conflicted with another cloud, and how many addresses are available. In some cases, if the user need a layer 2 network across different clouds for VM migration and Floating IP switching purpose, it would be a mission impossible in traditional solution.
+Could we find a new solution which could provide a seamless network management across different clouds? Could we support layer 2 or layer 3 virtual network connectivity across clouds, and the user feels like they are operating on a single cloud?
+![Seamless network connectivity Chanllenge](https://help.github.com/assets/images/site/fork-a-repo.gif)  
+
+In some cases, user do not only apply resources in each cloud, they also need to move/clone resources across clouds. In traditional Cloud Broker solution, it is hard to do such movement since each cloud have different type of hypervisor, different type of storage, different type of security model and network capabilities.
+Could we find a new solution which could provide a smooth workload move or clone management across different clouds? Could we support the user just do a simple click and then everything done automatically?
+![Smoothly move/clone resources Chanllenge](https://help.github.com/assets/images/site/fork-a-repo.gif)  
+
+
+
+
 
 
 
