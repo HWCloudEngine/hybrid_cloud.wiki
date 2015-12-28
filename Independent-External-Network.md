@@ -59,8 +59,7 @@ and provides IP addressing
 ## Update external Gw info
 
 ##Create Floating IP
-
-
+![](http://f1.freep.cn/558151/CreateFloatingIP.jpg)
 # Feature Specifications
 
 ## Function
