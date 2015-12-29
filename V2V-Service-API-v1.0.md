@@ -80,7 +80,7 @@ Request body:
 			   "clone_progress_rate": "scheduling"
 		   }
 	    ]
-        }
+       }
     }
 
 Response body:
@@ -108,8 +108,8 @@ Response body:
 			   "uuid": "d84272b4-f7e4-4964-86b3-2a5ef7134be4",
 			   "clone_progress_rate":"scheduling"
 		   }
-		]
-           }
+	      ]
+        }
     }
 	
 ##Delete Transaction 
@@ -171,7 +171,7 @@ Request body:
 			   "uuid": "d30518514fa246f48d3cf57db4d2c593",
 			   "no_sys_vol": "True",
 			   "clone_progress_rate":"finished"
-                 },
+                   },
 		   {
 			   "object_type": "server",
 			   "uuid": "b04bb77b34a84e4499718e81a31af646",
@@ -183,8 +183,8 @@ Request body:
 			   "uuid": "f611f1ac-1f32-4572-8f7e-f88cb2cba204",
 			   "clone_progress_rate":"scheduling"
 		   }  
-		]
-          }
+	    ]
+        }
     }
 
 Response body:
@@ -212,8 +212,8 @@ Response body:
 			   "uuid": "f611f1ac-1f32-4572-8f7e-f88cb2cba204",
 			   "clone_progress_rate":"scheduling"
 		   }   
-		]
-          }
+	   ]
+       }
     }
 	
 ##List Transaction 
@@ -256,8 +256,8 @@ Response body:
 				   "uuid": "f611f1ac-1f32-4572-8f7e-f88cb2cba204",
 				   "clone_progress_rate":"scheduling"
 			   }   
-			  ]
-		       },
+			 ]
+		      },
 		      {
 			   "id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
 			   "type": "import",
@@ -280,10 +280,10 @@ Response body:
 				   "uuid": "f611f1ac-1f32-4572-8f7e-f88cb2cba204",
 				   "clone_progress_rate":"scheduling"
 			   }  
-			]
+			 ]
 		    }
-	     ]
-     }
+	   ]
+      }
 	
 ##Show Transaction 
 
@@ -332,8 +332,8 @@ Response body:
 			   "uuid": "f611f1ac-1f32-4572-8f7e-f88cb2cba204",
 			   "clone_progress_rate":"scheduling"
 		   }  
-		]
-           }
+	    ]
+       }
      }
 
 	
