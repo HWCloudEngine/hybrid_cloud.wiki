@@ -136,7 +136,7 @@ How to report and track bugs
 
 Launchpad bugs are used to track known issues and defects in HybridCloud software.
 
-*Bugs reference*
+###Bugs reference###
 
 Here are the different fields available in Launchpad bugs, and how we use them within the OpenStack project.
 
