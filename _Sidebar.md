@@ -40,7 +40,7 @@
  - [[Storage Gateway (Ceph based solution) | Storage Gateway (Ceph based solution)]]
  - [[WAN Virtualization | WAN Virtualization]]
 - API Reference
- - [[Migration accross clouds | Migration accross clouds]]
+ - [[Migration accross clouds API v1.0| Migration accross clouds API v1.0]]
  - [[FS Gateway API v1.0 | FS Gateway API v1.0]]
  - [[Cloud Management Service (CMS) API v1.0 |Cloud Management Service (CMS) API v1.0]]
  - [[Cloud Scaling Resource Typse v1.0 | Cloud Scaling Resource Typse v1.0]] 
