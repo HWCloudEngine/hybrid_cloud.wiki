@@ -14,8 +14,8 @@ Transaction object
 |:--|:--|:--
 |id|UUID|The id of the transaction in a cloud.
 |Type|String|Action type of the transaction(i.e. export, import).
-|Status|String|The status of Transaction(i.e. creating, processing, finished).
-|Objects|List| The handle objects of Transaction.
+|Status|String|The status of transaction(i.e. creating, processing, finished).
+|Objects|List| The handle objects of transaction.
 
 Transaction status
 
@@ -53,7 +53,7 @@ Error response codes:  Conflict(409)
 |id|plain|csapi:uuid|The id of the transaction.
 |type|plain|xsd:string|The type of a transaction
 |status|plain|xsd:string|The status of transaction
-|Objects|plain|xsd:dict|The clone objects of transaction(i.e. vm, volume).
+|Objects|plain|xsd:list|The clone objects of transaction(i.e. vm, volume).
 
 Request body:
 >
@@ -66,28 +66,28 @@ Request body:
 			   "object_type": "server",
 			   "uuid": "d30518514fa246f48d3cf57db4d2c593",
 			   "no_sys_vol": "True",
-			   "clone_progress_rate":"scheduling"
-           },
+			   "clone_progress_rate": "scheduling"
+                   },
 		   {
 			   "object_type": "server",
 			   "uuid": "b04bb77b34a84e4499718e81a31af646",
 			   "no_sys_vol": "False",
-			   "clone_progress_rate":"scheduling"
+			   "clone_progress_rate": "scheduling"
 		   },
 		   {
 			   "object_type": "volume",
 			   "uuid": "d84272b4-f7e4-4964-86b3-2a5ef7134be4",
-			   "clone_progress_rate":"scheduling"
+			   "clone_progress_rate": "scheduling"
 		   }
 		]
-      }
+          }
     }
 
 Response body:
 >
     {
        "transaction": {
-	       "id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
+	    "id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
            "type": "export",
            "status": "creating",
            "objects": [ 
@@ -96,7 +96,7 @@ Response body:
 			   "uuid": "d30518514fa246f48d3cf57db4d2c593",
 			   "no_sys_vol": "True",
 			   "clone_progress_rate":"scheduling"
-           },
+                  },
 		   {
 			   "object_type": "server",
 			   "uuid": "b04bb77b34a84e4499718e81a31af646",
@@ -109,7 +109,7 @@ Response body:
 			   "clone_progress_rate":"scheduling"
 		   }
 		]
-      }
+           }
     }
 	
 ##Delete Transaction 
@@ -149,7 +149,7 @@ Error response codes:  Conflict(409), Not Found(404)
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
 |id|plain|csapi:uuid|The id of the transaction.
-|Objects(Optional)|plain|xsd:dict|The clone objects of transaction(i.e. vm, volume).
+|Objects(Optional)|plain|xsd:list|The clone objects of transaction(i.e. vm, volume).
 
 #### Response parameters
 |Parameter|Style|Type|Description|
@@ -171,7 +171,7 @@ Request body:
 			   "uuid": "d30518514fa246f48d3cf57db4d2c593",
 			   "no_sys_vol": "True",
 			   "clone_progress_rate":"finished"
-           },
+                 },
 		   {
 			   "object_type": "server",
 			   "uuid": "b04bb77b34a84e4499718e81a31af646",
@@ -184,7 +184,7 @@ Request body:
 			   "clone_progress_rate":"scheduling"
 		   }  
 		]
-      }
+          }
     }
 
 Response body:
@@ -200,7 +200,7 @@ Response body:
 			   "uuid": "d30518514fa246f48d3cf57db4d2c593",
 			   "no_sys_vol": "True",
 			   "clone_progress_rate":"finished"
-           },
+                   },
 		   {
 			   "object_type": "server",
 			   "uuid": "b04bb77b34a84e4499718e81a31af646",
@@ -213,7 +213,7 @@ Response body:
 			   "clone_progress_rate":"scheduling"
 		   }   
 		]
-      }
+          }
     }
 	
 ##List Transaction 
@@ -256,9 +256,9 @@ Response body:
 				   "uuid": "f611f1ac-1f32-4572-8f7e-f88cb2cba204",
 				   "clone_progress_rate":"scheduling"
 			   }   
-			]
-		  },
-		  {
+			  ]
+		       },
+		      {
 			   "id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
 			   "type": "import",
 				"status": "processing",
@@ -281,9 +281,9 @@ Response body:
 				   "clone_progress_rate":"scheduling"
 			   }  
 			]
-		  }
-	   ]
-    }
+		    }
+	     ]
+     }
 	
 ##Show Transaction 
 
@@ -320,7 +320,7 @@ Response body:
 			   "uuid": "d30518514fa246f48d3cf57db4d2c593",
 			   "no_sys_vol": "True",
 			   "clone_progress_rate":"finished"
-           },
+                   },
 		   {
 			   "object_type": "server",
 			   "uuid": "b04bb77b34a84e4499718e81a31af646",
@@ -333,8 +333,8 @@ Response body:
 			   "clone_progress_rate":"scheduling"
 		   }  
 		]
-      }
-    }
+           }
+     }
 
 	
 
