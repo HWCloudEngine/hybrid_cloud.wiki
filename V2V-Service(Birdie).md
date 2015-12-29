@@ -48,7 +48,7 @@ Transaction object
 |:--|:--|:--
 |Type|String|Action type of the Transaction(i.e. export, import).
 |Status|String|The status of Transaction(i.e. creating, progressing, finished).
-|Objects|Dict| The handle objects of Transaction.
+|Objects|List| The handle objects of Transaction.
 
 
 # Key Feature Design
