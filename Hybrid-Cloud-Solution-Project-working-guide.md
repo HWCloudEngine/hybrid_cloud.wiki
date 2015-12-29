@@ -138,7 +138,6 @@ Here are the different fields available in Launchpad bugs, and how we use them w
 
 ***Status***
 
-|||
 |:--|:--
 |name|description
 |New|The bug was just created
