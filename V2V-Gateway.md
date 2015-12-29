@@ -25,8 +25,6 @@ V2V gateway Data manager
 |ITF-V2VGWI|RPC|Telling v2v gateway to do data operators.
 
 
-# Object Design
-
 
 # Key Feature Design
 The main procedure:
