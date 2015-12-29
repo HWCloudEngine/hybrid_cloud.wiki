@@ -139,7 +139,7 @@ Here are the different fields available in Launchpad bugs, and how we use them w
 ***Status***
 
 |name|description
-|:--|:--
+|:---|:--
 |New|The bug was just created
 |Incomplete|The bug is waiting on input from the reporter
 |Confirmed|The bug was reproduced or confirmed as a genuine bug
