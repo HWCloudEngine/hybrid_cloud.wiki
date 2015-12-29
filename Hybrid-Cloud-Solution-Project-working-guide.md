@@ -125,13 +125,9 @@ As the working flow above:
 
 How to build and test automatically
 ----
-As the working flow above, we use jekins to build and test daily. 
 
-1. download source code from github projects automatically
-2. Build
-3. Unit Test
-4. Integration Test
-5. Send result
+We use Jenkins to build our code and run integration test automatically.
+There are two type of triggers in our object, timing trigger and gerrit trigger.
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Hybrid-Cloud-Solution-Project-working-guide/image/How-to-build-and-test-automatically.PNG)
 
