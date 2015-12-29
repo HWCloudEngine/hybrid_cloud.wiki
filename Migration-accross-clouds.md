@@ -15,7 +15,7 @@ Normal response codes 202
 	{
 		"migrate": {
 			"az": "az11--shenzhen--vcloud"
-			"no_sys_vol": "True
+			"no_sys_vol": "True"
 			"nic":[
 					 {
 						"uuid":"8195065c-fea4-4d57-b93f-5c5c63fe90e8",		
