@@ -74,7 +74,7 @@
 
 ## Spawn VM from image
 
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-futrue1.PNG)
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-feature1.PNG)
 
 Main process:
 - Find the associated vapp template in vCloud Director/vCloud Air.
@@ -84,6 +84,10 @@ Main process:
 - Hyper-agent will get the tenant vm info(image, port...),  then fetch the images from the image Repo, create and config the container.
 - Start neutron openvswitch agent, security group and tunnel will be configured. 
 - Start the container.
+
+## Spawn VM from volume
+
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-feature4.PNG)
 
 # Feature Specifications
 
