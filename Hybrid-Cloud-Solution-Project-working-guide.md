@@ -119,7 +119,7 @@ As the working flow above:
 As the working flow above:
 
 1. coding
-2. commit the code to gerrit to review. The gerrit configuration guide is [here]()
+2. commit the code to gerrit to review. The gerrit configuration guide is [here](https://github.com/Hybrid-Cloud/hybrid_cloud/wiki/Git-Review-Configuration-Guide)
 3. Core members review the code
 4. if approved, merge codes to github project
 
