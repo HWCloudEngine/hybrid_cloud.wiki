@@ -59,26 +59,53 @@ Request body:
 >
     {
         "transaction": {
-           "type": "export",
-           "status": "creating",
-           "objects": [ 
+           "resouces": [ 
 		   {
-			   "object_type": "server",
-			   "uuid": "d30518514fa246f48d3cf57db4d2c593",
+                           "resource_type":"server"
+			   "uuid"=[] 
+                           "filter": "project_id=" & "availablity_zone=""
 			   "no_sys_vol": "True",
-			   "clone_progress_rate": "scheduling"
+                           "des_availability_zone":
                    },
-		   {
-			   "object_type": "server",
-			   "uuid": "b04bb77b34a84e4499718e81a31af646",
-			   "no_sys_vol": "False",
-			   "clone_progress_rate": "scheduling"
+                   {
+                           "resource_type":"server"
+			   "uuid"=[] 
+                           "filter": "project_id=" & "availablity_zone=""
+			   "no_sys_vol": "True",
+                           "des_availability_zone":
+                   },
+                   {
+			   "resource_type"="volume"
+                           "uuid"=[] 
+                           "filter": "project_id=" & "availablity_zone=""
+                           "des_availability_zone":
+		   },
+                   {
+			   "resource_type"="network"
+                           "uuid"=[] 
+                           "filter": "project_id="
+		   },
+                   {
+			   "resource_type"="vRouter"
+                           "uuid"=[]
+                           "filter": "project_id="
+                           "ext_net":
 		   },
 		   {
-			   "object_type": "volume",
-			   "uuid": "d84272b4-f7e4-4964-86b3-2a5ef7134be4",
-			   "clone_progress_rate": "scheduling"
-		   }
+			   "resource_type"="loadbalancer"
+                           "uuid"=[]
+                           "filter": "project_id="
+		   },
+		   {
+			   "resource_type"="floatingip"
+                           "uuid"=[]
+                           "filter": "project_id="
+		   },
+                   {
+			   "resource_type"="stack"
+                           "uuid"=[]
+                           "filter": "..."
+		   },
 	    ]
        }
     }
@@ -88,27 +115,55 @@ Response body:
     {
        "transaction": {
 	    "id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
-           "type": "export",
            "status": "creating",
-           "objects": [ 
+           "resouces": [ 
 		   {
-			   "object_type": "server",
-			   "uuid": "d30518514fa246f48d3cf57db4d2c593",
+                           "resource_type":"server"
+			   "uuid"=[] 
+                           "filter": "project_id=" & "availablity_zone=""
 			   "no_sys_vol": "True",
-			   "clone_progress_rate":"scheduling"
-                  },
-		   {
-			   "object_type": "server",
-			   "uuid": "b04bb77b34a84e4499718e81a31af646",
-			   "no_sys_vol": "False",
-			   "clone_progress_rate":"scheduling"
+                           "des_availability_zone":
+                   },
+                   {
+                           "resource_type":"server"
+			   "uuid"=[] 
+                           "filter": "project_id=" & "availablity_zone=""
+			   "no_sys_vol": "True",
+                           "des_availability_zone":
+                   },
+                   {
+			   "resource_type"="volume"
+                           "uuid"=[] 
+                           "filter": "project_id=" & "availablity_zone=""
+                           "des_availability_zone":
+		   },
+                   {
+			   "resource_type"="network"
+                           "uuid"=[] 
+                           "filter": "project_id="
+		   },
+                   {
+			   "resource_type"="vRouter"
+                           "uuid"=[]
+                           "filter": "project_id="
+                           "ext_net":
 		   },
 		   {
-			   "object_type": "volume",
-			   "uuid": "d84272b4-f7e4-4964-86b3-2a5ef7134be4",
-			   "clone_progress_rate":"scheduling"
-		   }
-	      ]
+			   "resource_type"="loadbalancer"
+                           "uuid"=[]
+                           "filter": "project_id="
+		   },
+		   {
+			   "resource_type"="floatingip"
+                           "uuid"=[]
+                           "filter": "project_id="
+		   },
+                   {
+			   "resource_type"="stack"
+                           "uuid"=[]
+                           "filter": "..."
+		   },
+	    ]
         }
     }
 	
