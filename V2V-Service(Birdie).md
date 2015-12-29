@@ -7,11 +7,8 @@
 ### Modules Description
 V2V service as a independent service in hybrid-cloud,which is used to migrate virtual machines and data volume cross different cloud.The
 service can Significantly improve migration performance and don't depend on the function of export/import image of provider cloud.
- 
-#### ResCloneAccrosClouds Service
-the resCloneAccrosClouds service call VMCloneAccrossClouds service's api to clone a tenant's resources to others cloud 
 
-#### VMCloneAccrossClouds Service
+#### Birdie(V2V service)
 * Providing virtual machine migrating and transaction list interface for external calls.
 * Interacting with openstack to do vm/volume operators.
 * Telling v2v gateway to do data operators.
