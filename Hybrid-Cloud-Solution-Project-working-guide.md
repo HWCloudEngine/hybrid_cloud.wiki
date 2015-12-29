@@ -213,11 +213,12 @@ At this stage, a developer will work on a fix. During that time, in order to avo
 Note that Gerrit will automatically set the status and assignee when a change is proposed that mentions the bug number.
 
 **After the change is accepted**
+
 Once the change is reviewed, accepted, and has landed in master, it will automatically move to:
 
 	*Status: Fix Committed
 	
-	When the fix makes it into a milestone or a proposed/* release branch, it will automatically move to:
+When the fix makes it into a milestone or a proposed/* release branch, it will automatically move to:
 
 	*Milestone: Milestone the bug was fixed in
 	*Status: Fix Released
