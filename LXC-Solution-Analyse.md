@@ -105,7 +105,7 @@ Shortages:
 We can use "lxc-device add" command to attach a volume to the container with a specfied dev name. But there is no "lxc-device delete" or "lxc-device remove" command.
 
 Advantages:
-* We can support user to name the device using OpenStack API.
+* We can support users to name the device using OpenStack API.
 * Applications running in the container just see volumes belonging to the container.
 
 Shortages:
