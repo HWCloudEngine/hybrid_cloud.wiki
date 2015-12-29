@@ -150,10 +150,12 @@ Here are the different fields available in Launchpad bugs, and how we use them w
 |Invalid|This is not a bug
 |Opinion|This is a valid issue, but it is the way it should beWon't Fix	This is a valid issue, but we don't intend to fix that
 
+***Importance***
 
-Importance
 This should be set when the status reaches Confirmed stage. It is a combination of short-term impact (unavailability of a feature), long-term impact (data corruption, security breach), number of people affected, and presence of a documented workaround. Use these as guidelines:
 
+|status|description
+|:--|:--
 |Critical|Data corruption / complete failure affecting most users, no workaround
 |High|Data corruption / complete failure affecting most users, with workaround;Failure of a significant feature, no workaround
 |Medium|Failure of a significant feature, with workaround;Failure of a fringe feature, no workaround
@@ -163,51 +165,60 @@ This should be set when the status reaches Confirmed stage. It is a combination 
 
 Note that presence of Critical bugs will delay the release.
 
-Assigned To
+***Assigned To***
+
 The person currently working to fix this bug. Must be set by In progress stage.
 
-Milestone
+***Milestone***
+
 The milestone we need to fix the bug for, or the milestone/version it was fixed in.
 
-Tags
+***Tags***
+
 Free-form tags you can use to search bugs with. Here is the list of official tags.
 
-Bugs lifecycle
+***Bugs lifecycle***
+
 Bugs go through multiple stages before final resolution.
 
-Confirming & prioritizing
+***Confirming & prioritizing***
+
 This stage is about checking that a bug is real and assessing its impact. If you are lacking information to properly reproduce or assess the importance of the bug, you should ask the original reporter for more information and set the bug to:
 
-Status: Incomplete
+****Status: Incomplete****
+
 Once you have reproduced the issue (or are 100% confident that this is indeed a valid bug), you should set:
 
-Status: Confirmed
+****Status: Confirmed****
+
 If you're a core developer or a member of the project bug supervision team, you should also prioritize the bug:
 
-Importance: <Bug impact> (see above)
+****Importance: <Bug impact> (see above)****
 
-Debugging (optional)
+***Debugging (optional)***
+
 This optional stage is about determining how to fix the bug and posting the solution in the comments. Sometimes the implementation of the fix will be straightforward and you would jump directly to bugfixing, but in some other cases, you would just post your complete debugging analysis and give someone else the opportunity of fixing the bug. Then you should ask a core developer or bug supervisor to set:
 
-Status: Triaged
+****Status: Triaged****
 
-Bugfixing
+***Bugfixing***
 At this stage, a developer will work on a fix. During that time, in order to avoid duplicating the work, he should set:
 
-Status: In progress
-Assignee: <yourself>
+****Status: In progress****
+
+****Assignee: <yourself>****
 When the fix is ready, he will propose the change and get it reviewed.
 
 Note that Gerrit will automatically set the status and assignee when a change is proposed that mentions the bug number.
 
-After the change is accepted
+***After the change is accepted***
 Once the change is reviewed, accepted, and has landed in master, it will automatically move to:
 
-Status: Fix Committed
+****Status: Fix Committed****
 When the fix makes it into a milestone or a proposed/* release branch, it will automatically move to:
 
-Milestone: Milestone the bug was fixed in
-Status: Fix Released
+****Milestone: Milestone the bug was fixed in****
+****Status: Fix Released****
 
 
 How to track other tasks/todos
@@ -220,4 +231,3 @@ These task/todos means some non-develop tasks, like:
  - etc...
 
 We use the issue tracker of github project *hybrid_cloud* to track these tasks/todos, which labeled as 'task'
-
