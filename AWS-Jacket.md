@@ -89,6 +89,16 @@ Main process:
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-feature3.PNG)
 
+Main process:
+- Find the associated image in EC2.
+- Prepare server metadata and create ec2 instance with proper network interface.
+- Create and attach volume to ec2 instance.
+- When the instance started, with the metadata info, it will be configured to connect to hyper-api and neutron server.
+- Hyper-agent will get the tenant vm info(image, port...),  then fetch the images from the image Repo, create and config the container.
+- Config the container rootfs to the path of the volume.
+- Start neutron openvswitch agent, security group and tunnel will be configured. 
+- Start the container.
+
 # Feature Specifications
 
 ## Function
