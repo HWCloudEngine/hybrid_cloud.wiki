@@ -89,6 +89,17 @@ Main process:
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-feature4.PNG)
 
+Main process:
+- Find the associated vapp template in vCloud Director/vCloud Air.
+- Prepare server metadata data with iso file, upload to vCloud.
+- Create vapp with proper network interface. After vapp is created, insert the iso file , config the vapp network mapping.
+- Create and attach disk to the vm in vapp and start the vapp.
+- When the vapp started, with the metadata info, it will be configured to connect to hyper-api and neutron server.
+- Hyper-agent will get the tenant vm info(image, port...),  then fetch the images from the image Repo, create and config the container.
+- Config the container rootfs to the path of the disk.
+- Start neutron openvswitch agent, security group and tunnel will be configured.
+- Start the container.
+
 # Feature Specifications
 
 ## Function
