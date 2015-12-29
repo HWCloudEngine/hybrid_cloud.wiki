@@ -148,7 +148,6 @@ Error response codes:  Conflict(409), Not Found(404)
 #### Request parameters
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
-|:--|:--|:--|:--|:--
 |id|plain|csapi:uuid|The id of the transaction.
 |Objects(Optional)|plain|xsd:dict|The clone objects of transaction(i.e. vm, volume).
 
