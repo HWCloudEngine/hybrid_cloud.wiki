@@ -79,7 +79,7 @@ Request body:
 			   "uuid": "d84272b4-f7e4-4964-86b3-2a5ef7134be4",
 			   "clone_progress_rate": "scheduling"
 		   }
-	      ]
+	    ]
         }
     }
 
