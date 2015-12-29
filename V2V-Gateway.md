@@ -1,7 +1,7 @@
 # Architecture Design
 
 ## Layer 1
-[[https://raw.githubusercontent.com/llhuii/hybrid_cloud_images/master/v2v_gateway_1.png]]
+[[https://raw.githubusercontent.com/llhuii/hybrid_cloud_images/master/v2v_gateway_1.PNG]]
 ### Modules Description
 V2V gateway is the data layer management of V2V service.
 #### V2VAPI
@@ -30,6 +30,7 @@ V2V gateway Data manager
 
 # Key Feature Design
 The main procedure:
+
 1\. copy the vm or data volume to disk file
    
 2\. compress disk file 
