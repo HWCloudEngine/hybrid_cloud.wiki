@@ -85,7 +85,7 @@ Main process:
 - Start neutron openvswitch agent, security group and tunnel will be configured. 
 - Start the container.
 
-## Spawn VM from image
+## Spawn VM from volume
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-feature3.PNG)
 
