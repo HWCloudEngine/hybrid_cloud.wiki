@@ -46,6 +46,7 @@
  - [[Cloud Scaling Resource Typse v1.0 | Cloud Scaling Resource Typse v1.0]] 
  - [[DPaaS  (Smaug) API v1.0 | DPaaS  (Smaug) API v1.0]]
  - [[Cloud Volume Restore API v1.0 | Cloud Volume Restore API v1.0]] 
+ - [[V2V Service API v1.0 | V2V Service API v1.0]]
 - Testing Report
  - [[CI Test Report | CI Test Report]]
  - [[Storage Gateway Performance Test Report| Storage Gateway Performance Test Report]]
