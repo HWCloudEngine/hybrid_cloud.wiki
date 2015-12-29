@@ -133,6 +133,8 @@ As the working flow above, we use jekins to build and test daily.
 4. Integration Test
 5. Send result
 
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Hybrid-Cloud-Solution-Project-working-guide/image/How-to-build-and-test-automatically.PNG)
+
 How to report and track bugs
 ----
 As the working flow above, 
