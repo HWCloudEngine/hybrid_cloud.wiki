@@ -137,8 +137,9 @@ How to report and track bugs
 Here are the different fields available in Launchpad bugs, and how we use them within the OpenStack project.
 
 ***Status***
+
 |||
-|:--|:--|:--
+|:--|:--
 |name|description
 |New|The bug was just created
 |Incomplete|The bug is waiting on input from the reporter
