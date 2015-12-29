@@ -75,7 +75,7 @@
 
 ## Spawn VM from image
 
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-future2.PNG)
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-feature2.PNG)
 
 Main process:
 - Find the associated image in EC2.
@@ -84,6 +84,10 @@ Main process:
 - Hyper-agent will get the tenant vm info(image, port...),  then fetch the images from the image Repo, create and config the container.
 - Start neutron openvswitch agent, security group and tunnel will be configured. 
 - Start the container.
+
+## Spawn VM from image
+
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/key-feature3.PNG)
 
 # Feature Specifications
 
