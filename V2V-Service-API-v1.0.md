@@ -80,7 +80,7 @@ Request body:
 			   "clone_progress_rate": "scheduling"
 		   }
 	      ]
-          }
+        }
     }
 
 Response body:
