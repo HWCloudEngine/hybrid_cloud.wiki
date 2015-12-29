@@ -138,17 +138,27 @@ Here are the different fields available in Launchpad bugs, and how we use them w
 
 ***Status***
 
-|name|description
-|:---|:--
+{|class="wikitable"
+|-
+|name||description
+|-
 |New|The bug was just created
+|-
 |Incomplete|The bug is waiting on input from the reporter
+|-
 |Confirmed|The bug was reproduced or confirmed as a genuine bug
+|-
 |Triaged|The bug comments contain a full analysis on how to properly fix the issue
+|-
 |In Progress|Work on the fix is in progress, bug has an assignee
+|-
 |Fix Committed|The branch containing the fix was merged into master
-|Fix Released|The fix is included in the proposed/* branch, a past milestone or a past |release
+|-
+|Fix Released|The fix is included in the proposed/* branch, a past milestone or a past release
+|-
 |Invalid|This is not a bug
-|Opinion|This is a valid issue, but it is the way it should beWon't Fix	This is a valid issue, but we don't intend to fix that
+|-
+|Opinion|This is a valid issue, but it is the way it should beWon't Fix	This is a valid issue, but we don't intend to fix that|}
 
 
 Importance
