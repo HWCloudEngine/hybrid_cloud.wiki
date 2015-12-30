@@ -406,8 +406,7 @@ Response body:
 									 "project_id": "214207d88e134db2804c9d900c44d043",
 									 "availablity_zone": "az11.shenzhen--vcloud"
 									},
-							},
-						    
+							},   
 						   {
 							  "resource_type": "server",
 							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"],  
