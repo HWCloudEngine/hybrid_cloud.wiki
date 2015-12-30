@@ -427,7 +427,7 @@ Response body:
 		     }
 	 }
 	 
-##Transaction Action (transactions, action)
+##Transaction Action 
 
 Performs actions on a transaction. Specify the action in the request body.
 
