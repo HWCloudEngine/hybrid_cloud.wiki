@@ -5,6 +5,7 @@ This page describes the rest api of V2V service ,V2V service mainly provides fiv
 * [Update Transaction](#update-transaction)
 * [List Transaction](#list-transaction)
 * [Show Transaction](#show-transaction)
+* [Transaction Action](#transaction-action)
 
 
 ## Object Design
@@ -13,9 +14,8 @@ Transaction object
 |Name|Type|Description|
 |:--|:--|:--
 |id|UUID|The id of the transaction in a cloud.
-|Type|String|Action type of the transaction(i.e. export, import).
-|Status|String|The status of transaction(i.e. creating, processing, finished).
-|Objects|List| The handle objects of transaction.
+|status|String|The status of transaction(i.e. creating, processing,stopped,failed, successful).
+|resources|List| The handle resources of transaction.
 
 Transaction status
 
@@ -25,16 +25,17 @@ a transaction can be different status,When you create, list, update, or delete t
 |:--|:--
 |creating| the transaction is being created
 |processing| the transaction is processing services
-|error| the transaction processed services failed
-|finished| the transaction processed services finished
+|stopped| the transaction stopped
+|failed| the transaction processed services failed
+|successful| the transaction processed services finished
 
 
 ##Add Transaction 
 	
-###POST           _/v1.0/transaction            **Add transaction**
+###POST           _/v1.0/transactions_            **Add transaction**
 
 Preconditions:
-* The objects of transaction must exist  
+* The resources of transaction must exist  
 
 Normal response codes: 201
 
@@ -43,70 +44,106 @@ Error response codes:  Conflict(409)
 #### Request parameters
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
-|type|plain|xsd:string|The type of a transaction(i.e. export, import)
 |status|plain|xsd:string|The status of transaction
-|Objects|plain|xsd:list|The clone objects of transaction(i.e. vm, volume).
+|resources|plain|xsd:list|The clone resources of transaction(i.e. server, volume, network, vRouter, floatingip, loadbalancer, stack).
 
 #### Response parameters
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
 |id|plain|csapi:uuid|The id of the transaction.
-|type|plain|xsd:string|The type of a transaction
 |status|plain|xsd:string|The status of transaction
-|Objects|plain|xsd:list|The clone objects of transaction(i.e. vm, volume).
+|resources|plain|xsd:list|The clone resources of transaction(i.e. server, volume, network, vRouter, floatingip, loadbalancer, stack).
 
 Request body:
 >
     {
         "transaction": {
-           "resouces": [ 
-		   {
-                           "resource_type":"server"
-			   "uuid"=[] 
-                           "filter": "project_id=" & "availablity_zone=""
-			   "no_sys_vol": "True",
-                           "des_availability_zone":
+           "resources": [ 
+		           {
+					  "resource_type": "server",
+					  "uuid": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"],  
+					  "no_sys_vol": "True",
+					  "des_availability_zone": "az31.california--aws"
+                    },
+                   {
+                      "resource_type":"server",
+                      "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						},
+			          "no_sys_vol": "True",
+                      "des_availability_zone": "az01.shenzhen--fusionsphere"
                    },
                    {
-                           "resource_type":"server"
-			   "uuid"=[] 
-                           "filter": "project_id=" & "availablity_zone=""
-			   "no_sys_vol": "True",
-                           "des_availability_zone":
-                   },
+			          "resource_type": "volume",
+                      "uuid": ["efa9fdba-ed1c-46c3-84fa-bec764e70b6a"], 
+                      "des_availability_zone": "az31.california--aws"
+		           },
+				   {
+			          "resource_type": "volume",
+                      "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						},
+                      "des_availability_zone": "az31.california--aws"
+		           },
                    {
-			   "resource_type"="volume"
-                           "uuid"=[] 
-                           "filter": "project_id=" & "availablity_zone=""
-                           "des_availability_zone":
-		   },
+			          "resource_type": "network",
+                      "uuid": ["e1a992d5-8c30-4c8b-99ff-affdf2e344ce"],
+		           },
+				   {
+			          "resource_type": "network",
+                       "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						}
+		           },
                    {
-			   "resource_type"="network"
-                           "uuid"=[] 
-                           "filter": "project_id="
-		   },
+			          "resource_type": "vRouter",
+                      "uuid": ["0e4892f7-ce23-41dd-a774-61d51eaa4d17"],
+                      "ext_net": "c822af73-1842-4d10-9233-12a9a6e11009"
+		           },
+				    {
+			          "resource_type": "vRouter",
+                       "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						},
+                      "ext_net": "c822af73-1842-4d10-9233-12a9a6e11009"
+		           },
+				    {
+			          "resource_type": "loadbalancer",
+                      "uuid": ["0e4892f7-ce23-41dd-a774-61d51eaa4d17"]
+		           },
+				    {
+			          "resource_type": "loadbalancer",
+                      "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						}
+		           },
+		           {
+			          "resource_type":"floatingip"
+                      "uuid":["0e4892f7-ce23-41dd-a774-61d51eaa4d17"]
+		           },
+				   {
+			          "resource_type": "floatingip",
+                       "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						}
+		           },
                    {
-			   "resource_type"="vRouter"
-                           "uuid"=[]
-                           "filter": "project_id="
-                           "ext_net":
-		   },
-		   {
-			   "resource_type"="loadbalancer"
-                           "uuid"=[]
-                           "filter": "project_id="
-		   },
-		   {
-			   "resource_type"="floatingip"
-                           "uuid"=[]
-                           "filter": "project_id="
-		   },
-                   {
-			   "resource_type"="stack"
-                           "uuid"=[]
-                           "filter": "..."
-		   },
-	    ]
+			          "resource_type"="stack"
+                      "uuid"=["6d2969dc-7e2a-4b92-8cde-b9423721525"]
+		           },
+				   {
+			          "resource_type": "floatingip",
+                       "filter": {
+						  ...
+						}
+		           }
+	        ]
        }
     }
 
@@ -115,56 +152,94 @@ Response body:
     {
        "transaction": {
 	    "id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
-           "status": "creating",
-           "resouces": [ 
-		   {
-                           "resource_type":"server"
-			   "uuid"=[] 
-                           "filter": "project_id=" & "availablity_zone=""
-			   "no_sys_vol": "True",
-                           "des_availability_zone":
+        "status": "creating",
+        "resources": [ 
+		           {
+					  "resource_type": "server",
+					  "uuid": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"],  
+					  "no_sys_vol": "True",
+					  "des_availability_zone": "az31.california--aws"
+                    },
+                   {
+                      "resource_type":"server",
+                      "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						},
+			          "no_sys_vol": "True",
+                      "des_availability_zone": "az01.shenzhen--fusionsphere"
                    },
                    {
-                           "resource_type":"server"
-			   "uuid"=[] 
-                           "filter": "project_id=" & "availablity_zone=""
-			   "no_sys_vol": "True",
-                           "des_availability_zone":
-                   },
+			          "resource_type": "volume",
+                      "uuid": ["efa9fdba-ed1c-46c3-84fa-bec764e70b6a"], 
+                      "des_availability_zone": "az31.california--aws"
+		           },
+				   {
+			          "resource_type": "volume",
+                      "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						},
+                      "des_availability_zone": "az31.california--aws"
+		           },
                    {
-			   "resource_type"="volume"
-                           "uuid"=[] 
-                           "filter": "project_id=" & "availablity_zone=""
-                           "des_availability_zone":
-		   },
+			          "resource_type": "network",
+                      "uuid": ["e1a992d5-8c30-4c8b-99ff-affdf2e344ce"],
+		           },
+				   {
+			          "resource_type": "network",
+                       "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						}
+		           },
                    {
-			   "resource_type"="network"
-                           "uuid"=[] 
-                           "filter": "project_id="
-		   },
+			          "resource_type": "vRouter",
+                      "uuid": ["0e4892f7-ce23-41dd-a774-61d51eaa4d17"],
+                      "ext_net": "c822af73-1842-4d10-9233-12a9a6e11009"
+		           },
+				    {
+			          "resource_type": "vRouter",
+                       "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						},
+                      "ext_net": "c822af73-1842-4d10-9233-12a9a6e11009"
+		           },
+				    {
+			          "resource_type": "loadbalancer",
+                      "uuid": ["0e4892f7-ce23-41dd-a774-61d51eaa4d17"]
+		           },
+				    {
+			          "resource_type": "loadbalancer",
+                      "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						}
+		           },
+		           {
+			          "resource_type":"floatingip"
+                      "uuid":["0e4892f7-ce23-41dd-a774-61d51eaa4d17"]
+		           },
+				   {
+			          "resource_type": "floatingip",
+                       "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						}
+		           },
                    {
-			   "resource_type"="vRouter"
-                           "uuid"=[]
-                           "filter": "project_id="
-                           "ext_net":
-		   },
-		   {
-			   "resource_type"="loadbalancer"
-                           "uuid"=[]
-                           "filter": "project_id="
-		   },
-		   {
-			   "resource_type"="floatingip"
-                           "uuid"=[]
-                           "filter": "project_id="
-		   },
-                   {
-			   "resource_type"="stack"
-                           "uuid"=[]
-                           "filter": "..."
-		   },
-	    ]
-        }
+			          "resource_type"="stack"
+                      "uuid"=["6d2969dc-7e2a-4b92-8cde-b9423721525"]
+		           },
+				   {
+			          "resource_type": "floatingip",
+                       "filter": {
+						  ...
+						}
+		           }
+	        ]
+	   }
     }
 	
 ##Delete Transaction 
@@ -204,15 +279,14 @@ Error response codes:  Conflict(409), Not Found(404)
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
 |id|plain|csapi:uuid|The id of the transaction.
-|Objects(Optional)|plain|xsd:list|The clone objects of transaction(i.e. vm, volume).
+|resources(Optional)|plain|xsd:list|The clone resources of transaction(i.e. vm, volume).
 
 #### Response parameters
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
 |id|plain|csapi:uuid|The id of the transaction.
-|type|plain|xsd:string|The type of a transaction
 |status|plain|xsd:string|The status of transaction
-|Objects|plain|xsd:dict|The clone objects of transaction(i.e. vm, volume).
+|resources|plain|xsd:list|The clone resources of transaction(i.e. vm, volume).
 
 Request body:
 >
@@ -220,25 +294,28 @@ Request body:
         "transaction": {
 		   "id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
            "status": "processing",
-           "objects": [ 
-		   {
-			   "object_type": "server",
-			   "uuid": "d30518514fa246f48d3cf57db4d2c593",
-			   "no_sys_vol": "True",
-			   "clone_progress_rate":"finished"
+           "resources": [ 
+		           {
+					  "resource_type": "server",
+					  "uuid": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"],  
+					  "no_sys_vol": "True",
+					  "des_availability_zone": "az31.california--aws"
+                    },
+                   {
+                      "resource_type":"server",
+                      "filter": {
+						 "project_id": "214207d88e134db2804c9d900c44d043",
+						 "availablity_zone": "az11.shenzhen--vcloud"
+						},
+			          "no_sys_vol": "True",
+                      "des_availability_zone": "az01.shenzhen--fusionsphere"
                    },
-		   {
-			   "object_type": "server",
-			   "uuid": "b04bb77b34a84e4499718e81a31af646",
-			   "no_sys_vol": "False",
-			   "clone_progress_rate":"scheduling"
-		   },
-		   {
-			   "object_type": "volume",
-			   "uuid": "f611f1ac-1f32-4572-8f7e-f88cb2cba204",
-			   "clone_progress_rate":"scheduling"
-		   }  
-	    ]
+                   {
+			          "resource_type": "volume",
+                      "uuid": ["efa9fdba-ed1c-46c3-84fa-bec764e70b6a"], 
+                      "des_availability_zone": "az31.california--aws"
+		           },
+			]
         }
     }
 
@@ -247,33 +324,24 @@ Response body:
     {
        "transaction": {
 	       "id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
-           "type": "export",
             "status": "processing",
-           "objects": [ 
-		   {
-			   "object_type": "server",
-			   "uuid": "d30518514fa246f48d3cf57db4d2c593",
-			   "no_sys_vol": "True",
-			   "clone_progress_rate":"finished"
-                   },
-		   {
-			   "object_type": "server",
-			   "uuid": "b04bb77b34a84e4499718e81a31af646",
-			   "no_sys_vol": "False",
-			   "clone_progress_rate":"scheduling"
-		   },
-		   {
-			   "object_type": "volume",
-			   "uuid": "f611f1ac-1f32-4572-8f7e-f88cb2cba204",
-			   "clone_progress_rate":"scheduling"
-		   }   
-	   ]
+            "resources": [ 
+		            {
+					  "resource_type": "server",
+					  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"],  
+					  "scheduling": ["0e4892f7-ce23-41dd-a774-61d51eaa4d17","ade5ff3a-2a1d-4bcc-ab89-afb3bb2fe485"], 
+					},
+					{
+			          "resource_type": "volume",
+                      "scheduling": ["efa9fdba-ed1c-46c3-84fa-bec764e70b6a"]    
+		           }
+			]
        }
     }
 	
 ##List Transaction 
 	
-###GET           _/v1.0/transactions           **List transactions**
+###GET           _/v1.0/transactions_           **List transactions**
 
 Normal response codes: 200
 
@@ -282,63 +350,49 @@ Normal response codes: 200
 #### Response parameters
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
-|transactions|plain|csapi:List|a list of the transactions.
+|transactions|plain|csapi:List|a list of the transaction objects.
+|id|plain|csapi:uuid|The id of the transaction.
+|status|plain|xsd:string|The status of transaction
+|resources|plain|xsd:dict|The clone resources of transaction(i.e. vm, volume).
 
 Response body:
 >
     {
-       "transactions": 
-		   [
-			 {
-			   "id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
-			   "type": "export",
-				"status": "processing",
-			   "objects": [ 
-			   {
-				   "object_type": "server",
-				   "uuid": "d30518514fa246f48d3cf57db4d2c593",
-				   "no_sys_vol": "True",
-				   "clone_progress_rate":"finished"
-			   },
-			   {
-				   "object_type": "server",
-				   "uuid": "b04bb77b34a84e4499718e81a31af646",
-				   "no_sys_vol": "False",
-				   "clone_progress_rate":"scheduling"
-			   },
-			   {
-				   "object_type": "volume",
-				   "uuid": "f611f1ac-1f32-4572-8f7e-f88cb2cba204",
-				   "clone_progress_rate":"scheduling"
-			   }   
-			 ]
-		      },
-		      {
-			   "id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
-			   "type": "import",
-				"status": "processing",
-			   "objects": [ 
-			   {
-				   "object_type": "server",
-				   "uuid": "d30518514fa246f48d3cf57db4d2c593",
-				   "no_sys_vol": "True",
-				   "clone_progress_rate":"finished"
-			   },
-			   {
-				   "object_type": "server",
-				   "uuid": "b04bb77b34a84e4499718e81a31af646",
-				   "no_sys_vol": "False",
-				   "clone_progress_rate":"scheduling"
-			   },
-			   {
-				   "object_type": "volume",
-				   "uuid": "f611f1ac-1f32-4572-8f7e-f88cb2cba204",
-				   "clone_progress_rate":"scheduling"
-			   }  
-			 ]
-		    }
-	   ]
-      }
+		 "transactions": [
+		 {
+			"id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
+			"status": "processing",
+			"resources": [ 
+						   {
+							  "resource_type": "server",
+							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"],  
+							  "scheduling": ["0e4892f7-ce23-41dd-a774-61d51eaa4d17"],
+							  "failed": ["214207d88e134db2804c9d900c44d043"]
+							},
+						    {
+							  "resource_type": "volume",
+							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"],  
+							  "scheduling": ["0e4892f7-ce23-41dd-a774-61d51eaa4d17"],
+							  "failed": ["214207d88e134db2804c9d900c44d043"]
+							} 
+					    ]
+		 },
+		 {
+			"id":"a6aaf189-fea4-4d57-90f9-48b7b5fde459",
+			"status": "successful",
+			"resources": [ 
+						   {
+							  "resource_type": "network",
+							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"]
+							},
+						    {
+							  "resource_type": "volume",
+							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"]	
+                            }							  
+					    ]
+			}
+		]
+	}
 	
 ##Show Transaction 
 
@@ -357,41 +411,76 @@ Error response codes:  Not Found(404)
 #### Response parameters
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
+|transaction|plain|csapi:dict|a transaction object
 |id|plain|csapi:uuid|The id of the transaction.
-|type|plain|xsd:string|The type of a transaction
 |status|plain|xsd:string|The status of transaction
-|Objects|plain|xsd:dict|The clone objects of transaction(i.e. vm, volume).
+|resources|plain|xsd:dict|The clone resources of transaction(i.e. vm, volume).
 
 Response body:
 >
-    {
-       "transaction": {
-	       "id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
-           "type": "export",
-            "status": "processing",
-           "objects": [ 
-		   {
-			   "object_type": "server",
-			   "uuid": "d30518514fa246f48d3cf57db4d2c593",
-			   "no_sys_vol": "True",
-			   "clone_progress_rate":"finished"
-                   },
-		   {
-			   "object_type": "server",
-			   "uuid": "b04bb77b34a84e4499718e81a31af646",
-			   "no_sys_vol": "False",
-			   "clone_progress_rate":"scheduling"
-		   },
-		   {
-			   "object_type": "volume",
-			   "uuid": "f611f1ac-1f32-4572-8f7e-f88cb2cba204",
-			   "clone_progress_rate":"scheduling"
-		   }  
-	    ]
-       }
-     }
+	{
+      "transaction": 
+		 {
+			"id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
+			"status": "successful",
+			"resources": [ 
+						   {
+							  "resource_type": "network",
+							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"]
+							},
+						    {
+							  "resource_type": "volume",
+							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"]	
+                            }							  
+					 ]
+		     }
+	 }
+	 
+##Transaction Action (transactions, action)
 
+Performs actions on a transaction. Specify the action in the request body.
+
+###POST          _/v1.0/transactions/{transaction_id}/action_            **Start a transaction**
+
+Specify the start action in the request body.the action changes the transaction status to processing
+
+Normal response codes: 200
+
+#### Request parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|transaction_id|URI|capi:uuid|The transaction_id ID.
+|start|plain|xsd:string|The action
 	
+#### No Response parameters
+
+###POST          _/v1.0/transactions/{transaction_id}/action_            **Stop a transaction**
+
+Specify the stop action in the request body.the action changes the transaction status to stopped
+
+Normal response codes: 200
+
+#### Request parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|transaction_id|URI|capi:uuid|The transaction_id ID.
+|stop|plain|xsd:string|The action
+	
+#### No Response parameters
+
+###POST          _/v1.0/transactions/{transaction_id}/action_            **Rollback a transaction**
+
+Specify the rollback action in the request body.the action will rollback the transaction ,will delete the cloned resources
+
+Normal response codes: 200
+
+#### Request parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|transaction_id|URI|capi:uuid|The transaction_id ID.
+|rollback|plain|xsd:string|The action
+	
+#### No Response parameters
 
 
 
