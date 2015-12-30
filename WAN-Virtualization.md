@@ -1,1 +1,1 @@
-<meta http-equiv="refresh" content="0; url=https://github.com/Hybrid-Cloud/hybrid_cloud/blob/master/doc/WANV/readme.md">
+#REDIRECT [[https://github.com/Hybrid-Cloud/hybrid_cloud/blob/master/doc/WANV/readme.md]]
