@@ -64,6 +64,8 @@ With a hybrid cloud infrastructure, user can not only deploy VMs and also deploy
 ![Deploy Docker App across clouds in seconds](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/master/doc/image/home/hybrid_cloud_demo_docker.png)
 
 ## Demos
-You can find out a demo recording from the below link. Our live demo system will be online soon, please keep contact with us.
+You can find out a demo recording from the below link. 
 ![Hybrid Cloud Demo](https://help.github.com/assets/images/site/fork-a-repo.gif)
+Our live demo system [http://joinedcloud.com/](http://joinedcloud.com/) will be online soon, please keep contact with us. 
+
 
