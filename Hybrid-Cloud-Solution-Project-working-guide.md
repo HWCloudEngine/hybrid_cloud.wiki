@@ -15,15 +15,28 @@ We are trying to push these projects to openstack community and we will create n
  - Huawei need but not accepted by openstack community
  - under development before commit to openstack community
 
- 
+
 The Working Flow
 ------
 
+###Main Blocks###
+
+![working_flow_blocks](https://cloud.githubusercontent.com/assets/6645169/12047557/5d13265c-af08-11e5-9814-a393f67b51d3.png)
+
+
+
+
+
+
+###Detailed Flow###
+ 
 ![Working Flow](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/master/doc/image/working_guide/flow_chart.png)
 
 ----------
 
-![](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/c53763c31db21de3c59dbb348fd12db1c11c3071/doc/image/working_guide/hybrid_cloud_workflow.png)
+
+
+
 
 How to make decisions
 ---
