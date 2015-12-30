@@ -1,5 +1,5 @@
 # V2V service API v1.0
-This page describes the rest api of V2V service ,V2V service mainly provides five interfaces for user: 
+This page describes the rest api of V2V service ,V2V service mainly provides six interfaces for users: 
 * [Add Transaction](#add-transaction)
 * [Delete Transaction](#delete-transaction)
 * [Update Transaction](#update-transaction)
