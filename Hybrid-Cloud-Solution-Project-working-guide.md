@@ -311,9 +311,9 @@ We use Jenkins to build our code and run integration test automatically.
 
 There are two type of triggers in our object, timing trigger and gerrit trigger.
 
-*Gerrit trigger will touch off integration test automatically  when we commit codes.
+ - Gerrit trigger will touch off integration test automatically  when we commit codes.
 
-*Timing trigger will touch off integration performance test automatically at midnight every day.
+ - Timing trigger will touch off integration performance test automatically at midnight every day.
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Hybrid-Cloud-Solution-Project-working-guide/image/How-to-build-and-test-automatically.PNG)
 
