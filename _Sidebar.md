@@ -38,6 +38,8 @@
  - [[DPaaS(Smaug) | DPaaS(Smaug)]]
  - [[Cloud Volume Restore | Cloud Volume Restore]]
  - [[Storage Gateway (Ceph based solution) | Storage Gateway (Ceph based solution)]]
+ - [[Bambu - Hyper network | Bambu - Hyper network]]
+ - [[Border Gateway | Border Gateway]]
  - [[WAN Virtualization | WAN Virtualization]]
 - API Reference
  - [[Migration accross clouds API v1.0| Migration accross clouds API v1.0]]
@@ -47,6 +49,7 @@
  - [[DPaaS  (Smaug) API v1.0 | DPaaS  (Smaug) API v1.0]]
  - [[Cloud Volume Restore API v1.0 | Cloud Volume Restore API v1.0]] 
  - [[V2V Service API v1.0 | V2V Service API v1.0]]
+ - [[Bambu - Hyper network API | Bambu - Hyper network API]]
 - Testing Report
  - [[CI Test Report | CI Test Report]]
  - [[Storage Gateway Performance Test Report| Storage Gateway Performance Test Report]]
