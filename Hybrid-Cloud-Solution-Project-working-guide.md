@@ -113,7 +113,7 @@ As the working flow above:
  2. Designer design for this BP
  3. Core members review it
  4. If approved, assign this BP to an developer
- 
+
  How to commit and review code
 ----
 As the working flow above:
@@ -122,6 +122,163 @@ As the working flow above:
 2. commit the code to gerrit to review. The gerrit configuration guide is [here](https://github.com/Hybrid-Cloud/hybrid_cloud/wiki/Git-Review-Configuration-Guide)
 3. Core members review the code
 4. if approved, merge codes to github project
+![](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/c53763c31db21de3c59dbb348fd12db1c11c3071/doc/image/working_guide/hybrid_cloud_workflow.png)
+
+### Git-Review Configuration Guide ###
+
+##### Register User ##
+Send mail to nash_xiejun@163.com to apply for registering user.
+Administrator will help to register user for you.
+You need to provider following info to admin.
+
+
+- User name
+- Password
+- Email
+
+Admin will register user for you.
+After register, please login to gerrit in web UI in [Gerrit of Hybrid-Cloud](http://202.96.135.237:8000/hybrid/)
+
+Go to "Setting->SSH Public Keys" page to add SSH key(id_rsa.pub). Please use the key the same with your github account.
+
+
+##### Install Git-Review ##
+
+
+- Install pip, please refer to [Pip Install Guid](https://pip.pypa.io/en/stable/installing.html "Pip Install Guid")
+- Install git-review: *# pip install git-review*
+
+
+
+##### Config Git-Review in local git configuration ##
+For windowns, use "git bash" to do following config.
+
+
+- go to loacl git repository
+- config git-review user name: *# git config --global gitreview.username <USER_NAME>*
+- config git-review remote repository: *# git remote add gerrit ssh://<USER_NAME>@202.96.135.237:39418/badam.git*
+- verifcation: *# git review -s*
+
+
+##### General steps to use git-review ##
+
+1. git add --all
+2. git commit -m "<YOUR_COMMENT>"
+3. git review
+
+
+More info about how to use gerrit and git-review please refer to following link:
+
+- [https://www.mediawiki.org/wiki/Gerrit/Tutorial](https://www.mediawiki.org/wiki/Gerrit/Tutorial "Gerrit/Tutorial")
+
+#####Previewing a Change
+
+Before submitting your change, you should make sure that your change does not contain the files or lines you do not explicitly change:
+
+`git show`
+
+#####Submitting a Change for Review
+
+Once you have committed a change to your local repository, all you need to do to send it to Gerrit for code review is run:
+
+`git review`
+
+When that completes, automated tests will run on your change and other developers will peer review it.
+
+#####Updating a Change
+
+If the code review process suggests additional changes, make and amend the changes to the existing commit. Leave the existing Change-Id: footer in the commit message as-is. Gerrit knows that this is an updated patchset for an existing change:
+
+`git commit -a --amend`
+
+`git review`
+
+#####Understanding Changes and Patch Sets
+
+It’s important to understand how Gerrit handles changes and patch sets. Gerrit combines the Change-Id in the commit message, the project, and the target branch to uniquely identify a change.
+
+A new patch set is determined by any modification in the commit hash. When a change is initially pushed up it only has one patch set. When an update is done for that change, git commit --amend will change the most current commit’s hash because it is essentially a new commit with the changes from the previous state combined with the new changes added. Since it has a new commit hash, once a git review is successfully processed, a new patch set appears in Gerrit.
+
+Since a patch set is determined by a modification in the commit hash, many git commands will cause new patch sets. Three common ones that do this are:
+
+
+`git commit --amend`
+
+`git rebase`
+
+`git cherry-pick`
+
+
+As long as you leave the “Change-Id” line in the commit message alone and continue to propose the change to the same target branch, Gerrit will continue to associate the new commit with the already existing change, so that reviewers are able to see how the change evolves in response to comments.
+
+#####Squashing Changes
+
+If you have made many small commits, you should squash them so that they do not show up in the public repository. Remember: each commit becomes a change in Gerrit, and must be approved separately. If you are making one “change” to the project, squash your many “checkpoint” commits into one commit for public consumption. Here’s how:
+
+`git checkout master`
+
+`git pull origin master`
+
+`git checkout TOPIC-BRANCH`
+
+`git rebase -i master`
+
+
+Use the editor to squash any commits that should not appear in the public history. If you want one change to be submitted to Gerrit, you should only have one “pick” line at the end of this process. After completing this, you can prepare your public commit message(s) in your editor. You start with the commit message from the commit that you picked, and it should have a Change-Id line in the message. Be sure to leave that Change-Id line in place when editing.
+
+Once the commit history in your branch looks correct, run git review to submit your changes to Gerrit.
+
+#####Adding a Dependency
+
+When you want to start new work that is based on the commit under the review, you can add the commit as a dependency.
+
+Fetch change under review and check out branch based on that change:
+
+`git review -d $PARENT_CHANGE_NUMBER`
+
+`git checkout -b $DEV_TOPIC_BRANCH`
+
+
+Edit files, add files to git:
+
+`git commit -a`
+
+`git review`
+
+Note git review rebases the existing change (the dependency) and the new commit if there is a conflict against the branch they are being proposed to. Typically this is desired behavior as merging cannot happen until these conflicts are resolved. If you don’t want to deal with new patchsets in the existing change immediately you can pass the -R option to git review in the last step above to prevent rebasing. This requires future rebasing to resolve conflicts.
+If the commit your work depends on is updated, and you need to get the latest patchset from the depended commit, you can do the following.
+
+Fetch and checkout the parent change:
+
+`git review -d $PARENT_CHANGE_NUMBER`
+
+
+Cherry-pick your commit on top of it:
+
+`git review -x $CHILD_CHANGE_NUMBER`
+
+Submit rebased change for review:
+
+`git review`
+
+The note for the previous example applies here as well. Typically you want the rebase behavior in git review. If you would rather postpone resolving merge conflicts you can use git review -R as the last step above.
+
+
+#####Review code
+Log in to http://202.96.135.237:8000/hybrid/ to see proposed changes, and review them.
+
+To provide a review for a proposed change in the Gerrit UI, click on the Review button (it will be next to the buttons that will provide unified or side-by-side diffs in the browser). In the code review, you can add a message, as well as a vote (+1,0,-1).
+
+It’s also possible to add comments to specific lines in the file, for giving context to the comment. For that look at the diff of changes done in the file (click the file name), and click on the line number for which you want to add the inline comment. After you add one or more inline comments, you still have to send the Review message (see above, with or without text and vote). Prior to sending the inline comments in a review comment the inline comments are stored as Drafts in your browser. Other reviewers can only see them after you have submitted them as a comment on the patchset.
+
+Any Hybird-Cloud developer may propose or comment on a change (including voting +1/0/-1 on it). Hybird-Cloud project teams have a policy requiring two positive reviews from core reviewers. A vote of +2 is allowed from core reviewers, and should be used to indicate that they are a core reviewer and are leaving a vote that should be counted as such.
+
+When a review has two +2 reviews and one of the core team believes it is ready to be merged, he or she should leave a +1 vote in the “Approved” category. You may do so by clicking the “Review” button again, with or without changing your code review vote and optionally leaving a comment. When a +1 Approved review is received, Jenkins will run tests on the change, and if they pass, it will be merged.
+
+A green checkmark indicates that the review has met the requirement for that category. Under “Code-Review”, only one +2 gets the green check.
+
+For more details on reviews in Gerrit, check the Gerrit documentation.
+[Gerrit Documentation](https://www.mediawiki.org/wiki/Gerrit/Tutorial "Gerrit/Tutorial")
 
 How to build and test automatically
 ----
