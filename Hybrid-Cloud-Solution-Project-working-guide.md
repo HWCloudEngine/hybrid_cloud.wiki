@@ -114,6 +114,30 @@ As the working flow above:
  3. Core members review it
  4. If approved, assign this BP to an developer
 
+
+#####Blueprints
+In addition to tracking implementation status, blueprints can also be used to propose a design and get it approved. Specifically, you can link to an external page that contains your specification, and use the "Design" fields in the blueprint to track the spec approval.
+
+#####Blueprints lifecycle
+
+
+- Register your blueprint in Launchpad by going to the project page at launchpad.net/$PROJECT and clicking "Register a blueprint"
+
+
+
+- Project drivers will approve blueprint by:
+ - Setting priority
+ - Setting a target milestone, based on the assignee proposal
+
+
+
+- Assignee then keeps milestone and implementation status current to reflect progress
+
+
+
+- Assignee sets implementation status to "Implemented" when the work is completed
+
+
  How to commit and review code
 ----
 As the working flow above:
