@@ -315,6 +315,12 @@ There are two type of triggers in our object, timing trigger and gerrit trigger.
 
  - Timing trigger will touch off integration performance test automatically at midnight every day.
 
+When Jenkins be trigger, it run some bash scripts and python scripts to finish the integration test.
+ - 1. Patches the latest cades 
+ - 2. Run integration test
+ - 3. Collect test results and Analyse the result.
+ - 4. Send email to object members.
+
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/Hybrid-Cloud-Solution-Project-working-guide/image/How-to-build-and-test-automatically.PNG)
 
 After integration test, we can check the result of test on the result of Jenkins object:
