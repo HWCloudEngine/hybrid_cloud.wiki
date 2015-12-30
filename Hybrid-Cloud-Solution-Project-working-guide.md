@@ -23,6 +23,7 @@ The Working Flow
 
 ----------
 
+![](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/c53763c31db21de3c59dbb348fd12db1c11c3071/doc/image/working_guide/hybrid_cloud_workflow.png)
 
 How to make decisions
 ---
@@ -146,7 +147,6 @@ As the working flow above:
 2. commit the code to gerrit to review. The gerrit configuration guide is [here](https://github.com/Hybrid-Cloud/hybrid_cloud/wiki/Git-Review-Configuration-Guide)
 3. Core members review the code
 4. if approved, merge codes to github project
-![](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/c53763c31db21de3c59dbb348fd12db1c11c3071/doc/image/working_guide/hybrid_cloud_workflow.png)
 
 ### Git-Review Configuration Guide ###
 
