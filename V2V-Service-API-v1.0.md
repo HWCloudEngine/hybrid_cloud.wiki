@@ -3,7 +3,7 @@ This page describes the rest api of V2V service ,V2V service mainly provides fiv
 * [Add Transaction](#add-transaction)
 * [Delete Transaction](#delete-transaction)
 * [Update Transaction](#update-transaction)
-* [List Transaction](#list-transaction)
+* [List Transactions](#list-transactions)
 * [Show Transaction](#show-transaction)
 * [Transaction Action](#transaction-action)
 
@@ -339,7 +339,7 @@ Response body:
        }
     }
 	
-##List Transaction 
+##List Transactions 
 	
 ###GET           _/v1.0/transactions_           **List transactions**
 
