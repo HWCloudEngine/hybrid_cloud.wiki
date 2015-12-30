@@ -23,11 +23,10 @@ a transaction can be different status,When you create, list, update, or delete t
 
 |Status|Description|
 |:--|:--
-|creating| the transaction is being created
+|inactive| the transaction is being creating or stopped
 |processing| the transaction is processing services
-|stopped| the transaction stopped
-|failed| the transaction processed services failed
-|successful| the transaction processed services finished
+|fail| the transaction processed services failed
+|success| the transaction processed services successfully
 
 
 ##Add Transaction 
@@ -361,36 +360,12 @@ Response body:
 		 "transactions": [
 		 {
 			"id":"a6aaf189-3e36-4f2d-90f9-48b7b5fde459",
-			"status": "processing",
-			"resources": [ 
-						   {
-							  "resource_type": "server",
-							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"],  
-							  "scheduling": ["0e4892f7-ce23-41dd-a774-61d51eaa4d17"],
-							  "failed": ["214207d88e134db2804c9d900c44d043"]
-							},
-						    {
-							  "resource_type": "volume",
-							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"],  
-							  "scheduling": ["0e4892f7-ce23-41dd-a774-61d51eaa4d17"],
-							  "failed": ["214207d88e134db2804c9d900c44d043"]
-							} 
-					    ]
+			"status": "processing",	
 		 },
 		 {
 			"id":"a6aaf189-fea4-4d57-90f9-48b7b5fde459",
 			"status": "successful",
-			"resources": [ 
-						   {
-							  "resource_type": "network",
-							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"]
-							},
-						    {
-							  "resource_type": "volume",
-							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"]	
-                            }							  
-					    ]
-			}
+		 }
 		]
 	}
 	
@@ -427,11 +402,28 @@ Response body:
 						   {
 							  "resource_type": "network",
 							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"]
+							  "filter": {
+									 "project_id": "214207d88e134db2804c9d900c44d043",
+									 "availablity_zone": "az11.shenzhen--vcloud"
+									},
+							},
+						    
+						   {
+							  "resource_type": "server",
+							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"],  
+							  "scheduling": ["0e4892f7-ce23-41dd-a774-61d51eaa4d17"],
+							  "failed": ["214207d88e134db2804c9d900c44d043"]
+							  "uuid":["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627","0e4892f7-ce23-41dd-a774-61d51eaa4d17","214207d88e134db2804c9d900c44d043"],  
+					          "no_sys_vol": "True",
+					          "des_availability_zone": "az31.california--aws"
 							},
 						    {
 							  "resource_type": "volume",
-							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"]	
-                            }							  
+							  "successful": ["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627"],  
+							  "scheduling": ["0e4892f7-ce23-41dd-a774-61d51eaa4d17"],
+							  "failed": ["214207d88e134db2804c9d900c44d043"]
+							  "uuid":["8195065c-fea4-4d57-b93f-5c5c63fe90e8","da61f94c-284a-4bb6-b789-d752b0964627","0e4892f7-ce23-41dd-a774-61d51eaa4d17","214207d88e134db2804c9d900c44d043"],  
+							} 	
 					 ]
 		     }
 	 }
