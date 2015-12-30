@@ -39,7 +39,7 @@
  - [[Cloud Volume Restore | Cloud Volume Restore]]
  - [[Storage Gateway (Ceph based solution) | Storage Gateway (Ceph based solution)]]
  - [[Bambu - Hyper network | Bambu - Hyper network]]
- - [[Border Gateway | Border Gateway]]
+ - [[Border Gateway (BGW)| Border Gateway (BGW)]]
  - [[WAN Virtualization | WAN Virtualization]]
 - API Reference
  - [[Migration accross clouds API v1.0| Migration accross clouds API v1.0]]
