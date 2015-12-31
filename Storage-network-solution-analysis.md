@@ -26,9 +26,23 @@ Although there is obvious limitation in the fully connected Tunnel bearing netwo
 
 
 # With L2 gateway
-## externally connected through api network
+With L2 gateway, we group Tunnel bearing connections across AZ into L2 gateway where L2 gateway will delegate those connections. Thus our external connection requirements couldn't be satisfied by tunnel bearing. 
 
-## isolate among tenant networks
+Under this case, we divide external network from internal network:
+![with l2 gateway](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/storage-network/sotarage%20network%20with%20l2%20gateway%20and%20tenant%20isolation.png)
+
+## externally connected through api network
+API network is still fully connected among openstack controller nodes, which is acceptable considering the limited number of controller nodes.  
+
+**pros:** simple, no extra external network to connect cascaded controller nodes with ceph nodes. BTW, migration feature also externally connected with API network, which could be re-designed together with storage if it's required.
+
+**cons:** obviously we mix the data with API messages, and it's hard to control Qos. 
+
+## internally isolate among tenant networks
+
+Internally to isolate among tenant networks, we add TGT access control in TGT server, which will isolate users to discover and connect to others' ISCSI targets.
+
+To separate storage data flow from data among VMs, we add one network called 'storage network'connecting with ceph nodes and VMs.
 
 # Reduce external connections
 
