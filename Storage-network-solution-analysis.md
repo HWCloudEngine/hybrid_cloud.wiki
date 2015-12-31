@@ -44,6 +44,14 @@ Internally to isolate among tenant networks, we add TGT access control in TGT se
 
 To separate storage data flow from data among VMs, we add one network called 'storage network'connecting with ceph nodes and VMs.
 
-# Reduce external connections
+**pros**: VM data and strorage data are separated, convenient for Qos control;
 
+**cons**: add one more network interface for each VM, which will increase the cost of VM especially in the third party public cloud.
+
+# Reduce storage nodes' external connections
+Until now, each ceph nodes need be connected with its backup-peer cascaded openstack node.  Exposing all internal storage nodes to external network will increase security risk and will increase the API network fully connected nodes/connections.
+
+One alternative solution is to deploy a forward/reverse proxy node for each storage cluster inside one AZ.  This proxy node will group those external access together for better management and control.
+
+![reduce connection](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/storage-network/reduce%20external%20connections.png)
 
