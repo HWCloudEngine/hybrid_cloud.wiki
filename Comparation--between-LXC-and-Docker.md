@@ -69,6 +69,20 @@ By this time, there will be a new version each 2 or 3 monthes.
 ![lxc02](http://d3.freep.cn/3tb_1512311616550swt558034.png)
 ### Ecology
 
+In Github, there are several projects related with lxc which maybe will be used by us as following:
+
+|project|Description|
+|:--|:--
+|lxcfs|lxc container supports Filesystem in Userspace.
+|lxc-tools|simply the command of lxc in ubuntu and debian, upport halt a lxc container(close the lxc container SAFELY).
+|LXC-Monitor|LXC Monitoring collects cpu and memory statistics for several Linux Containers, and creates pretty charts with it. Although it is intended for LXC containers, it can be used to monitor any type of cgroup. Optionally it can be configured to send a daily/weekly/... mail with those charts.
+|lxc-centos|script for making centos 6 lxc guest.
+|ansible-lxc|Configure and manage LXC environment on a host .
+|lxc-ubuntu-x|A utility for creating Ubuntu or Debian LXC containers.
+|LXCLite|Python LXC Library Lite.
+|lxc-server|Web API for LXC container management.
+|
+
 ## Docker
 Please ZhangNi give the analysis.
 
