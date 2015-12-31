@@ -27,6 +27,7 @@
  - [[v2v gateway analysis |v2v gateway analysis]]
  - [[EC2 VM integration analysis | EC2 VM integration analysis]]
  - [[Storage network solution analysis |Storage network solution analysis]]
+ - [[Comparation  between LXC and Docker|Comparation  between LXC and Docker]]
 - Solution Design
  - [[AWS Jacket | AWS Jacket]]
  - [[vCloud Jacket | vCloud Jacket]]
