@@ -23,6 +23,21 @@ Container can not isolate the disk space, so we need use LVM or seprate volume t
 
 Meta data/keypaire and other network functions just depend on the overlay network, they can be supported and we will not describe these.
 
+### What's The Difference between Applications Running in Lxc-container and in VM?
+
+Now we just find the differences as following:
+
+* top
+
+The "top" command in LXC container will show the cpu utilization of the host not the processes in the LXC container.
+
+* date
+
+"date" command can't be permitted to execute in the LXC container.
+* udev
+
+[http://lxc.teegra.net/](http://lxc.teegra.net/) says that “udevd will not work in the container”。
+
 ## Docker
 Please ZhangNi give the analysis.
 
@@ -31,6 +46,10 @@ Please ZhangNi give the analysis.
 # The Resources Cost
 ## LXC
 ### Physical Deployment Analysis
+
+LXC is composed by "cgoup + namespace + chroot + vtep". It is a software installed in a host, and it has no running processes, so lxc just cost some disk space to install the software. So lxc will take no other resources otherwise it takes some cpu and memory performance when creating the lxc container.
+
+![lxc](http://d3.freep.cn/3tb_151231153059us9j558034.png)
 
 ## Docker
 Please ZhangNi give the analysis.
@@ -41,6 +60,13 @@ Please ZhangNi give the analysis.
 ## LXC
 ### Liveness
 
+The lxc community is most active in 2013 and 2014. In 2015, there are about five persons to commit the code frequently. 
+
+![lxc01](http://d3.freep.cn/3tb_1512311605055nf8558034.png)
+
+By this time, there will be a new version each 2 or 3 monthes.
+
+![lxc02](http://d3.freep.cn/3tb_1512311616550swt558034.png)
 ### Ecology
 
 ## Docker
