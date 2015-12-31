@@ -18,9 +18,9 @@ In current implementation, where L2 gateway hasn't been ready yet, tenant VMs ac
 
 Although there is obvious limitation in the fully connected Tunnel bearing network, it provides a facility for storage network to work: no matter inside AZ or across AZs, ceph node could talk with any node with Tunnel bearing network. 
 
-pros: simple, no extra network interface introduced;
+**pros:** simple, no extra network interface introduced;
 
-cons: storage data is mixed with data between VMs, control msg is mixed with data, no Qos control.
+**cons: **storage data is mixed with data between VMs, control msg is mixed with data, no Qos control.
 
 ![tunnel bearing solution](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/storage-network/Storage%20Network%20without%20L2%20gateway.png)
 
