@@ -4,30 +4,25 @@
 
 ![LXC Solution in Brief](http://d3.freep.cn/3tb_151231120710y33v558034.png)
 
-|OpenStack API|Sub API|Satisfaction|Description|
-|:--|:--|:--|:--|:--
-|Create Server|from Image|Y|Create VM + lxc-create
-||from volume|Y|Create + Attach Volume to Server + lxc-create
-||with multi-volume|Y|Create + Attach Volume to Server + lxc-create
-||with multi-port|Y|Create + Attach Port to Server + lxc-create
-||with fixed IP|Y|depend on the overlay network
-||DHCP|Y|depend on the overlay network
-||Security Group|Y|depend on the overlay network
-|Delete Server|Terminate Volumes|Y|Delete Server
-||Not Terminate Volumes|Y|Delete Server
-|Start Server||Y|Start Sever + lxc-start
-|Stop Server||Y|lxc-stop + Stop Server
-|Pause ||Y|lxc-freeze
-|Restart Server||Y|lxc-stop + Retart Server + lxc-start
-|Resize||Y|Create New Server + Data Copy + Delete Old Server
-|Attach Volume||Y|Attach Volume
-|Detach Volume||Y|Detach Volume
-|Attach Port||Y|OVS/BR command + modify lxc configuation
-|Detach Port||Y|OVS/BR command + modify lxc configuation
-|Create Image|Create from Image|Y|lxc-stop + copy rootfs
-||Create from Volume|Y|lxc-stop + Create Image
-|MetaData||Y|depend on the overlay network
-|Keypair||Y|depend on the overlay network
+Container can not isolate the disk space, so we need use LVM or seprate volume to isolate the disk space. In the solution, we sugest to use the seprate volume, so that we can use the backup/snapshot function of the clouds to implement the backup/snapshot of the "MicroVM", at the same time we can solve the problem in vCloud that system volume can not be attached/detached gracefully.
+
+### The Key Features Analysis
+
+|Feature|Satisfaction|Description|
+|:--|:--|:--|:--
+|create server from Image|Y|Create VM + lxc-create
+|create serverfrom volume|Y|Create + Attach Volume to Server + lxc-create
+|name the volume|N|In fact, we can use lxc-device to name the volume in the container, but lxc-device can not support remove the volume. We can modify the lxc code to support this function.
+|attach/detach volumes dynamically|Y|Attach/detach Volume + lxc-cgroup
+|attach/detach port dynamically|Y|OVS/BR command + modify lxc configuation
+|create the volume from the image|Y|Just use the function of clouds' volume management. If the cloud can't support this function(for example, vCloud), Jacket will create the volume then the agent will copy the image to the volume when attaching volume.
+|volume's backup/snapshot|Y|Just use the function of clouds' data volume management.
+|the sys-volume detached from a server attach to another VM as the sys-volume|Y|Just use the function of clouds' data volume management, at the same time config the configuations of lxc container.
+|the sys-volume detached from a server attach to another VM as the data-volume|Y|Just use the function of clouds' data volume management.
+|the data-volume detached from a server attach to another VM as the data-volume|Y|Just use the function of clouds' data volume management.
+
+Meta data/keypaire and other network functions just depend on the overlay network, they can be supported and we will not describe these.
+
 ## Docker
 Please ZhangNi give the analysis.
 
