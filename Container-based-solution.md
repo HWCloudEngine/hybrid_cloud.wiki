@@ -17,6 +17,12 @@ The agent exposes the restful api for the jacket driver to do the following thin
 
 ## [Agent API Analysis](https://github.com/Hybrid-Cloud/hybrid_cloud/wiki/Agent-API-Analyse)
 
+## User resource limitations consideration
+
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution3.PNG)
+
+
+
 ## User Experience
 
 ### User spawn vm from image
@@ -31,9 +37,4 @@ Main process:
 - Driver will copy a new volume from the snapshot.
 - Driver will attach the volume to the vm.
 - Call the agent api to create the container, config it and start it.
-
-# User resource limitations consideration
-
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution3.PNG)
-
 
