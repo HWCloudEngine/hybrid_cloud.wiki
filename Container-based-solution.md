@@ -22,7 +22,7 @@ The agent exposes the restful api for the jacket driver to do the following thin
 
 Some provider cloud(like AWS) contains a account user instance limitations. We can use more user account to solve it. The driver can call the rest api from the agent through the vpn.
     
-Considering the scale and performance, every agent in the account can collect the status of other agent. So if driver want to synchronize the status of the vm, it just need only one rest api call to the selected agent.
+Considering the scale and performance, the agent in one account can collect the status of other agent. So if the nova driver synchronize the status of the vm, it just need only one rest api call to the selected agent.
  
 ## User Experience
 
