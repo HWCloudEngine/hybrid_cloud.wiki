@@ -29,6 +29,11 @@ a transaction can be different status,When you create, list, update, or delete t
 |success| the transaction processed services successfully
 
 
+## clone principle
+*  volumes in the resources of transaction must be available,clone server will clone the volumes which attach to the         server
+*  when clone server,if the network of server clone too ,the network will use the network after clone,else use the origin network
+
+
 ##Add Transaction 
 	
 ###POST           _/v1.0/transactions_            **Add transaction**
