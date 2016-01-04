@@ -28,6 +28,7 @@
  - [[EC2 VM integration analysis | EC2 VM integration analysis]]
  - [[Storage network solution analysis |Storage network solution analysis]]
  - [[Comparation  between LXC and Docker|Comparation  between LXC and Docker]]
+ - [[External Network Mapping|External network mapping]]
 - Solution Design
  - [[AWS Jacket | AWS Jacket]]
  - [[vCloud Jacket | vCloud Jacket]]
