@@ -9,8 +9,10 @@
 - **Container rootfs volumes:** Mapping to the real tenant vm image. All the rootfs of the container will be link to the volume.
 - **Container implementation:** The Container implementation technology(LXC, Docker and others)
 
-The agent exposes the Restful api for the jacket driver to do the following things:
+The agent exposes the restful api for the jacket driver to do the following things:
 
- - asdfasdf
+ - Plug and unplug vifs for tenant vm when create vm, destroy vm. The agent will add or remove a virtual nic for the container running in the vm.
 
- - asdfasdf
+ - Container operation. Create/Start/Stop/Destroy/Pause/Resume container.
+
+ - Container configuration. Execute command or modify the configuration of the container to support rootfs path modify, cgroup's devices control and so on.
