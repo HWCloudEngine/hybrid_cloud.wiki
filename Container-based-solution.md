@@ -11,6 +11,6 @@
 
 The agent exposes the Restful api for the jacket driver to do the following things:
 
- -- asdfasdf
+ - asdfasdf
 
- -- asdfasdf
+ - asdfasdf
