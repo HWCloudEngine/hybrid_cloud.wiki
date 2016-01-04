@@ -21,4 +21,13 @@ The agent exposes the restful api for the jacket driver to do the following thin
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution2.PNG)
 
+Main process:
+- Find the associated based image or template in provider cloud.
+- Use the image or template to create vm in provider cloud.
+- When the vm is start, it will init itself and start the restful server.
+- Driver will find the volume snapshot in the provider cloud which associate with the real image. If there is no associated volume snapshot, the new associated volume snapshot will be created.
+- Driver will copy a new volume from the snapshot.
+- Driver will attach the volume to the vm.
+- Call the agent api to create the container, config the container and start the container.
+
 # [Agent API Analysis](https://github.com/Hybrid-Cloud/hybrid_cloud/wiki/Agent-API-Analyse)
