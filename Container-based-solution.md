@@ -19,4 +19,6 @@ The agent exposes the restful api for the jacket driver to do the following thin
 
 ### User spawn vm from image
 
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution2.PNG)
+
 # [Agent API Analysis](https://github.com/Hybrid-Cloud/hybrid_cloud/wiki/Agent-API-Analyse)
