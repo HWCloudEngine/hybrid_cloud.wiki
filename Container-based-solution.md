@@ -21,9 +21,10 @@ The agent exposes the restful api for the jacket driver to do the following thin
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution3.PNG)
 
-    Some provider cloud(like AWS) contains a account user instance limitations. We can use more user account to solve it. The driver can call the rest api from the agent through the vpn.
+
+Some provider cloud(like AWS) contains a account user instance limitations. We can use more user account to solve it. The driver can call the rest api from the agent through the vpn.
     
-    Considering the scale and performance, every agent in the account can collect the status of other agent. So if driver want to synchronize the status of the vm, it just need only one rest api call to the selected agent, like follows:
+Considering the scale and performance, every agent in the account can collect the status of other agent. So if driver want to synchronize the status of the vm, it just need only one rest api call to the selected agent, like follows:
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution4.PNG)
  
