@@ -1,6 +1,6 @@
 Hybrid cloud support the following POC test cases:
-- [Unified deployment of application between the clouds](#cases1)
- - Unified deployment of application between the clouds
+- [Unified deployment of application between the clouds](#ud)
+ - [Unified deployment of application between the clouds](#ud1)
 - Migrate vm between the clouds
  - Migrate vm from Openstack to vCloud Director private cloud
  - Migrate vm from vCloud Director to AWS public cloud
@@ -14,8 +14,8 @@ Hybrid cloud support the following POC test cases:
 - Docker application deployment between the clouds
  - Docker application deployment
 
-## <a name="cases1"/>Unified deployment of application between the clouds
-### Unified deployment of application between the clouds
+## <a name="ud"/>Unified deployment of application between the clouds
+### <a name="ud1"/>Unified deployment of application between the clouds
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases1.PNG)
 - **Objective**
  - Verify unified deployment emall application in Openstack private cloud, vCloud Director private cloud and AWS public cloud
