@@ -1,5 +1,5 @@
 ###Networks: add/update/get/list/delete  _/v2.0/networks_
-Network object: **id** (field to be updated)
+Network object: **id**, **subnets** (field to be updated)
 ```python
 {'network': {'admin_state_up': True,
              'id': 'bcb8bd89-e3f1-4cf0-8fe2-dd94516d4190',
@@ -16,7 +16,7 @@ Network object: **id** (field to be updated)
 ```
 	   
 ###Ports: add/update/get/list _/v2.0/ports_
-Port object: **network_id**
+Port object: **network_id**, **subnet** 
 ```python
 {'port': {'admin_state_up': True,
           'binding:profile': {},
@@ -32,7 +32,7 @@ Port object: **network_id**
 ```
 
 ###Subnets: add/update/get/list  _/v2.0/subnets_
-Subnet object: **network_id**
+Subnet object: **network_id**, **id** 
 ```python
 {'subnet': {'allocation_pools': [{'end': '162.3.134.240',
                                   'start': '162.3.134.200'}],
@@ -53,7 +53,7 @@ Subnet object: **network_id**
 
 
 ###Routers:  add/update/get/list   _/v2.0/routers_
-Route object:**network_id**
+Route object:**network_id**, **subnet_id** 
 ```python
 {'router': {'admin_state_up': True,
             'distributed': True,
@@ -71,7 +71,7 @@ Route object:**network_id**
 
 
 
-###Create a server:	 v2/bf9e2c9f62b345649beeb50853bff686/servers
+###Create a server:	 _v2/{tenant_id}/servers_
 Server object: **networks.uuid**
 ```python
 {'server': {'availability_zone': 'az01.shenzhen--fusionsphere',
@@ -81,4 +81,17 @@ Server object: **networks.uuid**
           'min_count': 1,
           'name': 'dddd',
           'networks': [{'uuid': '3a9616ca-5007-402f-bdbc-5c2364551492'}]}}
+```
+
+### Floating ip: add/update/get/list _/v2/{tenant_id}/os-floating-ips_
+Floating ip object: **floating_network_id**
+```python
+{'floatingip': {'fixed_ip_address': '192.168.0.4',
+              'floating_ip_address': '162.3.134.203',
+              'floating_network_id': 'bcb8bd89-e3f1-4cf0-8fe2-dd94516d4190',
+              'id': '3e02619d-72e0-4349-9928-62159352e063',
+              'port_id': 'daaf4c58-4329-42ea-818c-9591cddec1fa',
+              'router_id': '7ef38986-2269-43aa-92a2-d5cf76a38553',
+              'status': 'ACTIVE',
+              'tenant_id': 'bf9e2c9f62b345649beeb50853bff686'}}
 ```
