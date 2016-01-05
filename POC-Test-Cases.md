@@ -41,7 +41,7 @@
  - Verify that vm in vCloud Director private cloud can be migrated to AWS public cloud
 - **Prerequisites**
  - System in normal state
- - The latest test case has been tested successfully
+ - Migrate vm to vCloud Director test case has been tested successfully
 - **Test Procedure**
  - Use testuser login portal, in tenant A, login and edit etherpad through the floating ip IP_1. Then migrate etherpad vm from vCloud Director private cloud to AWS public cloud
  - When migrating finished, waiting for the virtual machine running, visit the etherpad app through the floating ip IP_1, check the etherpad
@@ -56,7 +56,7 @@
  - Verify that vm in AWS public cloud can be migrated to Openstack private cloud
 - **Prerequisites**
  - System in normal state
- - The latest test case has been tested successfully
+ - Migrate vm to AWS test case has been tested successfully
 - **Test Procedure**
  - Use testuser login portal, in tenant A, login and edit etherpad through the floating ip IP_1. Then migrate etherpad vm from AWS public cloud to Openstack private cloud
  - When migrating finished, waiting for the virtual machine running, visit the etherpad app through the floating ip IP_1, check the etherpad
@@ -86,3 +86,29 @@
  - To the scheduled time, the scaling group has created one vm on each cloud
  - The emall web page can be successfully visited
 
+### Scheduled scale in between the clouds
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases6.PNG)
+- **Objective**
+ - Verify that it can scheduled scale in vm between the clouds
+- **Prerequisites**
+ - System in normal state
+ - The scheduled scale out test case has been tested successfully
+- **Test Procedure**
+ - Use testuser login portal, in tenant A, create three schedules, in each cloud the desired vm number is set to one, with the execute time is set to one minute later
+- **Expected Result**
+ - To the scheduled time, the scaling group has deleted one vm on each cloud
+
+## Disaster recovery between the clouds
+### Disaster recovery from Openstack to AWS public cloud
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases6.PNG)
+- **Objective**
+ - Verify that it can do disaster recovery from Openstack to AWS public cloud
+- **Prerequisites**
+ - System in normal state
+ - Tenant A has been created in the system
+ - Tenant A has been created in the system
+ - Tenant A has been created in the system
+- **Test Procedure**
+ - Use testuser login portal, in tenant A, create three schedules, in each cloud the desired vm number is set to one, with the execute time is set to one minute later
+- **Expected Result**
+ - To the scheduled time, the scaling group has deleted one vm on each cloud
