@@ -63,3 +63,26 @@
 - **Expected Result**
  - The vm has been migrated to the Openstack cloud
  - The etherpad web page can be successfully visited with edited content
+
+## Scheduled autoscaling between the clouds
+### Scheduled scale out between the clouds
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases5.PNG)
+- **Objective**
+ - Verify that it can scheduled scale out vm between the clouds
+- **Prerequisites**
+ - System in normal state
+ - Tenant A has been created in the system
+ - The image of emall_backend and emall_front have been registered in the system, and associated with corresponding images on AWS
+ - The network of emall_net has been created in tenant A, associated with the subnet emall_subnet
+ - The router emall_router has been created in tenant A, associated with external network and emall_subnet
+ - The loadbalance LB has been created in tenant A, associated with emall_subnet, the vip has associated with floating ip IP_1
+ - Emall_backend vm has been created in Openstack cloud in tenant A, tenant network ip is IP_2
+ - The launchconfiguration has been created in tenant A, with the emall_front image, userdata as follows:eip=IP_1 dbip=IP_2
+ - Scheduled autoscaling group has been created, with the LB , launchconfiguration, port 80 and one running vm in each cloud
+- **Test Procedure**
+ - Use testuser login portal, in tenant A, create three schedules, in each cloud the desired vm number is set to two, with the execute time is set to one minute later
+ - Wait for the scheduled task completed, the vms have all been running, and visit the emall website
+- **Expected Result**
+ - To the scheduled time, the scaling group has created one vm on each cloud
+ - The emall web page can be successfully visited
+
