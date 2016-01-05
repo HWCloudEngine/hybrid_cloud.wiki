@@ -7,6 +7,7 @@
 - **Container implementation:** The Container implementation technology(LXC, Docker and others)
 
 The agent exposes the restful api for the jacket driver to do the following things:
+ - Fetch the images from the container image repository.
 
  - Plug and unplug vifs for tenant vm when create vm, destroy vm. The agent will add or remove a virtual nic for the container running in the vm.
 
