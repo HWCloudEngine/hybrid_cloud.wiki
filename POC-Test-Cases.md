@@ -1,9 +1,9 @@
 Hybrid cloud support the following POC test cases:
 - [Unified deployment of application between the clouds](#ud)
  - [Unified deployment of application between the clouds](#ud1)
-- Migrate vm between the clouds
- - Migrate vm from Openstack to vCloud Director private cloud
- - Migrate vm from vCloud Director to AWS public cloud
+- [Migrate vm between the clouds](#mv)
+ - [Migrate vm from Openstack to vCloud Director private cloud](#mv1)
+ - [Migrate vm from vCloud Director to AWS public cloud](#mv2)
  - Migrate vm from AWS to Openstack private cloud
 - Scheduled autoscaling between the clouds
  - Scheduled scale out between the clouds
@@ -34,8 +34,8 @@ Hybrid cloud support the following POC test cases:
  - Three emall_front vms have been created successfully
  - The emall web page can be successfully visited
 
-## Migrate vm between the clouds
-### Migrate vm from Openstack to vCloud Director private cloud
+## <a name="mv"/>Migrate vm between the clouds
+### <a name="mv1"/>Migrate vm from Openstack to vCloud Director private cloud
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases2.PNG)
 - **Objective**
  - Verify that vm in Openstack private cloud can be migrated to vCloud Director private cloud
@@ -51,7 +51,7 @@ Hybrid cloud support the following POC test cases:
  - The vm has been migrated to the vCloud Director
  - The etherpad web page can be successfully visited with edited content
 
-### Migrate vm from vCloud Director to AWS public cloud
+### <a name="mv2"/>Migrate vm from vCloud Director to AWS public cloud
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases3.PNG)
 - **Objective**
  - Verify that vm in vCloud Director private cloud can be migrated to AWS public cloud
