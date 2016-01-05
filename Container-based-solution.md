@@ -31,11 +31,13 @@ Considering the scale and performance, the agent in one account can collect the 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution2.PNG)
 
 Main process:
-- Find the associated based image or template in provider cloud.
-- Use the image or template to create vm in provider cloud.
-- When the vm is start, it will init itself and start the restful server.
-- Driver will find the volume snapshot in the provider cloud which associate with the real image. If there is no associated volume snapshot, the new associated volume snapshot will be created.
-- Driver will copy a new volume from the snapshot.
-- Driver will attach the volume to the vm.
-- Call the agent api to create the container, config it and start it.
+- Find the associated base image or template in the provider cloud.
+- Use the image or template to create base vm in provider cloud.
+- When the vm is start, it will init itself and start the agent.
+- Create volume with specified flavor size.
+- Attach the volume to the base vm.
+- Tell the agent to fetch the right image in the container image respository to the volume.
+- Create the container.
+- Config the container(Add vNic if needed, set the rootfs path)
+- Start the container.
 
