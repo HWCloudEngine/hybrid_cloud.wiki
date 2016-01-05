@@ -1,5 +1,5 @@
 ###Networks: add/update/get/list/delete  _/v2.0/networks_
-Network object: **id**, **subnets** (field to be updated)
+Network object: **id**, **subnets** (fields to be updated)
 ```python
 {'network': {'admin_state_up': True,
              'id': 'bcb8bd89-e3f1-4cf0-8fe2-dd94516d4190',
@@ -15,22 +15,6 @@ Network object: **id**, **subnets** (field to be updated)
 
 ```
 	   
-###Ports: add/update/get/list _/v2.0/ports_
-Port object: **network_id**, **subnet** 
-```python
-{'port': {'admin_state_up': True,
-          'binding:profile': {},
-          'device_id': 'dhcp4ebd0208-8328-5d69-8c44-ec50939c0967-74c4fd28-8c4d-4aa1-8ac1-ff02dd6a7c59',
-          'device_owner': 'network:dhcp',
-          'fixed_ips': [{'ip_address': '192.168.0.2',
-                         'subnet': 'fbbcbfcc-8b74-432a-a5f9-e531e62f30b7'}],
-          'mac_address': 'fa:16:3e:f5:b0:0b',
-          'name': 'port@069f989d-2ce9-4170-8bd0-e80f7ddec8d1',
-          'network_id': '74c4fd28-8c4d-4aa1-8ac1-ff02dd6a7c59',
-          'tenant_id': 'bf9e2c9f62b345649beeb50853bff686'}}
-
-```
-
 ###Subnets: add/update/get/list  _/v2.0/subnets_
 Subnet object: **network_id**, **id** 
 ```python
@@ -50,6 +34,23 @@ Subnet object: **network_id**, **id**
             'tenant_id': 'bf9e2c9f62b345649beeb50853bff686'}}
 
 ```
+
+###Ports: add/update/get/list _/v2.0/ports_
+Port object: **network_id**, **subnet** 
+```python
+{'port': {'admin_state_up': True,
+          'binding:profile': {},
+          'device_id': 'dhcp4ebd0208-8328-5d69-8c44-ec50939c0967-74c4fd28-8c4d-4aa1-8ac1-ff02dd6a7c59',
+          'device_owner': 'network:dhcp',
+          'fixed_ips': [{'ip_address': '192.168.0.2',
+                         'subnet': 'fbbcbfcc-8b74-432a-a5f9-e531e62f30b7'}],
+          'mac_address': 'fa:16:3e:f5:b0:0b',
+          'name': 'port@069f989d-2ce9-4170-8bd0-e80f7ddec8d1',
+          'network_id': '74c4fd28-8c4d-4aa1-8ac1-ff02dd6a7c59',
+          'tenant_id': 'bf9e2c9f62b345649beeb50853bff686'}}
+
+```
+
 
 
 ###Routers:  add/update/get/list   _/v2.0/routers_
@@ -95,3 +96,51 @@ Floating ip object: **floating_network_id**
               'status': 'ACTIVE',
               'tenant_id': 'bf9e2c9f62b345649beeb50853bff686'}}
 ```
+
+###Load Balancer Pool: add/update/get/list _/v2.0/lb/pools_
+Pool object: **subnet_id**
+```python
+{'pool': {'admin_state_up': True,
+          'description': 'Load balancer of Emall web front',
+          'health_monitors': ['63ee0461-a7c0-4989-8895-a40dbd49fb95'],
+          'health_monitors_status': [{'monitor_id': '63ee0461-a7c0-4989-8895-a40dbd49fb95',
+                                      'status': 'ACTIVE',
+                                      'status_description': None}],
+          'id': '64b5671a-22e7-40e0-ab72-6fe1d374abac',
+          'lb_method': 'ROUND_ROBIN',
+          'members': [],
+          'name': 'lb-emall',
+          'protocol': 'HTTP',
+          'provider': 'haproxy',
+          'status': 'ACTIVE',
+          'status_description': None,
+          'subnet_id': '78f7a580-cebf-4ca8-a5ce-1963bbfece7b',
+          'tenant_id': 'b5445e71aef34678bce8e5d0a2c495da',
+          'vip_id': '8a09298a-7c53-48a8-8867-3aca737c454c'}}
+
+```
+
+###Load Balancer VIP: add/update/get/list _/v2.0/lb/vips_
+VIP object: **subnet_id**
+```python
+{'vip': {'address': '10.10.0.106',
+         'admin_state_up': True,
+         'connection_limit': -1,
+         'description': '',
+         'extra_listeners': [],
+         'id': '8a09298a-7c53-48a8-8867-3aca737c454c',
+         'name': 'vip-01',
+         'pool_id': '64b5671a-22e7-40e0-ab72-6fe1d374abac',
+         'port_id': 'eab4c71f-ad2e-4725-87f1-3fc38a34e349',
+         'protocol': 'HTTP',
+         'protocol_port': 80,
+         'session_persistence': {'type': 'HTTP_COOKIE'},
+         'status': 'ACTIVE',
+         'status_description': None,
+         'subnet_id': '78f7a580-cebf-4ca8-a5ce-1963bbfece7b',
+         'tenant_id': 'b5445e71aef34678bce8e5d0a2c495da'}}
+
+```
+
+### VPN Service: _/v2.0/vpn/vpnservices_
+VPN service object: **subnet_id**
