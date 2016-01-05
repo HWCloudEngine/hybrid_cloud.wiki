@@ -100,15 +100,55 @@
 
 ## Disaster recovery between the clouds
 ### Disaster recovery from Openstack to AWS public cloud
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases6.PNG)
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases7.PNG)
 - **Objective**
  - Verify that it can do disaster recovery from Openstack to AWS public cloud
 - **Prerequisites**
  - System in normal state
  - Tenant A has been created in the system
- - Tenant A has been created in the system
- - Tenant A has been created in the system
+ - The image of etherpad has been registered in the system, and associated with corresponding images on AWS
+ - Etherpad vm has been created in Openstack cloud, and the type of hybrid volume has been created and attached to it, a floating ip IP_1 has been associated with it
+ - The backup volume has been created
 - **Test Procedure**
- - Use testuser login portal, in tenant A, create three schedules, in each cloud the desired vm number is set to one, with the execute time is set to one minute later
+ - Use testuser login portal, in tenant A, login and edit etherpad through the floating ip IP_1. Then stop the etherpad, try to visit the etherpad website through the floating ip
+ - Select the most recent backup point to restore data to the AWS public cloud
+ - Wait for the backup etherpad recoveryed, the volume has been attached, visit the emall website
 - **Expected Result**
- - To the scheduled time, the scaling group has deleted one vm on each cloud
+ - The etherapd website cannot be accessed
+ - Recovery Volume has been created, recovery vm has been created
+ - The etherpad web page can be successfully visited with edited content
+
+### Disaster recovery from AWS to Openstack private cloud
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases8.PNG)
+- **Objective**
+ - Verify that it can do disaster recovery from AWS to Openstack private cloud
+- **Prerequisites**
+ - System in normal state
+ - Tenant A has been created in the system
+ - The image of etherpad has been registered in the system, and associated with corresponding images on AWS
+ - Etherpad vm has been created in AWS public cloud, and the type of hybrid volume has been created and attached to it, a floating ip IP_1 has been associated with it
+ - The backup volume has been created
+- **Test Procedure**
+ - Use testuser login portal, in tenant A, login and edit etherpad through the floating ip IP_1. Then stop the etherpad, try to visit the etherpad website through the floating ip
+ - Select the most recent backup point to restore data to the AWS public cloud
+ - Wait for the backup etherpad recoveryed, the volume has been attached, visit the emall website
+- **Expected Result**
+ - The etherapd website cannot be accessed
+ - Recovery Volume has been created, recovery vm has been created
+ - The etherpad web page can be successfully visited with edited content
+
+## Docker application deployment between the clouds
+### Docker application deployment
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases9.PNG)
+- **Objective**
+ - Verify that it can deploy the docker application between the clouds
+- **Prerequisites**
+ - System in normal state
+ - Tenant A has been created in the system
+ - In the tenant A, Kubernetes environment has been deployed, with a Kubernetes Cluster, multiple Kubernetes Pod(eg, three), wordpress docker application has been registered to the system
+- **Test Procedure**
+ - Use testuser login portal, in tenant A, add multiple wordpress docker application to the environment, and deploy it
+ - After the deployment, visit the wordpress docker application
+- **Expected Result**
+ - Docker application has been deployed successfully
+ - Wordpress docker application runs normal
