@@ -38,6 +38,6 @@ Main process:
 - Attach the volume to the base vm.
 - Tell the agent to fetch the right image in the container image respository to the volume.
 - Create the container.
-- Config the container(Add vNic if needed, set the rootfs path)
+- Config the container(add vNic if needed, set the rootfs path)
 - Start the container.
 
