@@ -1,4 +1,18 @@
-# Overview
+Hybrid cloud support the following POC test cases:
+- Unified deployment of application between the clouds
+ - Unified deployment of application between the clouds
+- Migrate vm between the clouds
+ - Migrate vm from Openstack to vCloud Director private cloud
+ - Migrate vm from vCloud Director to AWS public cloud
+ - Migrate vm from AWS to Openstack private cloud
+- Scheduled autoscaling between the clouds
+ - Scheduled scale out between the clouds
+ - Scheduled scale in between the clouds
+- Disaster recovery between the clouds
+ - Disaster recovery from Openstack to AWS public cloud
+ - Disaster recovery from AWS to Openstack private cloud
+- Docker application deployment between the clouds
+ - Docker application deployment
 
 ## Unified deployment of application between the clouds
 ### Unified deployment of application between the clouds
