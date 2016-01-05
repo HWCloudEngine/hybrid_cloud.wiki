@@ -1,9 +1,65 @@
 ## Unified deployment of application between the clouds
 ### Unified deployment of application between the clouds
-
-- Objective
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases1.PNG)
+- **Objective**
  - Verify unified deployment emall application in Openstack private cloud, vCloud Director private cloud and AWS public cloud
-- Prerequisites
+- **Prerequisites**
  - System in normal state
+ - Tenant A has been created in the system
+ - The image of emall_backend and emall_front have been registered in the system, and associated with corresponding images on AWS
+ - The network of emall_net has been created in tenant A, associated with the subnet emall_subnet
+ - The router of emall_router has been created in tenant A, associated with external network and emall_subnet
+ - The loadbalance LB has been created in tenant A, associated with emall_subnet, the vip has been associated with floating ip IP_1
+ - The emall_backend vm has been created in Openstack cloud in tenant A, tenant network ip is IP_2
+- **Test Procedure**
+ - Use testuser login portal, use emall_front image to create vm in Openstack cloud, vCloud Director private cloud and AWS public cloud, associate the emall_net, userdata as follows: eip=IP_1 dbip=IP_2
+ - Waiting for the virtual machine running, add the vms to the LB pool, visit the emall website through the floating ip IP_1
+- **Expected Result**
+ - Three emall_front vms have been created successfully
+ - The emall web page can be successfully visited
+
+## Migrate vm between the clouds
+### Migrate vm from Openstack to vCloud Director private cloud
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases2.PNG)
+- **Objective**
+ - Verify that vm in Openstack private cloud can be migrated to vCloud Director private cloud
+- **Prerequisites**
  - System in normal state
+ - Tenant A has been created in the system
+ - The image of etherpad has been registered in the system, and associated with corresponding images on AWS
+ - Etherpad vm has been created in the system, and the type of magnetic volume has been created and attached to it, a floating ip IP_1 has been associated with it
+- **Test Procedure**
+ - Use testuser login portal, in tenant A, login and edit etherpad through the floating ip IP_1. Then migrate etherpad vm from Openstack cloud to vCloud Director private cloud
+ - When migrating finished, waiting for the virtual machine running, visit the etherpad app through the floating ip IP_1, check the etherpad
+- **Expected Result**
+ - The vm has been migrated to the vCloud Director
+ - The etherpad web page can be successfully visited with edited content
+
+### Migrate vm from vCloud Director to AWS public cloud
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases3.PNG)
+- **Objective**
+ - Verify that vm in vCloud Director private cloud can be migrated to AWS public cloud
+- **Prerequisites**
  - System in normal state
+ - The latest test case has been tested successfully
+- **Test Procedure**
+ - Use testuser login portal, in tenant A, login and edit etherpad through the floating ip IP_1. Then migrate etherpad vm from vCloud Director private cloud to AWS public cloud
+ - When migrating finished, waiting for the virtual machine running, visit the etherpad app through the floating ip IP_1, check the etherpad
+- **Expected Result**
+ - The vm has been migrated to the AWS public cloud
+ - The etherpad web page can be successfully visited with edited content
+
+
+### Migrate vm from AWS to Openstack private cloud
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/testcases4.PNG)
+- **Objective**
+ - Verify that vm in AWS public cloud can be migrated to Openstack private cloud
+- **Prerequisites**
+ - System in normal state
+ - The latest test case has been tested successfully
+- **Test Procedure**
+ - Use testuser login portal, in tenant A, login and edit etherpad through the floating ip IP_1. Then migrate etherpad vm from AWS public cloud to Openstack private cloud
+ - When migrating finished, waiting for the virtual machine running, visit the etherpad app through the floating ip IP_1, check the etherpad
+- **Expected Result**
+ - The vm has been migrated to the Openstack cloud
+ - The etherpad web page can be successfully visited with edited content
