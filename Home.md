@@ -66,6 +66,5 @@ With a hybrid cloud infrastructure, user can not only deploy VMs and also deploy
 ## Demos
 You can find out a demo recording from the below link. 
 ![Hybrid Cloud Demo](https://help.github.com/assets/images/site/fork-a-repo.gif)
-[![Everything Is AWESOME](http://img.youtube.com/vi/StTqXEQ2l-Y/0.jpg)](https://www.youtube.com/watch?v=StTqXEQ2l-Y "Everything Is AWESOME")
+[![Everything Is AWESOME](http://img.youtube.com/vi/StTqXEQ2l-Y/0.jpg)](https://youtu.be/ugbAhRDsKe4)
 Our live demo system [http://joinedcloud.com/](http://joinedcloud.com/) will be online soon, please keep contact with us. 
-
