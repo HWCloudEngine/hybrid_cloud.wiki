@@ -1,5 +1,28 @@
+Do ***network*** and ***subnet*** mapping between hybrid cloud and the private/public cloud.
+
+Because the hybrid cloud proxies already have a layer mapping of network/subnet,
+and use **network@hybrid\_network\_id** as fusionsphere private cloud network name,
+**subnet@hybrid\_subnet_id** as subnet name , we only need to twiddle name instead of id:
+  1. Url(%40 is the character @'s url encoding):
+
+   |Old|New|
+   |:--|:--|
+   |*name=network%40hybrid\_network_id*| id=\<the corresponding hybrid network id>|
+   |*name=subnet%40hybrid\_subnet_id*|id=\<the corresponding hybrid subnet id>|
+
+
+  2. Response body: For network/subnet list/get operations
+
+   |Old|New|
+   |:--|:--|
+  |network name field|network@hybrid_id|
+   |subnet name field|subnet@hybrid_id|
+
+***
+ 
+Below APIs are related to networks/subnets.
 ###Networks: add/update/get/list/delete  _/v2.0/networks_
-Network object: **id**, **subnets** (fields to be updated)
+Network object: **id**, **subnets**
 ```python
 {'network': {'admin_state_up': True,
              'id': 'bcb8bd89-e3f1-4cf0-8fe2-dd94516d4190',
