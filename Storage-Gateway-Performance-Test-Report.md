@@ -140,23 +140,23 @@ In each test group, each node we have one osd on its only hdd, together with its
 |1M seq read|111|114|269||
 |1M seq write|108|111|276||
 
-### TBD: original volume perf on vsphere
-|test case|IOPS|MBPS|Latency(us)|description|
+### original volume perf on vsphere
+|test case|IOPS|MBPS|Latency(ms)|description|
 |:--|:--|:--|:--|:--
-|4k rand read|||||
-|4k rand write|||||
-|1M seq read|||||
-|1M seq write|||||
+|4k rand read|1990|7.9|15||
+|4k rand write|25|0.1|1173||
+|1M seq read|757|775|13||
+|1M seq write|53|54|187||
 
 ### ceph virtualization on vsphere
 |test case|IOPS|MBPS|Latency(us)|description|
 |:--|:--|:--|:--|:--
-|4k rand read|15103|56|2000||
-|4k rand write|333|1.28|82271||
-|1M seq read|83|85|336||
-|1M seq write|84|84|337||
+|4k rand read|11335|45|877||
+|4k rand write|311|1.24|32140||
+|1M seq read|106|108|94180||
+|1M seq write|76|78|130840||
 
-### TBD: original volume perf on Aws
+### original volume perf on Aws
 AWS claims that the IOPS of 100g EBS could varies from 300 ~ 3000.
 
 |test case|IOPS|MBPS|Latency(ms)|description|
@@ -171,15 +171,33 @@ AWS claims that the IOPS of 100g EBS could varies from 300 ~ 3000.
 |:--|:--|:--|:--|:--
 |4k rand read|7203|28.8|4.2||
 |4k rand write|4239|16.9|7.7||
-|1M seq read|63|65|156||
-|1M seq write|61|63|161||
+|1M seq read|27|27|900||
+|1M seq write|15|16|1911||
 
 ## Conclusion
-1. Compare **ceph physical** with **ceph virtualization on vsphere**:
-With the private vsphere virtualization environment where we are able to control the work load, hardware could get stable performance compared with public cloud provider. Here we can find about 20%~30% performance drop compared with physical environment. In item like 8K sequential read (which we didn't show data here), virtualization group even shows about 20% increase than physical group, which we guess thanks to the read-ahead optimization and read cahe in EsxServer platform.
+1. Compare **ceph virtualization on vsphere** with **ceph physical**:
 
-2. Compare **ceph physical** with **ceph virtualization on aws**:
+|test case|IOPS|MBPS|Latency(us)|description|
+|:--|:--|:--|:--|:--
+|4k rand read|-40% |-40% |-45%||
+|4k rand write|-34%|-34%|-50%||
+|1M seq read|-5%|-%5|+35000%||
+|1M seq write|-30%|-30%|+47300%||
 
-3. TBD: Compared **original volume perf on vsphere** with **ceph virtualization on vsphere**:
+2. Compare **ceph virtualization on vsphere** with **original volume perf on vsphere**:
 
-4. TBD: Compared **original volume perf on aws** with **ceph virtualization on aws**:
+|test case|IOPS|MBPS|Latency(ms)|description|
+|:--|:--|:--|:--|:--
+|4k rand read|+469%|+469%|+57.00||
+|4k rand write|+1144%|+1144%|+26.39||
+|1M seq read|-86%|-86%|+7231||
+|1M seq write|43%|43%|+699||
+
+3. Compare **ceph virtualization on aws** with **original volume perf on aws**:
+
+|test case|IOPS|MBPS|Latency(ms)|description|
+|:--|:--|:--|:--|:--
+|4k rand read|7203/3000|28.8/12|4.2/9.9||
+|4k rand write|4239/3006|16.9/16|7.7/9.9||
+|1M seq read|27/63|27/65|900/156||
+|1M seq write|15/61|16/63|1911/161||
