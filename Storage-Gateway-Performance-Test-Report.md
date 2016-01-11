@@ -125,14 +125,14 @@ Ceph has almost 20 times latency of DsWare. This result shows a low efficiency o
 |:--|:--|:--
 |cpu| 3 PCs| each with 1 vcpu
 |mem| 3 PCs| each with 2G mem
-|hdd| 3 PCs| each with 100G EBS
+|hdd| 3 PCs| each with 100G EBS, each with 300~3000 IOPS
 |network|3 PCs|low to medium
 
 ## Software configuration
 In each test group, each node we have one osd on its only hdd, together with its journaling and data. There's no software optimization on all groups.
 
 ## Test result
-### physical
+### ceph physical
 |test case|IOPS|MBPS|Latency(us)|description|
 |:--|:--|:--|:--|:--
 |4k rand read|18805|77|1590||
@@ -140,7 +140,15 @@ In each test group, each node we have one osd on its only hdd, together with its
 |1M seq read|111|114|269||
 |1M seq write|108|111|276||
 
-### virtualization on EsxServer
+### TBD: original volume perf on vsphere
+|test case|IOPS|MBPS|Latency(us)|description|
+|:--|:--|:--|:--|:--
+|4k rand read|||||
+|4k rand write|||||
+|1M seq read|||||
+|1M seq write|||||
+
+### ceph virtualization on vsphere
 |test case|IOPS|MBPS|Latency(us)|description|
 |:--|:--|:--|:--|:--
 |4k rand read|15103|56|2000||
@@ -148,15 +156,30 @@ In each test group, each node we have one osd on its only hdd, together with its
 |1M seq read|83|85|336||
 |1M seq write|84|84|337||
 
-### virtualization on Aws 
+### TBD: original volume perf on Aws
+AWS claims that the IOPS of 100g EBS could varies from 300 ~ 3000.
+
 |test case|IOPS|MBPS|Latency(ms)|description|
 |:--|:--|:--|:--|:--
-|4k rand read|3011|12|10||
-|4k rand write|62|0.25|479||
-|1M seq read|15|16|1911||
-|1M seq write|27|27|1010||
+|4k rand read|3000|12|9.9||
+|4k rand write|3006|16|9.9||
+|1M seq read|63|65|156||
+|1M seq write|61|63|161||
+
+### ceph virtualization on Aws 
+|test case|IOPS|MBPS|Latency(ms)|description|
+|:--|:--|:--|:--|:--
+|4k rand read|7203|28.8|4.2||
+|4k rand write|4239|16.9|7.7||
+|1M seq read|63|65|156||
+|1M seq write|61|63|161||
 
 ## Conclusion
-1. With the private EsxServer virtualization environment where we are able to control the work load, hardware could get stable performance compared with public cloud provider. Here we can find about 20%~30% performance drop compared with physical environment. In item like 8K sequential read (which we didn't show data here), virtualization group even shows about 20% increase than physical group, which we guess thanks to the read-ahead optimization and read cahe in EsxServer platform.
+1. Compare **ceph physical** with **ceph virtualization on vsphere**:
+With the private vsphere virtualization environment where we are able to control the work load, hardware could get stable performance compared with public cloud provider. Here we can find about 20%~30% performance drop compared with physical environment. In item like 8K sequential read (which we didn't show data here), virtualization group even shows about 20% increase than physical group, which we guess thanks to the read-ahead optimization and read cahe in EsxServer platform.
 
-2. However, in the aws group, things are much worse, where we get only 20%~30% performance compared with physical group. Part of reason is we didn't use IO provision EBS nor high end network, but the long latency should come from the interference among VMs in public cloud platform. Pls. check investigation here:[benchmarking-amazon-ec2--the-wacky-world-of-cloud-performance](http://www.infoworld.com/article/2613784/cloud-computing/benchmarking-amazon-ec2--the-wacky-world-of-cloud-performance.html)
+2. Compare **ceph physical** with **ceph virtualization on aws**:
+
+3. TBD: Compared **original volume perf on vsphere** with **ceph virtualization on vsphere**:
+
+4. TBD: Compared **original volume perf on aws** with **ceph virtualization on aws**:
