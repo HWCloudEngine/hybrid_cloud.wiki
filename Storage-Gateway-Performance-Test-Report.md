@@ -174,9 +174,8 @@ AWS claims that the IOPS of 100g EBS could varies from 300 ~ 3000.
 |1M seq read|27|27|900||
 |1M seq write|15|16|1911||
 
-## Conclusion
+## Comparison
 1. Compare **ceph virtualization on vsphere** with **ceph physical**:
-
 |test case|IOPS|MBPS|Latency(us)|description|
 |:--|:--|:--|:--|:--
 |4k rand read|-40% |-40% |-45%||
@@ -184,10 +183,7 @@ AWS claims that the IOPS of 100g EBS could varies from 300 ~ 3000.
 |1M seq read|-5%|-%5|+350||
 |1M seq write|-30%|-30%|+473||
 
-For small random IO, 
-
 2. Compare **ceph virtualization on vsphere** with **original volume perf on vsphere**:
-
 |test case|IOPS|MBPS|Latency(ms)|description|
 |:--|:--|:--|:--|:--
 |4k rand read|+4.69|+4.69|+57.00||
@@ -196,7 +192,6 @@ For small random IO,
 |1M seq write|43%|43%|+699||
 
 3. Compare **ceph virtualization on aws** with **original volume perf on aws**:
-
 |test case|IOPS|MBPS|Latency(ms)|description|
 |:--|:--|:--|:--|:--
 |4k rand read|+1.4|+1.4|-51%||
