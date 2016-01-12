@@ -16,24 +16,25 @@ The basic flow diagram of spawn vm as follows:
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution2.PNG)
 
 Main process:
-- Find the associated base image or template in the provider cloud.
-- Use the image or template to create base vm in provider cloud.
-- When the vm is start, it will init itself and start the agent.
-- Create volume with specified flavor size.
+- Find the associated base image in the provider cloud.
+- Use the image to create base vm in provider cloud.
+- Find the associated tenant image in the provider cloud. If not find, download the image, and create the provider image from it.
+- Create volume from the tenant image.
 - Attach the volume to the base vm.
-- Tell the agent to fetch the right image in the container image respository to the volume.
 - Create the container.
-- Config the container(add vNic if needed, set the rootfs path)
+- Config the container(add vnic if needed, set the rootfs path and others)
 - Start the container.
 
 
 Some other provider clouds like VMware vCloud Director don't provide the volumes operations(create volume/disk from image), we need to generate this volume from image by ourselves:
 
+The basic flow diagram of spawn vm as follows:
 
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution2.PNG)
+
+Main process(TODO):
 
 The agent exposes the restful api for the jacket driver to do the following things:
- - Fetch the images from the container image repository.
-
  - Plug and unplug vifs for tenant vm when create vm, destroy vm. The agent will add or remove a virtual nic for the container running in the vm.
 
  - Container operation. Create/Start/Stop/Destroy/Pause/Resume container.
