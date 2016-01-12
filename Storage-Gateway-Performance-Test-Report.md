@@ -141,12 +141,12 @@ In each test group, each node we have one osd on its only hdd, together with its
 |1M seq write|108|111|276||
 
 ### original volume perf on vsphere
-|test case|IOPS|MBPS|Latency(ms)|description|
+|test case|IOPS|MBPS|Latency(us)|description|
 |:--|:--|:--|:--|:--
-|4k rand read|1990|7.9|15||
-|4k rand write|25|0.1|1173||
-|1M seq read|757|775|13||
-|1M seq write|53|54|187||
+|4k rand read|1990|7.9|15065||
+|4k rand write|25|0.1|1173355||
+|1M seq read|757|775|13188||
+|1M seq write|53|54|187280||
 
 ### ceph virtualization on vsphere
 |test case|IOPS|MBPS|Latency(us)|description|
@@ -162,20 +162,21 @@ AWS claims that the IOPS of 100g EBS could varies from 300 ~ 3000.
 |test case|IOPS|MBPS|Latency(ms)|description|
 |:--|:--|:--|:--|:--
 |4k rand read|3000|12|9.9||
-|4k rand write|3006|16|9.9||
+|4k rand write|3006|16|9.7||
 |1M seq read|63|65|156||
 |1M seq write|61|63|161||
 
 ### ceph virtualization on Aws 
 |test case|IOPS|MBPS|Latency(ms)|description|
 |:--|:--|:--|:--|:--
-|4k rand read|7203|28.8|4.2||
-|4k rand write|4239|16.9|7.7||
+|4k rand read|7203|28.8|36||
+|4k rand write|4239|16.9|42||
 |1M seq read|27|27|900||
 |1M seq write|15|16|1911||
 
-## Comparison
-1. Compare **ceph virtualization on vsphere** with **ceph physical**:
+## Comparison and conclusion
+###Compare **ceph virtualization on vsphere** with **ceph physical**###
+
 |test case|IOPS|MBPS|Latency(us)|description|
 |:--|:--|:--|:--|:--
 |4k rand read|-40% |-40% |-45%||
@@ -183,18 +184,38 @@ AWS claims that the IOPS of 100g EBS could varies from 300 ~ 3000.
 |1M seq read|-5%|-%5|+350||
 |1M seq write|-30%|-30%|+473||
 
-2. Compare **ceph virtualization on vsphere** with **original volume perf on vsphere**:
-|test case|IOPS|MBPS|Latency(ms)|description|
-|:--|:--|:--|:--|:--
-|4k rand read|+4.69|+4.69|+57.00||
-|4k rand write|+11.44|+11.44|+26.39||
-|1M seq read|-86%|-86%|+7231||
-|1M seq write|43%|43%|+699||
+####conclusion####
+1. Basically, the visualization number drops in IOPS about 30%~40%, but plays better in small IO latency which we guess related to the cache layer for VMs in vSphere.  
 
-3. Compare **ceph virtualization on aws** with **original volume perf on aws**:
+2. However, in big IO test, this cache layer doesn't get any advantage. Check this with original volume perf of vSphere, we can see this long latency is related to the visualization of vShpere itself.
+
+###Compare **ceph virtualization on vsphere** with **original volume perf on vsphere**:###
+
 |test case|IOPS|MBPS|Latency(ms)|description|
 |:--|:--|:--|:--|:--
-|4k rand read|+1.4|+1.4|-51%||
-|4k rand write|+0.4|+0.4|-23%||
+|4k rand read|+4.69|+4.69|-95%||
+|4k rand write|+11.44|+11.44|-98%||
+|1M seq read|-86%|-86%|+614%||
+|1M seq write|43%|43%|-30%||
+
+
+####conclusion####
+1. For vSphere users, with ceph, they could get higher IOPS and lower IO latency. 
+
+2. For big IO read, the base number of vSphere disk reaches local disk perf, but ceph is limited to the network bandwidth: 1Gb, about 120MB, so we can see a big drop in 1M seq read, where user need build better inner network to enhance big read IO perf.
+
+###Compare **ceph virtualization on aws** with **original volume perf on aws**:###
+
+|test case|IOPS|MBPS|Latency(ms)|description|
+|:--|:--|:--|:--|:--
+|4k rand read|+1.4|+1.4|+2.6||
+|4k rand write|+0.4|+0.4|+3.2||
 |1M seq read|-58%|-58%|+4.76||
 |1M seq write|-76%|-76%|+10.86||
+
+####conclusion####
+1.User could get better single volume IOPS in small IO but limited to inner network bandwidth in big IO (EBS is not attached through the inter-EC2 networks, while t2.micro only guarantees low to medium network perf, no bandwidth no latency guarantee);
+
+2.IO latency increases in times. Since the absolute big IO latency of AWS is 100ms level, ceph makes it worse to 1s level, which is not applicable for latency sensitive scenario; 
+
+3.We guess this IO latency is caused by the low end network provided in t2.micro configuration. To reach better latency and better IOPS in big IO, user is required to buy higher end network with bigger bandwidth and reliable latency.
