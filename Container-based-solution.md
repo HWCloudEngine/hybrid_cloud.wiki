@@ -25,26 +25,28 @@ Main process:
 - Config the container(add vnic if needed, set the rootfs path and others)
 - Start the container.
 
-
 Some other provider clouds like VMware vCloud Director don't provide the volumes operations(create volume/disk from image), we need to generate this volume from image by ourselves:
+
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution6.PNG)
 
 The basic flow diagram of spawn vm as follows:
 
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution2.PNG)
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution7.PNG)
 
-Main process(TODO):
-
-The agent exposes the restful api for the jacket driver to do the following things:
- - Plug and unplug vifs for tenant vm when create vm, destroy vm. The agent will add or remove a virtual nic for the container running in the vm.
-
- - Container operation. Create/Start/Stop/Destroy/Pause/Resume container.
-
- - Container configuration. Execute command or modify the configuration of the container to support rootfs path modify, cgroup's devices control and so on.
+Main process:
+- Find the associated base image in the provider cloud.
+- Use the image to create base vm in provider cloud.
+- Create a new volume.
+- Download the image, copy the image data to the volume.
+- Attach the volume to the base vm.
+- Create the container.
+- Config the container(add vnic if needed, set the rootfs path and others)
+- Start the container.
 
 ## [Agent API Analysis](https://github.com/Hybrid-Cloud/hybrid_cloud/wiki/Agent-API-Analyse)
 
 ## User resource limitations consideration
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution4.PNG)
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution8.PNG)
 
 Some provider cloud(like AWS) contains a account user instance limitations. We can use more user account to solve it. The driver can call the rest api from the agent through the vpn.
     
