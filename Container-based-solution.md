@@ -13,7 +13,7 @@ Based on the ability of the provider cloud, if the provider clouds like AWS/HWS 
 
 The basic flow diagram of spawn vm as follows:
 
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution2.PNG)
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution7.PNG)
 
 Main process:
 - Find the associated base image in the provider cloud.
@@ -27,7 +27,7 @@ Main process:
 
 Some other provider clouds like VMware vCloud Director don't provide the volumes operations(create volume/disk from image), we need to generate this volume from image by ourselves:
 
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution7.PNG)
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution6.PNG)
 
 The basic flow diagram of spawn vm as follows:
 
