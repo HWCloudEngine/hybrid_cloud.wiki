@@ -45,4 +45,4 @@ Main process:
 
 ## [Agent API Analysis](https://github.com/Hybrid-Cloud/hybrid_cloud/wiki/Agent-API-Analyse)
 
-## Multi Account(TODO)
+## Multiple accounts(TODO)
