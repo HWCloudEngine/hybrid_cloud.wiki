@@ -2,7 +2,7 @@
 
 This solution makes the application of the user run in the container, and the basic idea is to get the image of the user and make the container run on the data volume from the image. There is a generic agent running in the provider vm to control all the actions of the container, it can run in any provider cloud we support, and provide the unified restful api to the hybrid cloud. 
 
-Based on the ability of the provider cloud, if the provider clouds like AWS provide the ability of using image or volume_snapshot to create volumes:
+Based on the ability of the provider cloud, if the provider clouds like AWS/HWS provide the ability of using image or volume_snapshot to create volumes:
 
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/container_based_solution.PNG)
 
