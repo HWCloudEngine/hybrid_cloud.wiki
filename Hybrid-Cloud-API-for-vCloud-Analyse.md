@@ -1,7 +1,9 @@
-# dsaf
+# Compute API
 
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?||Solution|
-|:--|:--|:--|:--|:--|:--|:--
-|Create Server|
-
+|Group|OpenStack API|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--|:--
+|Servers|
+|Servers|
+|Servers|
+|Servers|
 # 
