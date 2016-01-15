@@ -80,7 +80,45 @@
 |Show metadata item details|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata/​{key}​|GET|
 |Create or update metadata item|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata/​{key}​|GET|
 |Delete metadata item|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata/​{key}​|GET|
-|Servers action|
+
+## Servers action (servers, os-instance-actions)
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|List actions for server|/v2.1/​{tenant_id}​/servers/​{server_id}​/os-instance-actions|GET|
+|Show server action details|/v2.1/​{tenant_id}​/servers/​{server_id}​/os-instance-actions/​{request_id}​|GET|
+
+## Port interfaces (servers, os-interface)
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Create interface|/v2.1/​{tenant_id}​/servers/​{server_id}​/os-interface|POST|
+|List port interfaces|/v2.1/​{tenant_id}​/servers/​{server_id}​/os-interface|GET|
+|Show port interface details|/v2.1/​{tenant_id}​/servers/​{server_id}​/os-interface/​{attachment_id}​|GET|
+|Detach interface|/v2.1/​{tenant_id}​/servers/​{server_id}​/os-interface/​{attachment_id}​|DELETE|
+
+## Servers password (servers, os-server-password)
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Show server password|/v2.1/​{tenant_id}​/servers/​{server_id}​/os-server-password|GET|
+|Clear admin password|/v2.1/​{tenant_id}​/servers/​{server_id}​/os-server-password|DELETE|
+
+## Servers virtual interfaces (servers, os-virtual-interfaces)
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|interfacesList virtual interfaces|/v2.1/​{tenant_id}​/servers/​{server_id}​/os-virtual-interfaces|GET|
+
+## Flavors with extended attributes (flavors)
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|List flavors|/v2.1/​{tenant_id}​/flavors|GET|
+|Show flavor details|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​|GET|
+|List flavors with details|/v2.1/​{tenant_id}​/flavors/detail|GET|
+
+## Flavors access (flavors, os-flavor-access, action)
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Show flavor details|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​|GET|
+|Show flavor details|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​|GET|
+|Show flavor details|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​|GET|
 |Port interfaces|
 |Servers password|
 |Servers virtual interfaces|
