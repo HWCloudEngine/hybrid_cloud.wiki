@@ -22,6 +22,7 @@
  - [[Hybrid Cloud API for vCloud Analyse|Hybrid Cloud API for vCloud Analyse]]
  - [[Need Hybrid Cloud Glance Backend? | Need Hybrid Cloud Glance Backend?]]
  - [[Hybrid Cloud HA Deployment Model| Hybrid Cloud HA Deployment Model]]
+ - [[Hybrid Cloud for AWS Support Multi-account| Hybrid Cloud for AWS Support Multi-account]]
 - Solution Design
  - [[AWS Jacket | AWS Jacket]]
  - [[vCloud Jacket | vCloud Jacket]]
