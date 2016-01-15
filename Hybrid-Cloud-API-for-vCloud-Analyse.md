@@ -143,47 +143,44 @@
 |Delete keypair|/v2.1/​{tenant_id}​/os-keypairs/​{keypair_name}​|DELETE|
 |Show keypair details|/v2.1/​{tenant_id}​/os-keypairs/​{keypair_name}​​​|GET|
 
-|Port interfaces|
-|Servers password|
-|Servers virtual interfaces|
-|Flavors with extended attributes|
-|Flavors access|
-|Flavors extra-specs|
-|Flavors manage|
-|Keypairs|
-|Limits|
-|Extensions|
-|Images|
-|Image metadata|
-|Guest agents|
-|Host aggregates|
-|Assisted volume snapshots|
-|Availability zones|
-|Bare metal nodes|
-|Servers with block device mapping format|
-|Cells|
-|Root certificates|
-|Cloudpipe|
-|Server consoles|
-|Fixed IPs|
-|Floating IP DNS records|
-|Floating IP pools|
-|Floating IPs|
-|Floating IPs bulk|
-|Ping instances|
-|Hosts|
-|Hypervisors|
-|Instance usage audit log|
-|Migrations|
-|Networks|
-|Quota class|
-|Quota sets|
-|Security groups|
-|Rules for default security group|
-|Rules for security group|
-|Create external events|
-|Server groups|
-|Usage reports|
-|Project networks|
-|Volume extension|
-# 
+## Limits (limits)
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Show rate and absolute limits|/v2.1/​{tenant_id}​/limits|GET|
+
+## Extensions (extensions)
+
+## Images
+
+## Image metadata
+## Guest agents
+## Host aggregates
+## Assisted volume snapshots
+## Availability zones
+## Bare metal nodes
+## Servers with block device mapping format
+## Cells
+## Root certificates
+## Cloudpipe
+## Server consoles
+## Fixed IPs
+## Floating IP DNS records
+## Floating IP pools
+## Floating IPs
+## Floating IPs bulk
+## Ping instances
+## Hosts
+## Hypervisors
+## Instance usage audit log
+## Migrations
+## Networks
+## Quota class
+## Quota sets
+## Security groups
+## Rules for default security group
+## Rules for security group
+## Create external events
+## Server groups
+## Usage reports
+## Project networks
+## Volume extension
