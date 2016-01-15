@@ -1,53 +1,80 @@
 # Compute API
+## Servers
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|List servers|/v2.1/​{tenant_id}​/servers|GET|
+|Create server|/v2.1/​{tenant_id}​/servers|POST|
+|List details for servers|/v2.1/​{tenant_id}​/servers/detail|GET|
+|Show server details|/v2.1/​{tenant_id}​/servers/​{server_id}​|GET|
+|Update server|/v2.1/​{tenant_id}​/servers/​{server_id}​|PUT|
+|Delete server|/v2.1/​{tenant_id}​/servers/​{server_id}​|DELETE|
 
-|Group|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--
-|Servers|List servers|/v2.1/​{tenant_id}​/servers|GET|
-|Servers|Create server|/v2.1/​{tenant_id}​/servers|POST|
-|Servers|List details for servers|/v2.1/​{tenant_id}​/servers/detail|GET|
-|Servers|Show server details|/v2.1/​{tenant_id}​/servers/​{server_id}​|GET|
-|Servers|Update server|/v2.1/​{tenant_id}​/servers/​{server_id}​|PUT|
-|Servers|Delete server|/v2.1/​{tenant_id}​/servers/​{server_id}​|DELETE|
-|Servers multiple create|Create multiple servers|/v2.1/​{tenant_id}​/servers|POST|
-|Servers multiple create|Create multiple servers with reservation ID|/v2.1/​{tenant_id}​/servers|POST|
-|Servers actions|Add fixed IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Add floating IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Attach volume|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Confirm resized server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Create image|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Evacuate server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Force-delete server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Lock server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Pause server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Show console output|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Get RDP console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Get serial console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Get SPICE console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Get VNC console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Reboot server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Rebuild server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Remove fixed IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Remove floating IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Rescue server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Resize server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Restore soft-deleted instance|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Resume suspended server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Revert resized server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Shelve server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Shelf-offload server |/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Start server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Stop server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Unlock server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Unpause server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Unrescue server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers actions|Unshelve shelved server |/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers admin actions|Create server back up|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers admin actions|Create server back up|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers admin actions|Create server back up|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers admin actions|Create server back up|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers diagnostics|
-|Servers IPs|
-|Server metadata|
+## Servers multiple create
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Create multiple servers|/v2.1/​{tenant_id}​/servers|POST|
+|Create multiple servers with reservation ID|/v2.1/​{tenant_id}​/servers|POST|
+
+## Servers multiple create
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Add fixed IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Add floating IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Attach volume|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Confirm resized server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Create image|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Evacuate server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Force-delete server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Lock server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Pause server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Show console output|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Get RDP console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Get serial console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Get SPICE console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Get VNC console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Reboot server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Rebuild server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Remove fixed IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Remove floating IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Rescue server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Resize server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Restore soft-deleted instance|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Resume suspended server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Revert resized server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Shelve server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Shelf-offload server |/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Start server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Stop server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Unlock server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Unpause server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Unrescue server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Unshelve shelved server |/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+
+## Servers admin actions
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Create server back up|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Inject network information|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Migrate server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Live-migrate server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Reset networking on a server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Reset server state|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+
+## Servers diagnostics
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Servers diagnostics|Show server diagnostics|/v2.1/​{tenant_id}​/servers/​{server_id}​/diagnostics|GET|
+
+## Servers IPs
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Servers IPs|List IPs|/v2.1/​{tenant_id}​/servers/​{server_id}​/ips|GET|
+|Servers IPs|Show IP details|/v2.1/​{tenant_id}​/servers/​{server_id}​/ips/​{network_label}​|GET|
+
+## Server metadata
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Server metadata|List all metadata|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata|GET|
 |Servers action|
 |Port interfaces|
 |Servers password|
