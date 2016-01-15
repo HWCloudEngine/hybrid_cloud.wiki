@@ -1,10 +1,19 @@
 # Compute API
 
-|Group|OpenStack API|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--|:--|:--|:--|:--|:--|:--
-|Servers|
-|Servers multiple create|
-|Servers actions|
+|Group|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--
+|Servers|List servers|/v2.1/​{tenant_id}​/servers|GET|
+|Servers|Create server|/v2.1/​{tenant_id}​/servers|POST|
+|Servers|List details for servers|/v2.1/​{tenant_id}​/servers/detail|GET|
+|Servers|Show server details|/v2.1/​{tenant_id}​/servers/​{server_id}​|GET|
+|Servers|Update server|/v2.1/​{tenant_id}​/servers/​{server_id}​|PUT|
+|Servers|Delete server|/v2.1/​{tenant_id}​/servers/​{server_id}​|DELETE|
+|Servers multiple create|Create multiple servers|/v2.1/​{tenant_id}​/servers|POST|
+|Servers multiple create|Create multiple servers with reservation ID/v2.1/​{tenant_id}​/servers|POST|
+|Servers actions|Add fixed IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Add floating IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Attach volume|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Confirm resized server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Servers admin actions|
 |Servers diagnostics|
 |Servers IPs|
