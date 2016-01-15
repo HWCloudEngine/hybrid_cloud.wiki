@@ -116,9 +116,33 @@
 ## Flavors access (flavors, os-flavor-access, action)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
-|Show flavor details|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​|GET|
-|Show flavor details|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​|GET|
-|Show flavor details|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​|GET|
+|List flavor access information for given flavor|/v2.1/​{tenant_id}​/flavors/os-flavor-access​|GET|
+|Add flavor access to tenant|/v2.1/​{tenant_id}​/flavors/os-flavor-access/​{flavor_id}​/action|POST|
+|Remove flavor access from tenant|/v2.1/​{tenant_id}​/flavors/os-flavor-access/​{flavor_id}​/action​|POST|
+
+## Flavors extra-specs (flavors, os-flavor-extra-specs)
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Create extra specs for a flavor|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​/os-extra_specs​|POST|
+|List extra specs for a flavor|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​/os-extra_specs|GET|
+|Show an extra spec for a flavor|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​/os-extra_specs/​{flavor_extra_spec_key}​|GET|
+|Update an extra spec for a flavor|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​/os-extra_specs/​{flavor_extra_spec_key}​​|PUT|
+|Delete an extra spec for a flavor|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​/os-extra_specs/​{flavor_extra_spec_key}​|DELETE|
+
+## Flavors manage (flavors, os-flavor-manage)
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Create flavor|/v2.1/​{tenant_id}​/flavors/os-flavor-manage​|POST|
+|Delete flavor|/v2.1/​{tenant_id}​/flavors/os-flavor-manage/​{flavor_id}​​|DELETE|
+
+## Keypairs (keypairs)
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|List keypairs|/v2.1/​{tenant_id}​/os-keypairs​|GET|
+|Create or import keypair|/v2.1/​{tenant_id}​/os-keypairs​​|POST|
+|Delete keypair|/v2.1/​{tenant_id}​/os-keypairs/​{keypair_name}​|DELETE|
+|Show keypair details|/v2.1/​{tenant_id}​/os-keypairs/​{keypair_name}​​​|GET|
+
 |Port interfaces|
 |Servers password|
 |Servers virtual interfaces|
