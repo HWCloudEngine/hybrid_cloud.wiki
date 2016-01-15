@@ -1,5 +1,5 @@
 # Compute API
-## Servers
+## Servers (servers)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
 |List servers|/v2.1/​{tenant_id}​/servers|GET|
@@ -9,13 +9,13 @@
 |Update server|/v2.1/​{tenant_id}​/servers/​{server_id}​|PUT|
 |Delete server|/v2.1/​{tenant_id}​/servers/​{server_id}​|DELETE|
 
-## Servers multiple create
+## Servers multiple create (servers)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
 |Create multiple servers|/v2.1/​{tenant_id}​/servers|POST|
 |Create multiple servers with reservation ID|/v2.1/​{tenant_id}​/servers|POST|
 
-## Servers actions
+## Servers actions (servers, action)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
 |Add fixed IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
@@ -50,7 +50,7 @@
 |Unrescue server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Unshelve shelved server |/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 
-## Servers admin actions
+## Servers admin actions (servers, action)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
 |Create server back up|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
@@ -60,18 +60,18 @@
 |Reset networking on a server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Reset server state|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 
-## Servers diagnostics
+## Servers diagnostics (servers, diagnostics)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
 |Servers diagnostics|Show server diagnostics|/v2.1/​{tenant_id}​/servers/​{server_id}​/diagnostics|GET|
 
-## Servers IPs
+## Servers IPs (servers, ips)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
 |Servers IPs|List IPs|/v2.1/​{tenant_id}​/servers/​{server_id}​/ips|GET|
 |Servers IPs|Show IP details|/v2.1/​{tenant_id}​/servers/​{server_id}​/ips/​{network_label}​|GET|
 
-## Server metadata
+## Server metadata (servers, metadata)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
 |List all metadata|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata|GET|
