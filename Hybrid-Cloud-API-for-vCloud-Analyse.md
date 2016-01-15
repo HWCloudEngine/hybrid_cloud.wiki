@@ -9,7 +9,7 @@
 |Servers|Update server|/v2.1/​{tenant_id}​/servers/​{server_id}​|PUT|
 |Servers|Delete server|/v2.1/​{tenant_id}​/servers/​{server_id}​|DELETE|
 |Servers multiple create|Create multiple servers|/v2.1/​{tenant_id}​/servers|POST|
-|Servers multiple create|Create multiple servers with reservation ID/v2.1/​{tenant_id}​/servers|POST|
+|Servers multiple create|Create multiple servers with reservation ID|/v2.1/​{tenant_id}​/servers|POST|
 |Servers actions|Add fixed IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Servers actions|Add floating IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Servers actions|Attach volume|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
