@@ -14,7 +14,37 @@
 |Servers actions|Add floating IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Servers actions|Attach volume|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Servers actions|Confirm resized server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Servers admin actions|
+|Servers actions|Create image|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Evacuate server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Force-delete server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Lock server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Pause server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Show console output|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Get RDP console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Get serial console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Get SPICE console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Get VNC console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Reboot server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Rebuild server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Remove fixed IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Remove floating IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Rescue server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Resize server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Restore soft-deleted instance|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Resume suspended server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Revert resized server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Shelve server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Shelf-offload server |/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Start server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Stop server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Unlock server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Unpause server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Unrescue server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers actions|Unshelve shelved server |/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers admin actions|Create server back up|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers admin actions|Create server back up|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers admin actions|Create server back up|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Servers admin actions|Create server back up|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Servers diagnostics|
 |Servers IPs|
 |Server metadata|
