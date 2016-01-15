@@ -21,6 +21,7 @@
  - [[External Network Mapping|External network mapping]]
  - [[Hybrid Cloud API for vCloud Analyse|Hybrid Cloud API for vCloud Analyse]]
  - [[Need Hybrid Cloud Glance Backend? | Need Hybrid Cloud Glance Backend?]]
+ - [[Hybrid Cloud HA Deployment Model| Hybrid Cloud HA Deployment Model]]
 - Solution Design
  - [[AWS Jacket | AWS Jacket]]
  - [[vCloud Jacket | vCloud Jacket]]
