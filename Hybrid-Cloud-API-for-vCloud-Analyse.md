@@ -15,7 +15,7 @@
 |Create multiple servers|/v2.1/​{tenant_id}​/servers|POST|
 |Create multiple servers with reservation ID|/v2.1/​{tenant_id}​/servers|POST|
 
-## Servers multiple create
+## Servers actions
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
 |Add fixed IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
@@ -74,7 +74,12 @@
 ## Server metadata
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
-|Server metadata|List all metadata|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata|GET|
+|List all metadata|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata|GET|
+|Create or replace metadata items|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata|GET|
+|Update metadata items|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata|GET|
+|Show metadata item details|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata/​{key}​|GET|
+|Create or update metadata item|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata/​{key}​|GET|
+|Delete metadata item|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata/​{key}​|GET|
 |Servers action|
 |Port interfaces|
 |Servers password|
