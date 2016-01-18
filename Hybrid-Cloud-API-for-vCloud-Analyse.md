@@ -2,12 +2,12 @@
 ## Servers (servers)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
-|List servers|/v2.1/​{tenant_id}​/servers|GET|||No|
-|Create server|/v2.1/​{tenant_id}​/servers|POST|
-|List details for servers|/v2.1/​{tenant_id}​/servers/detail|GET|
-|Show server details|/v2.1/​{tenant_id}​/servers/​{server_id}​|GET|
-|Update server|/v2.1/​{tenant_id}​/servers/​{server_id}​|PUT|
-|Delete server|/v2.1/​{tenant_id}​/servers/​{server_id}​|DELETE|
+|List servers|/v2.1/​{tenant_id}​/servers|GET|||Yes|
+|Create server|/v2.1/​{tenant_id}​/servers|POST|||Yes|
+|List details for servers|/v2.1/​{tenant_id}​/servers/detail|GET|||Yes|
+|Show server details|/v2.1/​{tenant_id}​/servers/​{server_id}​|GET|||Yes|
+|Update server|/v2.1/​{tenant_id}​/servers/​{server_id}​|PUT|||Yes|
+|Delete server|/v2.1/​{tenant_id}​/servers/​{server_id}​|DELETE|||Yes|
 
 ## Servers multiple create (servers)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
@@ -20,9 +20,9 @@
 |:--|:--|:--|:--|:--|:--|:--|:--
 |Add fixed IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Add floating IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Attach volume|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Attach volume|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|||Yes|
 |Confirm resized server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Create image|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Create image|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|||Yes|
 |Evacuate server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Force-delete server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Lock server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
@@ -32,7 +32,7 @@
 |Get serial console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Get SPICE console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Get VNC console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Reboot server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Reboot server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|||Yes|
 |Rebuild server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Remove fixed IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Remove floating IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
@@ -43,8 +43,8 @@
 |Revert resized server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Shelve server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Shelf-offload server |/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Start server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Stop server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Start server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|||Yes|
+|Stop server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|||Yes|
 |Unlock server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Unpause server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Unrescue server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
@@ -75,7 +75,7 @@
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
 |List all metadata|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata|GET|
-|Create or replace metadata items|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata|GET|
+|Create or replace metadata items|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata|GET|||Yes|
 |Update metadata items|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata|GET|
 |Show metadata item details|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata/​{key}​|GET|
 |Create or update metadata item|/v2.1/​{tenant_id}​/servers/​{server_id}​/metadata/​{key}​|GET|
@@ -98,7 +98,7 @@
 ## Servers password (servers, os-server-password)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
-|Show server password|/v2.1/​{tenant_id}​/servers/​{server_id}​/os-server-password|GET|
+|Show server password|/v2.1/​{tenant_id}​/servers/​{server_id}​/os-server-password|GET|||Yes|
 |Clear admin password|/v2.1/​{tenant_id}​/servers/​{server_id}​/os-server-password|DELETE|
 
 ## Servers virtual interfaces (servers, os-virtual-interfaces)
@@ -109,9 +109,9 @@
 ## Flavors with extended attributes (flavors)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
-|List flavors|/v2.1/​{tenant_id}​/flavors|GET|
-|Show flavor details|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​|GET|
-|List flavors with details|/v2.1/​{tenant_id}​/flavors/detail|GET|
+|List flavors|/v2.1/​{tenant_id}​/flavors|GET|||Yes|
+|Show flavor details|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​|GET|||Yes|
+|List flavors with details|/v2.1/​{tenant_id}​/flavors/detail|GET|||Yes|
 
 ## Flavors access (flavors, os-flavor-access, action)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
@@ -123,7 +123,7 @@
 ## Flavors extra-specs (flavors, os-flavor-extra-specs)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
-|Create extra specs for a flavor|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​/os-extra_specs​|POST|
+|Create extra specs for a flavor|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​/os-extra_specs​|POST|||Yes|
 |List extra specs for a flavor|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​/os-extra_specs|GET|
 |Show an extra spec for a flavor|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​/os-extra_specs/​{flavor_extra_spec_key}​|GET|
 |Update an extra spec for a flavor|/v2.1/​{tenant_id}​/flavors/​{flavor_id}​/os-extra_specs/​{flavor_extra_spec_key}​​|PUT|
@@ -138,10 +138,10 @@
 ## Keypairs (keypairs)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
-|List keypairs|/v2.1/​{tenant_id}​/os-keypairs​|GET|
-|Create or import keypair|/v2.1/​{tenant_id}​/os-keypairs​​|POST|
-|Delete keypair|/v2.1/​{tenant_id}​/os-keypairs/​{keypair_name}​|DELETE|
-|Show keypair details|/v2.1/​{tenant_id}​/os-keypairs/​{keypair_name}​​​|GET|
+|List keypairs|/v2.1/​{tenant_id}​/os-keypairs​|GET|||Yes|
+|Create or import keypair|/v2.1/​{tenant_id}​/os-keypairs|POST|||Yes|
+|Delete keypair|/v2.1/​{tenant_id}​/os-keypairs/​{keypair_name}​|DELETE|||Yes|
+|Show keypair details|/v2.1/​{tenant_id}​/os-keypairs/​{keypair_name}|GET|||Yes|
 
 ## Limits (limits)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
@@ -159,10 +159,19 @@
 ## Availability zones
 ## Bare metal nodes
 ## Servers with block device mapping format
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|List servers|/v2/​{tenant_id}​/servers|GET|||Yes|
+
 ## Cells
 ## Root certificates
 ## Cloudpipe
 ## Server consoles
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Get console|/v2/​{tenant_id}​/servers/​{server_id}​/action|GET|||Yes|
+
+
 ## Fixed IPs
 ## Floating IP DNS records
 ## Floating IP pools
