@@ -195,3 +195,112 @@
 ## Volume extension
 Servers with volume attachments (servers, os-volume_attachments)   /v2/​{tenant_id}​/servers/​{server_id}​/os-volume_attachments Yes
 Detach volume Yes
+
+List servers with extended server attributes  
+
+
+
+
+
+Huawei supported
+
+Create Server
+Reschedule Server
+Create Image
+List Flavors
+List Servers
+Get Server Details
+Start Server
+Stop Server
+Soft Reboot Server
+Hard Reboot Server
+Update Server
+Delete Server
+Update Quota
+Show Quota
+Show Default Quota
+Create Keypair
+Import Keypair
+Show Keypair Information
+List Keypairs
+Delete Keypair
+Create Flavor
+List Flavors with Details
+Show Flavor Detail
+Delete Flavor
+Attach Volume
+Detach Volume
+Get VNC
+Get Instance Password
+Create flavor extra specs
+Soft Stop Server
+List servers with IP type
+
+
+
+
+接口原型
+POST /v2/{tenant_id}/servers
+POST /v2/{tenant_id}/servers/{server_id}/action
+POST  /v2/{tenant_id}/servers/{server_id}/action
+GET /v2/{tenant_id}/flavors
+GET /v2/{tenant_id}/servers/detail
+GET /v2/{tenant_id}/servers/{server_id}
+POST /v2/{tenant_id}/servers/{server_id}/action
+POST /v2/{tenant_id}/servers/{server_id}/action
+POST /v2/{tenant_id}/servers/{server_id}/action
+POST /v2/{tenant_id}/servers/{server_id}/action
+PUT /v2/{tenant_id}/servers/{server_id}
+DELETE /v2/{tenant_id}/servers/{server_id}
+PUT /v2/{tenant_id}/os-quota-sets/{tenant_id}
+GET /v2/{tenant_id}/os-quota-sets/{tenant_id}
+GET /v2/{tenant_id}/os-quota-sets/{tenant_id}/defaults
+POST /v2/{tenant_id}/os-keypairs
+POST /v2/{tenant_id}/os-keypairs
+GET /v2/{tenant_id}/os-keypairs/{keypairs_name}
+GET /v2/{tenant_id}/os-keypairs
+DELETE /v2/{tenant_id}/os-keypairs/{keypairs_name}
+POST /v2/{tenant_id}/flavors
+GET /v2/{tenant_id}/flavors/details
+GET /v2/{tenant_id}/flavors/{flavor_id}
+DELETE /v2/{tenant_id}/flavors/{flavor_id
+POST /v2/{tenant_id}/servers/{server_id}/os-volume_attachments
+POST /v2/{tenant_id}/servers/{server_id}/os-volume_attachments/{volume_id}
+POST /v2/{tenant_id}/servers/{server_id}/action
+GET /v2/servers/{servers_id}/os-server-password(server_id)
+/v2/{tenant_id}/flavors/{flavor_id}/os-extra_specs
+POST /v2/{tenant_id}/servers/{server_id}/action
+
+
+
+支持或者扩展
+属性扩展，预计社区K版本合入
+属性扩展，预计社区K版本合入
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+支持
+属性扩展
+属性扩展，预计社区K版本合入
