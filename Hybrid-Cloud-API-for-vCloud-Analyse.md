@@ -2,15 +2,15 @@
 ## Servers (servers)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|List servers|tenant_id|No|Yes|Yes|
-||changes-since|Yes|Yes|Yes|
-||image|Yes|Yes|Yes|
-||flavor|Yes|Yes|Yes|
-||name|Yes|Yes|Yes|
-||status|Yes|Yes|Yes|
-||host|Yes|Yes|Yes|
-||limit|Yes|Yes|Yes|
-||marker|Yes|Yes|Yes|
+|List servers|tenant_id|N|Y|Y|
+||changes-since|Y|Y|Y|
+||image|Y|Y|Y|
+||flavor|Y|Y|Y|
+||name|Y|Y|Y|
+||status|Y|Y|Y|
+||host|Y|Y|Y|
+||limit|Y|Y|Y|
+||marker|Y|Y|Y|
 |Create server|||Yes|
 |List details for servers|||Yes|
 |Show server details|||Yes|
