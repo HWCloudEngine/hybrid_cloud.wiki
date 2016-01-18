@@ -3,6 +3,10 @@
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
 |List servers|||Yes|
+||changes-since|Yes|Yes|Yes|
+||image|Yes|Yes|Yes|
+||flavor|Yes|Yes|Yes|
+||name|Yes|Yes|Yes|
 |Create server|||Yes|
 |List details for servers|||Yes|
 |Show server details|||Yes|
