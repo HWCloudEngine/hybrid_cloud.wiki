@@ -35,7 +35,7 @@
 ||key_name|N|Y|Y|
 ||os:scheduler_hints|Y|Y|?|
 ||OS-DCF:diskConfig|Y|Y|?|
-|List details for servers|||Y|
+|List details for servers|tenant_id|N|Y|Y|
 ||changes-since|Y|Y|Y|
 ||image|Y|Y|Y|
 ||flavor|Y|Y|Y|
@@ -44,9 +44,16 @@
 ||host|Y|Y|Y|
 ||limit|Y|Y|Y|
 ||marker|Y|Y|Y|
-|Show server details|||Yes|
-|Update server|||Yes|
-|Delete server|||Yes|
+|Show server details|tenant_id|N|Y|Y|
+||server_id|N|Y|Y|
+|Update server|tenant_id|N|Y|Y|
+||server_id|N|Y|Y|
+||accessIPv4|N|Y|Y|
+||accessIPv6|N|Y|?|
+||diskConfig|N|Y|?|
+||name|N|Y|?|
+|Delete server|tenant_id|N|Y|Y|
+||server_id|N|Y|Y|
 
 ## Servers actions (servers, action)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
