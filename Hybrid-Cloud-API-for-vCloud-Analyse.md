@@ -11,10 +11,31 @@
 ||host|Y|Y|Y|
 ||limit|Y|Y|Y|
 ||marker|Y|Y|Y|
-|Create server|tenant_id|Y|Y|Y|
-||||Yes|
-|Create server|||Yes|
-|Create server|||Yes|
+|Create server|tenant_id|N|Y|Y|
+||security_groups|Y|Y|Y|
+||user_data|Y|Y|Y|
+||availability_zone|Y|Y|Y|
+||server|N|Y|Y|
+||imageRef|N|Y|Y|
+||flavorRef|N|Y|Y|
+||networks|Y|Y|Y|
+||uuid|Y|Y|Y|
+||port|Y|Y|Y|
+||fixed_ip|Y|Y|Y|
+||metadata|Y|Y|Y|
+||personality|N|Y|Y|
+||block_device_mapping_v2|N|Y|Y|
+||device_name|N|Y|Y|
+||source_type|N|Y|Y|
+||destination_type|N|Y|Y|
+||delete_on_termination|N|Y|Y|
+||guest_format|N|Y|Y|
+||boot_index|N|Y|Y|
+||config_drive|N|Y|Y|
+||key_name|N|Y|Y|
+||key_name|N|Y|Y|
+||key_name|N|Y|Y|
+||key_name|N|Y|Y|
 |List details for servers|||Yes|
 |Show server details|||Yes|
 |Update server|||Yes|
