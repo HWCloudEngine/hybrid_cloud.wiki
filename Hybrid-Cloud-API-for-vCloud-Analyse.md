@@ -33,9 +33,8 @@
 ||boot_index|N|Y|Y|
 ||config_drive|N|Y|Y|
 ||key_name|N|Y|Y|
-||key_name|N|Y|Y|
-||key_name|N|Y|Y|
-||key_name|N|Y|Y|
+||os:scheduler_hints|N|Y|Y|
+||OS-DCF:diskConfig|N|Y|Y|
 |List details for servers|||Yes|
 |Show server details|||Yes|
 |Update server|||Yes|
