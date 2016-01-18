@@ -2,7 +2,7 @@
 ## Servers (servers)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|List servers|tenant_id|N|Y|Y|
+|List servers|tenant_id|N|Y|Y|Original DB search|
 ||changes-since|Y|Y|Y|
 ||image|Y|Y|Y|
 ||flavor|Y|Y|Y|
