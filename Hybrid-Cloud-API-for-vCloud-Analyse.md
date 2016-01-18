@@ -11,6 +11,9 @@
 ||host|Y|Y|Y|
 ||limit|Y|Y|Y|
 ||marker|Y|Y|Y|
+|Create server|tenant_id|Y|Y|Y|
+||||Yes|
+|Create server|||Yes|
 |Create server|||Yes|
 |List details for servers|||Yes|
 |Show server details|||Yes|
