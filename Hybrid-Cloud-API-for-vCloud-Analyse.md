@@ -22,20 +22,28 @@
 ||uuid|Y|Y|Y|
 ||port|Y|Y|Y|
 ||fixed_ip|Y|Y|Y|
-||metadata|Y|Y|Y|
-||personality|N|Y|Y|
-||block_device_mapping_v2|N|Y|Y|
-||device_name|N|Y|Y|
-||source_type|N|Y|Y|
-||destination_type|N|Y|Y|
-||delete_on_termination|N|Y|Y|
-||guest_format|N|Y|Y|
-||boot_index|N|Y|Y|
-||config_drive|N|Y|Y|
+||metadata|Y|Y|?|
+||personality|Y|Y|?|
+||block_device_mapping_v2|Y|Y|?|
+||device_name|N|Y|?|
+||source_type|N|Y|?|
+||destination_type|N|Y|?|
+||delete_on_termination|N|Y|?|
+||guest_format|N|Y|?|
+||boot_index|N|Y|?|
+||config_drive|N|Y|?|
 ||key_name|N|Y|Y|
-||os:scheduler_hints|N|Y|Y|
-||OS-DCF:diskConfig|N|Y|Y|
-|List details for servers|||Yes|
+||os:scheduler_hints|Y|Y|?|
+||OS-DCF:diskConfig|Y|Y|?|
+|List details for servers|||Y|
+||changes-since|Y|Y|Y|
+||image|Y|Y|Y|
+||flavor|Y|Y|Y|
+||name|Y|Y|Y|
+||status|Y|Y|Y|
+||host|Y|Y|Y|
+||limit|Y|Y|Y|
+||marker|Y|Y|Y|
 |Show server details|||Yes|
 |Update server|||Yes|
 |Delete server|||Yes|
