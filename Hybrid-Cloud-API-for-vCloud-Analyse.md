@@ -2,7 +2,7 @@
 ## Servers (servers)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--|:--|:--
-|List servers|/v2.1/​{tenant_id}​/servers|GET|
+|List servers|/v2.1/​{tenant_id}​/servers|GET|||No|
 |Create server|/v2.1/​{tenant_id}​/servers|POST|
 |List details for servers|/v2.1/​{tenant_id}​/servers/detail|GET|
 |Show server details|/v2.1/​{tenant_id}​/servers/​{server_id}​|GET|
