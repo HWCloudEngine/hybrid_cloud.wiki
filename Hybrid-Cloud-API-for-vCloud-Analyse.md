@@ -52,7 +52,7 @@
 ||accessIPv6|N|Y|?|
 ||diskConfig|N|Y|?|
 ||name|N|Y|?|
-|Delete server|tenant_id|N|Y|Y|
+|Delete server|tenant_id|N|Y|Y|Delete Container + Delete VM
 ||server_id|N|Y|Y|
 
 ## Servers actions (servers, action)
