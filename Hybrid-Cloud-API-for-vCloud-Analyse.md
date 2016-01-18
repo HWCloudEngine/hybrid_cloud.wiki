@@ -7,6 +7,10 @@
 ||image|Yes|Yes|Yes|
 ||flavor|Yes|Yes|Yes|
 ||name|Yes|Yes|Yes|
+||status|Yes|Yes|Yes|
+||host|Yes|Yes|Yes|
+||limit|Yes|Yes|Yes|
+||marker|Yes|Yes|Yes|
 |Create server|||Yes|
 |List details for servers|||Yes|
 |Show server details|||Yes|
