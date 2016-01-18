@@ -1,19 +1,13 @@
 # Compute API
 ## Servers (servers)
-|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--|:--|:--|:--|:--|:--
-|List servers|/v2.1/​{tenant_id}​/servers|GET|||Yes|
-|Create server|/v2.1/​{tenant_id}​/servers|POST|||Yes|
-|List details for servers|/v2.1/​{tenant_id}​/servers/detail|GET|||Yes|
-|Show server details|/v2.1/​{tenant_id}​/servers/​{server_id}​|GET|||Yes|
-|Update server|/v2.1/​{tenant_id}​/servers/​{server_id}​|PUT|||Yes|
-|Delete server|/v2.1/​{tenant_id}​/servers/​{server_id}​|DELETE|||Yes|
-
-## Servers multiple create (servers)
-|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--|:--|:--|:--|:--|:--
-|Create multiple servers|/v2.1/​{tenant_id}​/servers|POST|
-|Create multiple servers with reservation ID|/v2.1/​{tenant_id}​/servers|POST|
+|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--
+|List servers|||Yes|
+|Create server|||Yes|
+|List details for servers|||Yes|
+|Show server details|||Yes|
+|Update server|||Yes|
+|Delete server|||Yes|
 
 ## Servers actions (servers, action)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
@@ -59,6 +53,12 @@
 |Live-migrate server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Reset networking on a server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Reset server state|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+
+## Servers multiple create (servers)
+|OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--|:--|:--|:--|:--|:--
+|Create multiple servers|/v2.1/​{tenant_id}​/servers|POST|
+|Create multiple servers with reservation ID|/v2.1/​{tenant_id}​/servers|POST|
 
 ## Servers diagnostics (servers, diagnostics)
 |OpenStack API|Path|Method|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
@@ -198,7 +198,6 @@ Detach volume Yes
 
 List servers with extended server attributes  
 List servers with IP type
-
 
 
 
