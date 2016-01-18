@@ -31,7 +31,7 @@
 |Get RDP console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Get serial console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Get SPICE console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
-|Get VNC console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
+|Get VNC console|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|||Yes|
 |Reboot server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|||Yes|
 |Rebuild server|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
 |Remove fixed IP|/v2.1/​{tenant_id}​/servers/​{server_id}​/action|POST|
@@ -193,3 +193,5 @@
 ## Usage reports
 ## Project networks
 ## Volume extension
+Servers with volume attachments (servers, os-volume_attachments)   /v2/​{tenant_id}​/servers/​{server_id}​/os-volume_attachments Yes
+Detach volume Yes
