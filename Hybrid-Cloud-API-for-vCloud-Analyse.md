@@ -76,7 +76,7 @@
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
 |List all metadata|
-|Create or replace metadata items|||Y|
+|Create or replace metadata items|||Y|Y|
 |Update metadata items|
 |Show metadata item details|
 |Create or update metadata item|
@@ -100,13 +100,15 @@
 ## Quota class
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|Show quota|||Y|Y|
-|Update quota|||Y|Y|
+|Show quota|tenant_id|N|Y|Y|
+||class_id|N|Y|Y|
+|Update quota|tenant_id|N|Y|Y|
+||class_id|N|Y|Y|
 
 ## Quota sets
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|Show default quotas|||Y|Y|
+|Show default quotas|tenant_id|N|Y|Y|
 
 
 ## Extensions (extensions)
@@ -141,7 +143,3 @@
 ## Usage reports
 ## Project networks
 ## Volume extension
-
-
-
-
