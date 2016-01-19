@@ -133,36 +133,3 @@
 |:--|:--|:--|:--|:--|:--
 |Show default quotas|tenant_id|N|Y|Y|
 
-
-## Extensions (extensions)
-## Images
-## Image metadata
-## Guest agents
-## Host aggregates
-## Assisted volume snapshots
-## Availability zones
-## Bare metal nodes
-## Servers with block device mapping format
-## Cells
-## Root certificates
-## Cloudpipe
-## Server consoles
-## Fixed IPs
-## Floating IP DNS records
-## Floating IP pools
-## Floating IPs
-## Floating IPs bulk
-## Ping instances
-## Hosts
-## Hypervisors
-## Instance usage audit log
-## Migrations
-## Networks
-## Security groups
-## Rules for default security group
-## Rules for security group
-## Create external events
-## Server groups
-## Usage reports
-## Project networks
-## Volume extension
