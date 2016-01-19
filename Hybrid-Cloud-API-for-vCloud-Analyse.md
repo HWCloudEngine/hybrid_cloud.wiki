@@ -67,15 +67,18 @@
 |Create image|tenant_id|N|Y|?|
 ||server_id|N|Y|?|
 ||createImage|N|Y|?|
-|Attach volume|tenant_id|N|Y|Y|
+|Attach volume|tenant_id|N|Y|?|
+||server_id|N|Y||
+||attach|N|Y||
+||volume_id|N|Y||
+||device|Y|Y||
+||disk_bus|Y|Y||
+|Get VNC console|tenant_id|N|Y|N|
+||server_id|N|Y|N|
+||os-getVNCConsole|N|Y|N|
+|Reboot server|tenant_id|N|Y|Y|
 ||server_id|N|Y|Y|
-||attach|N|Y|Y|
-||volume_id|N|Y|Y|
-||device|Y|Y|Y|
-||disk_bus|Y|Y|Y|
-|Get VNC console|||Y|N|
-|Soft Reboot server|||Y|Y|
-|Hard Reboot Server|||Y||
+||reboot|N|Y|Y|
 
 ## Servers password (servers, os-server-password)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
