@@ -58,10 +58,21 @@
 ## Servers actions (servers, action)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|Start server|||Y|Y|
-|Stop server|||Y|Y|
-|Create image|||Y|
-|Attach volume|||Y|Y|
+|Start server|tenant_id|N|Y|Y|
+||server_id|N|Y|Y|
+||os-start|N|Y|Y|
+|Stop server|N||Y|Y|
+||server_id|N|Y|Y|
+||os-start|N|Y|Y|
+|Create image|tenant_id|N|Y|?|
+||server_id|N|Y|?|
+||createImage|N|Y|?|
+|Attach volume|tenant_id|N|Y|Y|
+||server_id|N|Y|Y|
+||attach|N|Y|Y|
+||volume_id|N|Y|Y|
+||device|Y|Y|Y|
+||disk_bus|Y|Y|Y|
 |Get VNC console|||Y|N|
 |Soft Reboot server|||Y|Y|
 |Hard Reboot Server|||Y||
@@ -69,14 +80,16 @@
 ## Servers password (servers, os-server-password)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|Show server password|||Y|
+|Show server password|tenant_id|N|Y|Y|
+||server_id|N|Y|Y|
 |Clear admin password|
 
 ## Server metadata (servers, metadata)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
 |List all metadata|
-|Create or replace metadata items|||Y|Y|
+|Create or replace metadata items|tenant_id|N|Y|Y|
+||server_id|N|Y|Y|
 |Update metadata items|
 |Show metadata item details|
 |Create or update metadata item|
@@ -85,9 +98,10 @@
 ## Flavors with extended attributes (flavors)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|List flavors|||Y|Y|
-|Show flavor details|||Y|Y|
-|List flavors with details|||Y|Y|
+|List flavors|tenant_id|N|Y|Y|
+|Show flavor details|tenant_id|N|Y|Y|
+||flavor_id|N|Y|Y|
+|List flavors with details|tenant_id|N|Y|Y|
 
 ## Keypairs (keypairs)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
