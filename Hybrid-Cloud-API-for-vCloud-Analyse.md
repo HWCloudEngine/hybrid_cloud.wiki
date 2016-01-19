@@ -92,10 +92,16 @@
 ## Keypairs (keypairs)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|List keypairs|||Y|Y|
-|Create or import keypair|||Y|Y|
-|Delete keypair|||Y|Y|
-|Show keypair details|||Y|Y|
+|List keypairs|tenant_id|N|Y|Y|
+|Create or import keypair|tenant_id|N|Y|Y|
+||name|N|Y|Y|
+||type|Y|Y|Y|
+||public_key|Y|Y|Y|
+||user_id|Y|Y|Y|
+|Delete keypair|tenant_id|N|Y|Y|
+||keypair_name|N|Y|Y|
+|Show keypair details|tenant_id|N|Y|Y|
+||keypair_name|N|Y|Y|
 
 ## Quota class
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
