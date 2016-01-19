@@ -11,9 +11,9 @@
 ||host|Y|Y|Y|
 ||limit|Y|Y|Y|
 ||marker|Y|Y|Y|
-|Create server|tenant_id|N|Y|Y|
-||security_groups|Y|Y|Y|
-||user_data|Y|Y|Y|
+|Create server|tenant_id|N|Y|Y|Create VM + Create Container|
+||security_groups|Y|Y|Y|Linux bridge + iptables|
+||user_data|Y|Y|Y|Openstack userdata|
 ||availability_zone|Y|Y|Y|
 ||server|N|Y|Y|
 ||imageRef|N|Y|Y|
@@ -22,8 +22,8 @@
 ||uuid|Y|Y|Y|
 ||port|Y|Y|Y|
 ||fixed_ip|Y|Y|Y|
-||metadata|Y|Y|?|
-||personality|Y|Y|?|
+||metadata|Y|Y|Y|
+||personality|Y|Y|Y|Directly inject file
 ||block_device_mapping_v2|Y|Y|?|
 ||device_name|N|Y|?|
 ||source_type|N|Y|?|
@@ -31,10 +31,10 @@
 ||delete_on_termination|N|Y|?|
 ||guest_format|N|Y|?|
 ||boot_index|N|Y|?|
-||config_drive|N|Y|?|
+||config_drive|N|Y|N|
 ||key_name|N|Y|Y|
-||os:scheduler_hints|Y|Y|?|
-||OS-DCF:diskConfig|Y|Y|?|
+||os:scheduler_hints|Y|Y|N|
+||OS-DCF:diskConfig|Y|Y|N|
 |List details for servers|tenant_id|N|Y|Y|
 ||changes-since|Y|Y|Y|
 ||image|Y|Y|Y|
@@ -58,25 +58,25 @@
 ## Servers actions (servers, action)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|Start server|||Yes|
-|Stop server|||Yes|
-|Create image|||Yes|
-|Attach volume|||Yes|
-|Get VNC console|||Yes|
-|Soft Reboot server|||Yes|
-|Hard Reboot Server|||Yes|
+|Start server|||Y|Y|
+|Stop server|||Y|Y|
+|Create image|||Y|
+|Attach volume|||Y|Y|
+|Get VNC console|||Y|N|
+|Soft Reboot server|||Y|Y|
+|Hard Reboot Server|||Y||
 
 ## Servers password (servers, os-server-password)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|Show server password|||Yes|
+|Show server password|||Y|
 |Clear admin password|
 
 ## Server metadata (servers, metadata)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
 |List all metadata|
-|Create or replace metadata items|||Yes|
+|Create or replace metadata items|||Y|
 |Update metadata items|
 |Show metadata item details|
 |Create or update metadata item|
@@ -85,28 +85,28 @@
 ## Flavors with extended attributes (flavors)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|List flavors|||Yes|
-|Show flavor details|||Yes|
-|List flavors with details|||Yes|
+|List flavors|||Y|Y|
+|Show flavor details|||Y|Y|
+|List flavors with details|||Y|Y|
 
 ## Keypairs (keypairs)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|List keypairs|||Yes|
-|Create or import keypair|||Yes|
-|Delete keypair|||Yes|
-|Show keypair details|||Yes|
+|List keypairs|||Y|Y|
+|Create or import keypair|||Y|Y|
+|Delete keypair|||Y|Y|
+|Show keypair details|||Y|Y|
 
 ## Quota class
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|Show quota|||Yes|
-|Update quota|||Yes|
+|Show quota|||Y|Y|
+|Update quota|||Y|Y|
 
 ## Quota sets
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--|:--|:--|:--
-|Show default quotas|||Yes|
+|Show default quotas|||Y|Y|
 
 
 ## Extensions (extensions)
