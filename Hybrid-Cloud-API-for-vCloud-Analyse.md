@@ -34,7 +34,7 @@
 ||config_drive|N|Y|N|
 ||key_name|N|Y|Y|
 ||os:scheduler_hints|Y|Y|N|
-||OS-DCF:diskConfig|Y|Y|N|
+||OS-DCF:diskConfig|Y|Y|N|Only Support diskConfig=AUTO
 |List details for servers|tenant_id|N|Y|Y|
 ||changes-since|Y|Y|Y|
 ||image|Y|Y|Y|
