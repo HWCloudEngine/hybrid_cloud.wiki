@@ -1,7 +1,7 @@
 # Compute API
 ## Servers (servers)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--|:--|:--|:--
+|:--|:--|:--:|:--:|:--:|:--
 |List servers|tenant_id|N|Y|Y|Original DB search|
 ||changes-since|Y|Y|Y|
 ||image|Y|Y|Y|
@@ -57,7 +57,7 @@
 
 ## Servers actions (servers, action)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--|:--|:--|:--
+|:--|:--|:--:|:--:|:--:|:--
 |Start server|tenant_id|N|Y|Y|
 ||server_id|N|Y|Y|
 ||os-start|N|Y|Y|
@@ -82,14 +82,14 @@
 
 ## Servers password (servers, os-server-password)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--|:--|:--|:--
+|:--|:--|:--:|:--:|:--:|:--
 |Show server password|tenant_id|N|Y|Y|
 ||server_id|N|Y|Y|
 |Clear admin password|
 
 ## Server metadata (servers, metadata)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--|:--|:--|:--
+|:--|:--|:--:|:--:|:--:|:--
 |List all metadata|
 |Create or replace metadata items|tenant_id|N|Y|Y|
 ||server_id|N|Y|Y|
@@ -100,7 +100,7 @@
 
 ## Flavors with extended attributes (flavors)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--|:--|:--|:--
+|:--|:--|:--:|:--:|:--:|:--
 |List flavors|tenant_id|N|Y|Y|
 |Show flavor details|tenant_id|N|Y|Y|
 ||flavor_id|N|Y|Y|
@@ -108,7 +108,7 @@
 
 ## Keypairs (keypairs)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--|:--|:--|:--
+|:--|:--|:--:|:--:|:--:|:--
 |List keypairs|tenant_id|N|Y|Y|
 |Create or import keypair|tenant_id|N|Y|Y|
 ||name|N|Y|Y|
@@ -122,7 +122,7 @@
 
 ## Quota class
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--|:--|:--|:--
+|:--|:--|:--:|:--:|:--:|:--
 |Show quota|tenant_id|N|Y|Y|
 ||class_id|N|Y|Y|
 |Update quota|tenant_id|N|Y|Y|
@@ -130,6 +130,130 @@
 
 ## Quota sets
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--|:--|:--|:--
+|:--|:--|:--:|:--:|:--:|:--
 |Show default quotas|tenant_id|N|Y|Y|
+
+# BLOCK STORAGE API
+vCloud only supports create/delete empty disk, attach/detach/resize disk, so it doesn't support backups and snapshots.
+## Volumes
+
+|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--:|:--|
+|Create volume|tenant_id|N|Y|Y||
+||availability_zone|Y|Y|Y||
+||source_volid|Y|Y|?|Create empty and attach|
+||consistencygroup_id|Y|N|N||
+||description|Y|Y|Y||
+||multiattach|Y|N|N||
+||snapshot_id|Y|Y|?|Check snapshots section|
+||size|N|Y|Y||
+||name|Y|Y|Y||
+||imageRef|Y|Y|N||
+||volume_type|Y|Y|N||
+||metadata|Y|Y|N||
+|List|tenant_id|N|Y|Y||
+||sort|Y|Y|Y||
+||limit|Y|Y|Y||
+||marker|Y|Y|Y||
+|List with details|tenant_id|N|Y|Y||
+||sort|Y|Y|Y||
+||limit|Y|Y|Y||
+||marker|Y|Y|Y||
+|Show volume|tenant_id|N|Y|Y||
+||volume_id|N|Y|Y||
+|Delete volume|tenant_id|N|Y|Y||
+||volume_id|N|Y|Y||
+|Attach volume|tenant_id|N|Y|Y||
+||volume_id|N|Y|Y||
+||os-attach|N|Y|Y||
+||instance_uuid|Y|Y|Y||
+||host_name|Y|Y|Y||
+||mountpoint|Y|Y|Y||
+|Upload volume|tenant_id|N|Y|?||
+||volume_id|N|Y|?||
+||os-volume_upload|N|Y|?||
+||image_name|N|Y|?||
+||container_format|Y|Y|?||
+||disk_format|Y|Y|?||
+|Update volume|||N|N||
+|Show metadata|||N|N||
+|Update metadata|||N|N||
+
+## Quotas
+
+|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--:|:--|
+|Show quota|tenant_id|N|Y|Y||
+||tenant_id|N|Y|Y||
+||usage|Y|Y|Y||
+|Update quota|tenant_id|N|Y|Y||
+||tenant_id|N|Y|Y||
+||quota_set|N|Y|Y||
+||gigabytes|N|Y|Y||
+||snapshots|N|Y|Y||
+||volumes|N|Y|Y||
+|Get default|tenant_id|N|Y|Y||
+|Delete quota|tenant_id|N|Y|Y||
+||tenant_id|N|Y|Y||
+|Show for user|||N|N||
+|Show details for user|||N|N||
+|Update for user|||N|N||
+|Delete for user|||N|N||
+
+## Backups
+
+|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--:|:--|
+|Create backup|tenant_id|N|Y|?|Possible method from openstack|
+||backup|N|Y|?||
+||container|N|Y|?||
+||name|N|Y|?||
+||description|N|Y|?||
+||volume_id|N|Y|?||
+||incremental|Y|Y|?||
+|List backups|tenant_id|N|Y|?||
+||sort_key|Y|Y|?||
+||sort_dir|Y|Y|?||
+||limit|Y|Y|?||
+||marker|Y|Y|?||
+|List backups details|tenant_id|N|Y|?||
+||sort_key|Y|Y|?||
+||sort_dir|Y|Y|?||
+||limit|Y|Y|?||
+||marker|Y|Y|?||
+|Show backup|tenant_id|N|Y|?||
+||backup_id|N|Y|?||
+|Delete backup|tenant_id|N|Y|?||
+||backup_id|N|Y|?||
+|Restore backup|tenant_id|N|Y|?||
+||backup_id|N|Y|?||
+||restore|N|Y|?||
+||volume_id|Y|Y|?||
+||name|Y|Y|?||
+|Force-delete backup|tenant_id|N|Y|?||
+||backup_id|N|Y|?||
+||os-force_delete|N|Y|?||
+
+## Snapshots
+
+|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--:|:--|
+|Create snapshot|tenant_id|N|Y|?|Possible method from openstack|
+||snapshot|N|Y|?||
+||name|Y|Y|?||
+||description|Y|Y|?||
+||new_size|Y|Y|?||
+||volume_id|Y|Y|?||
+||force|Y|Y|?||
+|List snapshots|tenant_id|N|Y|?||
+||sort_key|Y|Y|?||
+||sort_dir|Y|Y|?||
+||limit|Y|Y|?||
+||marker|Y|Y|?||
+|List snapshots details|tenant_id|N|Y|?||
+|Show snapshot|tenant_id|N|Y|?||
+||snapshot_id|N|Y|?||
+|Delete snapshot|tenant_id|N|Y|?||
+||snapshot_id|N|Y|?||
+|Update snapshot|||N|?||
 
