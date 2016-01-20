@@ -183,7 +183,7 @@ vCloud only supports create/delete empty disk, attach/detach/resize disk, so it 
 
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--:|:--:|:--:|:--|
-|Show quota|tenant_id|N|Y|Y||
+|Show quota|tenant_id|N|Y|Y|Openstack builtin|
 ||tenant_id|N|Y|Y||
 ||usage|Y|Y|Y||
 |Update quota|tenant_id|N|Y|Y||
@@ -204,7 +204,7 @@ vCloud only supports create/delete empty disk, attach/detach/resize disk, so it 
 
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--:|:--:|:--:|:--|
-|Create backup|tenant_id|N|Y|?|Possible method from openstack|
+|Create backup|tenant_id|N|Y|?|By Openstack Swift|
 ||backup|N|Y|?||
 ||container|N|Y|?||
 ||name|N|Y|?||
@@ -238,7 +238,7 @@ vCloud only supports create/delete empty disk, attach/detach/resize disk, so it 
 
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--:|:--:|:--:|:--|
-|Create snapshot|tenant_id|N|Y|?|Possible method from openstack|
+|Create snapshot|tenant_id|N|Y|?|By deploying third storage driver on vCloud?|
 ||snapshot|N|Y|?||
 ||name|Y|Y|?||
 ||description|Y|Y|?||
