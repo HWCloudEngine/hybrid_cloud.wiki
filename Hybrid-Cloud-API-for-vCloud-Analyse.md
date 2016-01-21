@@ -61,7 +61,7 @@
 ||os-start|N|Y|Y|
 |Stop server|tenant_id|N|Y|Y|
 ||server_id|N|Y|Y|
-||os-start|N|Y|Y|
+||os-stop|N|Y|Y|
 |Create image|tenant_id|N|Y|?|
 ||server_id|N|Y|?|
 ||createImage|N|Y|?|
