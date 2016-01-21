@@ -15,13 +15,11 @@
 ||security_groups|Y|Y|Y|Linux bridge + iptables|
 ||user_data|Y|Y|Y|Openstack userdata|
 ||availability_zone|Y|Y|Y|
-||server|N|Y|Y|
 ||imageRef|N|Y|Y|
 ||flavorRef|N|Y|Y|
-||networks|Y|Y|Y|
-||uuid|Y|Y|Y|
-||port|Y|Y|Y|
-||fixed_ip|Y|Y|Y|
+||networks:uuid|Y|Y|Y|
+||networks:port|Y|Y|Y|
+||networks:fixed_ip|Y|Y|Y|
 ||metadata|Y|Y|Y|
 ||personality|Y|Y|Y|Directly inject file
 ||block_device_mapping_v2|Y|Y|?|
@@ -256,4 +254,3 @@ vCloud only supports create/delete empty disk, attach/detach/resize disk, so it 
 |Delete snapshot|tenant_id|N|Y|?||
 ||snapshot_id|N|Y|?||
 |Update snapshot|||N|?||
-
