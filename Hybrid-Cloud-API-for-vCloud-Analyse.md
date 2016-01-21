@@ -21,17 +21,18 @@
 ||networks:port|Y|Y|Y|
 ||networks:fixed_ip|Y|Y|Y|
 ||metadata|Y|Y|Y|
-||personality|Y|Y|Y|Directly inject file
-||block:device_name|N|Y|?|
-||block:source_type|N|Y|?|
-||block:destination_type|N|Y|?|
-||block:delete_on_termination|N|Y|?|
-||block:guest_format|N|Y|?|
-||block:boot_index|N|Y|?|
+||personality|Y|Y|Y|directly inject file
+||block_device_mapping_v2|Y|Y|Y|
+||device_name|N|Y|Y|
+||source_type|N|Y|Y|only support volume
+||destination_type|N|Y|Y|only support volume
+||delete_on_termination|N|Y|Y|
+||guest_format|N|Y|N|Don't know how to use
+||boot_index|N|Y|Y|
 ||config_drive|N|Y|N|
 ||key_name|N|Y|Y|
-||os:scheduler_hints|Y|Y|N|
-||OS-DCF:diskConfig|Y|Y|N|Only Support diskConfig=AUTO
+||os:scheduler_hints|Y|Y|N|Only one host
+||OS-DCF:diskConfig|Y|Y|N|
 |List details for servers|tenant_id|N|Y|Y|
 ||changes-since|Y|Y|Y|
 ||image|Y|Y|Y|
