@@ -34,6 +34,7 @@
 ||OS-DCF:diskConfig|Y|Y|N|Only Support diskConfig=AUTO
 
 Create server composite parameters
+
 |Parameters|Subitem|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--:|:--:|:--:|:--
 |networks|uuid|Y|Y|Y|
