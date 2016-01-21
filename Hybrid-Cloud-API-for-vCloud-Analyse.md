@@ -32,24 +32,6 @@
 ||key_name|N|Y|Y|
 ||os:scheduler_hints|Y|Y|N|
 ||OS-DCF:diskConfig|Y|Y|N|Only Support diskConfig=AUTO
-
-Create server composite parameters
-
-|Parameters|Subitem|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--
-|networks|uuid|Y|Y|Y|
-|networks|port|Y|Y|Y|
-|networks|fixed_ip|Y|Y|Y|
-|block_device_mapping_v2|device_name|N|Y||
-|block_device_mapping_v2|source_type|N|Y||
-|block_device_mapping_v2|destination_type|N|Y||
-|block_device_mapping_v2|delete_on_termination|N|Y||
-|block_device_mapping_v2|guest_format|N|Y||
-|block_device_mapping_v2|boot_index|N|Y||
-
-
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--
 |List details for servers|tenant_id|N|Y|Y|
 ||changes-since|Y|Y|Y|
 ||image|Y|Y|Y|
