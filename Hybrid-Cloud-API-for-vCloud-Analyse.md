@@ -67,10 +67,10 @@
 ||createImage|N|Y|?|
 |Attach volume|tenant_id|N|Y|?|
 ||server_id|N|Y||
-||attach|N|Y||
-||volume_id|N|Y||
-||device|Y|Y||
-||disk_bus|Y|Y||
+||attach:volume_id|N|Y||
+||attach:device|Y|Y||
+||attach:disk_bus|Y|Y||
+||attach:device_type|Y|Y||
 |Get VNC console|tenant_id|N|Y|N|
 ||server_id|N|Y|N|
 ||os-getVNCConsole|N|Y|N|
