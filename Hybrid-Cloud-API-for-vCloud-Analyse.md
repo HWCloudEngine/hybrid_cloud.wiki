@@ -65,12 +65,12 @@
 |Create image|tenant_id|N|Y|?|
 ||server_id|N|Y|?|
 ||createImage|N|Y|?|
-|Attach volume|tenant_id|N|Y|?|
-||server_id|N|Y||
-||attach:volume_id|N|Y||
-||attach:device|Y|Y||
-||attach:disk_bus|Y|Y||
-||attach:device_type|Y|Y||
+|Attach volume|tenant_id|N|Y|Y|
+||server_id|N|Y|Y|
+||attach:volume_id|N|Y|Y|
+||attach:device|Y|Y|Y|
+||attach:disk_bus|Y|Y|N|
+||attach:device_type|Y|Y|N|
 |Get VNC console|tenant_id|N|Y|N|
 ||server_id|N|Y|N|
 ||os-getVNCConsole|N|Y|N|
