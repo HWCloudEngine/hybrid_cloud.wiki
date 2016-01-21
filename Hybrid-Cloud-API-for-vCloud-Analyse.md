@@ -33,6 +33,8 @@
 ||os:scheduler_hints|Y|Y|N|
 ||OS-DCF:diskConfig|Y|Y|N|Only Support diskConfig=AUTO
 
+
+
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--:|:--:|:--:|:--
 |List details for servers|tenant_id|N|Y|Y|
