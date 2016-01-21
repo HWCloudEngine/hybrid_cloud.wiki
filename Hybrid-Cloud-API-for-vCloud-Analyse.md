@@ -22,12 +22,12 @@
 ||networks:fixed_ip|Y|Y|Y|
 ||metadata|Y|Y|Y|
 ||personality|Y|Y|Y|Directly inject file
-||block_device_mapping_v2:device_name|N|Y|?|
-||block_device_mapping_v2:source_type|N|Y|?|
-||block_device_mapping_v2:destination_type|N|Y|?|
-||block_device_mapping_v2:delete_on_termination|N|Y|?|
-||block_device_mapping_v2:guest_format|N|Y|?|
-||block_device_mapping_v2:boot_index|N|Y|?|
+||device_name|N|Y|?|
+||source_type|N|Y|?|
+||destination_type|N|Y|?|
+||delete_on_termination|N|Y|?|
+||guest_format|N|Y|?|
+||boot_index|N|Y|?|
 ||config_drive|N|Y|N|
 ||key_name|N|Y|Y|
 ||os:scheduler_hints|Y|Y|N|
