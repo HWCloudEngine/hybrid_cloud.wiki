@@ -46,9 +46,9 @@
 ||server_id|N|Y|Y|
 |Update server|tenant_id|N|Y|Y|
 ||server_id|N|Y|Y|
-||accessIPv4|N|Y|?|
-||accessIPv6|N|Y|?|
-||diskConfig|N|Y|N|Only support diskConfig=AUTO
+||accessIPv4|N|Y|Y|
+||accessIPv6|N|Y|Y|
+||diskConfig|N|Y|Y|
 ||name|N|Y|Y|
 |Delete server|tenant_id|N|Y|Y|Delete Container + Delete VM
 ||server_id|N|Y|Y|
