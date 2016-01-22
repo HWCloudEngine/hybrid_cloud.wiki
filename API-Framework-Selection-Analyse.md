@@ -16,9 +16,13 @@ Maybe these agents will offer the Restful API. So we need to analyse which API f
 
 We have the following use cases:
 
-* support agent solution and agent-less solution: The differences between the two solutions are that in agent-less solution there will no comoute-agent and blockstorage-agent, and network-agent and v2v-agent will be deployed in  seprate VMs which are part of hybrid cloud system.
+* **support agent solution and agent-less solution:** The differences between the two solutions are that in agent-less solution there will no comoute-agent and blockstorage-agent, and network-agent and v2v-agent will be deployed in  seprate VMs which are part of hybrid cloud system.
 
+## Requirments Summary
 
+* Support each agent to deploy the http server independently, also can support agents use one http server to resuce the reources cost.
+
+* It is better to use the same programe language.
 
 # Sugeest Solution1:Paste + Routes
 
