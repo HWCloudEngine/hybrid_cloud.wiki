@@ -24,16 +24,16 @@ We have the following use cases:
 
 * It is better to use the same programe language.
 
-# Sugeest Solution1:Paste + Routes
+# Suggest Solution1: Paste + Routes
 
 ## Introduction
-[[Paste|http://pythonpaste.org/deploy/]] deploys WSGI applications for HTTP service(e.g. Restful API), has a config file defining a series of pipelines which contain some filters and a application (these are python class formats). 
+[[Paste|http://pythonpaste.org/deploy/]] deploys WSGI applications for HTTP service(e.g. Restful API), has a config file defining a series of pipelines which contains some filters and a application (these are python class formats). 
 
-**Filters** filter out request to response early and postprocess response. 
+**Filters** filter out request to response early and postprocess response.
 
-**Applications** define the actions for different HTTP methods and URLs. 
+**Applications** define the actions for different HTTP paths with different HTTP methods. 
 
-And [[Routes|https://routes.readthedocs.org/en/latest/]] defines the rules mapping URLs to the application actions.
+And [[Routes|https://routes.readthedocs.org/en/latest/]] define the rules mapping path/method to the specific application  actions.
 [[https://raw.githubusercontent.com/llhuii/hybrid_cloud_images/master/paste_flow.png]]
 
 ## Example
@@ -94,4 +94,4 @@ mapper.connect('/containers/{container_id}',
 ```
 When client initiates a request with _GET /computeagent/containers_, the server will call _ContainerController.list_ method;
 
-_PUT /computeagent/containers/id_test_ results in _ContainerController.update_container_ called with _id_test_ and body as arguments.
+_PUT /computeagent/containers/id_test_ results in _ContainerController.update_container_ called with _id_test_ and _body_ as arguments.
