@@ -34,63 +34,64 @@ We have the following use cases:
 **Applications** define the actions for different HTTP methods and URLs. 
 
 And [[Routes|https://routes.readthedocs.org/en/latest/]] defines the rules mapping URLs to the application actions.
+[[https://raw.githubusercontent.com/llhuii/hybrid_cloud_images/master/paste_flow.png]]
 
 ## Example
 
-```
-# Paste config
-[app:public_service]
-paste.app_factory = test.service:public_app_factory
+# Paste config file
+	[filter:sizelimit]
+	paste.filter_factory = example.sizelimit:RequestBodySizeLimiter.factory
 
-[app:public_service_v2]
-paste.app_factory = test.service:public_app_factory_v2
+	[app:compute_agent_app]
+	paste.app_factory = example.computeagent:APIRouter.factory
 
-[filter:json_body]
-paste.filter_factory = test.util:JsonBodyMiddleware.factory
+	[app:v2v_agent_app]
+	paste.app_factory = example.v2vagent:APIRouter.factory
 
-[pipeline:public_api]
-pipeline = json_body public_service
 
-[pipeline:public_api_v2]
-pipeline = json_body public_service_v2
+	[pipeline:compute_agent_api]
+	pipeline = sizelimit compute_agent_app
 
-[composite:rest]
-use = egg:Paste#urlmap
-/v1.0 = public_api
-/v2.0 = public_api_v2
-```
-URL path beginning with /v1.0 goes with the pipeline _public\_api_ : 
+	[pipeline:v2v_agent_api]
+	pipeline = sizelimit v2v_agent_app
 
-1. A filter _json\_body_ making client body into python dict
-1. A application _public\_service_ defining the specific actions such as POST/PUT/GET. 
+	[composite:agent]
+	use = egg:Paste#urlmap
+	/compute_agent  = compute_agent_api
+	/v2v_agent = v2v_agent_api
 
-URL path starting with /v2.0 goes with another pipeline _public_api_v2_.
+URL path beginning with /compute_agent goes with the pipeline _compute_agent_api_ : 
 
-_test.service:public_app_factory_ sets the routes mapper rules:
+1. A filter _sizelimit_ filtes out the request with a large body.
+1. A application _compute_agent_app_ defining the specific compute agent url actions. 
+
+URL path starting with /v2v_agent goes with another pipeline _v2v_agent_.
+
+Below python code snippet defines the mapper rules of _example.computeagent_ actions:
 ```python
-user_controller = UserController()
-mapper.connect('/users',
-               controller=user_controller,
+container_controller = ContainerController()
+mapper.connect('/containers',
+               controller=container_controller,
                action='list',
                conditions=dict(method=['GET']))
-mapper.connect('/users',
-               controller=user_controller,
-               action='create_user',
+mapper.connect('/containers',
+               controller=container_controller,
+               action='create_container',
                conditions=dict(method=['POST']))
-mapper.connect('/users/{user_id}',
-               controller=user_controller,
-               action='get_user',
+mapper.connect('/containers/{container_id}',
+               controller=container_controller,
+               action='get_container',
                conditions=dict(method=['GET']))
-mapper.connect('/users/{user_id}',
-               controller=user_controller,
-               action='update_user',
+mapper.connect('/containers/{container_id}',
+               controller=container_controller,
+               action='update_container',
                conditions=dict(method=['PUT']))
-mapper.connect('/users/{user_id}',
-               controller=user_controller,
-               action='delete_user',
+mapper.connect('/containers/{container_id}',
+               controller=container_controller,
+               action='delete_container',
                conditions=dict(method=['DELETE']))
 
 ```
-So when client initiates a request with _GET /v1.0/users_, the server will call _UserController.list_ method;
+When client initiates a request with _GET /computeagent/containers_, the server will call _ContainerController.list_ method;
 
-_PUT /v1.0/users/id_test_ results in _UserController.delete_user_ called with id_test as an argument.
+_PUT /computeagent/containers/id_test_ results in _ContainerController.update_container_ called with _id_test_ and body as arguments.
