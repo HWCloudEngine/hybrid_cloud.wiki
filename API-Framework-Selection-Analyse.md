@@ -20,7 +20,7 @@ We have the following use cases:
 
 
 
-# Paste + Routes
+# Sugeest Solution1:Paste + Routes
 
 ## Introduction
 [[Paste|http://pythonpaste.org/deploy/]] deploys WSGI applications for HTTP service(e.g. Restful API), has a config file defining a series of pipelines which contain some filters and a application (these are python class formats). 
@@ -31,7 +31,7 @@ We have the following use cases:
 
 And [[Routes|https://routes.readthedocs.org/en/latest/]] defines the rules mapping URLs to the application actions.
 
-## Use case
+## Example
 
 ```
 # Paste config
