@@ -25,6 +25,7 @@
  - [[Hybrid Cloud for AWS Support Multi-account| Hybrid Cloud for AWS Support Multi-account]]
  - [[WAN As A Service Analyse| WAN As A Service Analyse]]
  - [[Need OpenStack Private Cloud Use Container?| Need OpenStack Private Cloud Use Container?]]
+ - [[API Framework Selection Analyse| API Framework Selection Analyse]]
 - Solution Design
  - [[AWS Jacket | AWS Jacket]]
  - [[vCloud Jacket | vCloud Jacket]]
