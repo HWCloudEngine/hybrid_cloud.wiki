@@ -139,16 +139,16 @@ vCloud only supports create/delete empty disk, attach/detach/resize disk, so it 
 |:--|:--|:--:|:--:|:--:|:--|
 |Create volume|tenant_id|N|Y|Y||
 ||availability_zone|Y|Y|Y||
-||source_volid|Y|Y|?|Create empty and attach|
+||source_volid|Y|Y|Y|Create/copy?|
 ||consistencygroup_id|Y|N|N||
 ||description|Y|Y|Y||
 ||multiattach|Y|N|N||
 ||snapshot_id|Y|Y|?|Check snapshots section|
 ||size|N|Y|Y||
 ||name|Y|Y|Y||
-||imageRef|Y|Y|N||
-||volume_type|Y|Y|N||
-||metadata|Y|Y|N||
+||imageRef|Y|Y|Y||
+||volume_type|Y|N|Y||
+||metadata|Y|N|Y||
 |List|tenant_id|N|Y|Y||
 ||sort|Y|Y|Y||
 ||limit|Y|Y|Y||
@@ -163,19 +163,18 @@ vCloud only supports create/delete empty disk, attach/detach/resize disk, so it 
 ||volume_id|N|Y|Y||
 |Attach volume|tenant_id|N|Y|Y||
 ||volume_id|N|Y|Y||
-||os-attach|N|Y|Y||
-||instance_uuid|Y|Y|Y||
-||host_name|Y|Y|Y||
-||mountpoint|Y|Y|Y||
+||os-attach:instance_uuid|Y|Y|Y||
+||os-attach:host_name|Y|Y|Y||
+||os-attach:mountpoint|Y|Y|Y||
 |Upload volume|tenant_id|N|Y|?||
 ||volume_id|N|Y|?||
-||os-volume_upload|N|Y|?||
-||image_name|N|Y|?||
-||container_format|Y|Y|?||
-||disk_format|Y|Y|?||
+||os-volume_upload:image_name|N|Y|?||
+||os-volume_upload:container_format|Y|Y|?||
+||os-volume_upload:disk_format|Y|Y|?||
+||os-volume_upload:force|Y|Y|?||
 |Update volume|||N|N||
-|Show metadata|||N|N||
-|Update metadata|||N|N||
+|Show metadata|||N|Y||
+|Update metadata|||N|Y||
 
 ## Quotas
 
@@ -202,7 +201,7 @@ vCloud only supports create/delete empty disk, attach/detach/resize disk, so it 
 
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--:|:--:|:--:|:--|
-|Create backup|tenant_id|N|Y|?|By Openstack Swift|
+|Create backup|tenant_id|N|Y|?|By swift?|
 ||backup|N|Y|?||
 ||container|N|Y|?||
 ||name|N|Y|?||
@@ -254,3 +253,24 @@ vCloud only supports create/delete empty disk, attach/detach/resize disk, so it 
 |Delete snapshot|tenant_id|N|Y|?||
 ||snapshot_id|N|Y|?||
 |Update snapshot|||N|?||
+
+## Volume types
+
+|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--:|:--|
+|Create |tenant_id|N|N|Y||
+||name|Y|N|Y||
+||description|Y|N|Y||
+||is_public|Y|N|Y||
+||extra_specs|Y|N|Y||
+|List |tenant_id|N|Y|Y||
+|Show |tenant_id|N|N|Y||
+||volume_type_id|N|N|Y||
+|Delete|tenant_id|N|N|Y||
+||volume_type_id|N|N|Y||
+|Update|tenant_id|N|N|Y||
+||volume_type_id|N|N|Y||
+||name|Y|N|Y||
+||description|Y|N|Y||
+||is_public|Y|N|Y||
+||extra_specs|Y|N|Y||
