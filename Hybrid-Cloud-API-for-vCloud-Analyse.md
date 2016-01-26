@@ -70,7 +70,7 @@
 ||attach:volume_id|N|Y|Y|
 ||attach:device|Y|Y|Y|
 ||attach:disk_bus|Y|Y|N|
-||attach:device_type|Y|Y|N|
+||attach:device_type|Y|Y|N|do not support cdrom,floppy
 |Get VNC console|tenant_id|N|Y|Y|
 ||server_id|N|Y|Y|
 ||os-getVNCConsole|N|Y|Y|
