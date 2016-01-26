@@ -71,9 +71,9 @@
 ||attach:device|Y|Y|Y|
 ||attach:disk_bus|Y|Y|N|
 ||attach:device_type|Y|Y|N|
-|Get VNC console|tenant_id|N|Y|N|
-||server_id|N|Y|N|
-||os-getVNCConsole|N|Y|N|
+|Get VNC console|tenant_id|N|Y|Y|
+||server_id|N|Y|Y|
+||os-getVNCConsole|N|Y|Y|
 |Reboot server|tenant_id|N|Y|Y|
 ||server_id|N|Y|Y|
 ||reboot|N|Y|Y|
