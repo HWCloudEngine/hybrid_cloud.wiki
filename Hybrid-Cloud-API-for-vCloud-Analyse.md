@@ -30,7 +30,7 @@
 ||source_type|N|Y|only support volume
 ||destination_type|N|Y|only support volume
 ||delete_on_termination|N|Y|
-||guest_format|N|N|Don't know how to use
+||guest_format|N|N|
 ||boot_index|N|Y|
 ||config_drive|N|N|
 ||key_name|N|Y|
