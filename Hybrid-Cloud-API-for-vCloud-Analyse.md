@@ -134,14 +134,16 @@
 
 # Main Process Analysis
 ## Basic Architecture
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP1.PNG)
 
 ## Create Server With Image
-
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP2.PNG)
 
 ## Create Server With Volume
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP3.PNG)
 
 ## Create Image From Server(Image Backend)
-
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP4.PNG)
 
 
 # BLOCK STORAGE API
