@@ -63,9 +63,9 @@
 |Stop server|tenant_id|N|Y|Y|
 ||server_id|N|Y|Y|
 ||os-stop|N|Y|Y|
-|Create image|tenant_id|N|Y|?|
-||server_id|N|Y|?|
-||createImage|N|Y|?|
+|Create image|tenant_id|N|Y|Y|
+||server_id|N|Y|Y|
+||createImage|N|Y|Y|
 |Attach volume|tenant_id|N|Y|Y|
 ||server_id|N|Y|Y|
 ||attach:volume_id|N|Y|Y|
@@ -84,18 +84,12 @@
 |:--|:--|:--:|:--:|:--:|:--
 |Show server password|tenant_id|N|Y|Y|
 ||server_id|N|Y|Y|
-|Clear admin password|
 
 ## Server metadata (servers, metadata)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--:|:--:|:--:|:--
-|List all metadata|
 |Create or replace metadata items|tenant_id|N|Y|Y|
 ||server_id|N|Y|Y|
-|Update metadata items|
-|Show metadata item details|
-|Create or update metadata item|
-|Delete metadata item|
 
 ## Flavors with extended attributes (flavors)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
