@@ -1,4 +1,6 @@
 # Compute API
+[All Compute V2 Analysis](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/compute-api_v2.tsv)
+
 ## Servers (servers)
 |OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
 |:--|:--|:--:|:--:|:--:|:--
