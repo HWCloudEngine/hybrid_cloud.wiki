@@ -3,130 +3,130 @@
 
 **The following is FusionSphere support released**
 ## Servers (servers)
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--
-|List servers|tenant_id|N|Y|Y|Original DB search|
-||changes-since|Y|Y|Y|
-||image|Y|Y|Y|
-||flavor|Y|Y|Y|
-||name|Y|Y|Y|
-||status|Y|Y|Y|
-||host|Y|Y|Y|
-||limit|Y|Y|Y|
-||marker|Y|Y|Y|
-|Create server|tenant_id|N|Y|Y|Create VM + Create Container|
-||security_groups|Y|Y|Y|Linux bridge + iptables|
-||user_data|Y|Y|Y|Openstack userdata|
-||availability_zone|Y|Y|Y|
-||imageRef|N|Y|Y|
-||flavorRef|N|Y|Y|
-||networks:uuid|Y|Y|Y|
-||networks:port|Y|Y|Y|
-||networks:fixed_ip|Y|Y|Y|
-||metadata|Y|Y|Y|
-||personality|Y|Y|Y|directly inject file
-||block_device_mapping_v2|Y|Y|Y|
-||device_name|N|Y|Y|
-||source_type|N|Y|Y|only support volume
-||destination_type|N|Y|Y|only support volume
-||delete_on_termination|N|Y|Y|
-||guest_format|N|Y|N|Don't know how to use
-||boot_index|N|Y|Y|
-||config_drive|N|Y|N|
-||key_name|N|Y|Y|
-||os:scheduler_hints|Y|Y|N|Only one host
-||OS-DCF:diskConfig|Y|Y|N|
-|List details for servers|tenant_id|N|Y|Y|
-||changes-since|Y|Y|Y|
-||image|Y|Y|Y|
-||flavor|Y|Y|Y|
-||name|Y|Y|Y|
-||status|Y|Y|Y|
-||host|Y|Y|Y|
-||limit|Y|Y|Y|
-||marker|Y|Y|Y|
-|Show server details|tenant_id|N|Y|Y|
-||server_id|N|Y|Y|
-|Update server|tenant_id|N|Y|Y|
-||server_id|N|Y|Y|
-||accessIPv4|N|Y|Y|
-||accessIPv6|N|Y|Y|
-||diskConfig|N|Y|Y|
-||name|N|Y|Y|
-|Delete server|tenant_id|N|Y|Y|Delete Container + Delete VM
-||server_id|N|Y|Y|
+|OpenStack API|Parameters|Optional?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--
+|List servers|tenant_id|N|Y|Original DB search|
+||changes-since|Y|Y|
+||image|Y|Y|
+||flavor|Y|Y|
+||name|Y|Y|
+||status|Y|Y|
+||host|Y|Y|
+||limit|Y|Y|
+||marker|Y|Y|
+|Create server|tenant_id|N|Y|Create VM + Create Container|
+||security_groups|Y|Y|Linux bridge + iptables|
+||user_data|Y|Y|Openstack userdata|
+||availability_zone|Y|Y|
+||imageRef|N|Y|
+||flavorRef|N|Y|
+||networks:uuid|Y|Y|
+||networks:port|Y|Y|
+||networks:fixed_ip|Y|Y|
+||metadata|Y|Y|
+||personality|Y|Y|directly inject file
+||block_device_mapping_v2|Y|Y|
+||device_name|N|Y|
+||source_type|N|Y|only support volume
+||destination_type|N|Y|only support volume
+||delete_on_termination|N|Y|
+||guest_format|N|N|Don't know how to use
+||boot_index|N|Y|
+||config_drive|N|N|
+||key_name|N|Y|
+||os:scheduler_hints|Y|N|Only one host
+||OS-DCF:diskConfig|Y|N|
+|List details for servers|tenant_id|N|Y|
+||changes-since|Y|Y|
+||image|Y|Y|
+||flavor|Y|Y|
+||name|Y|Y|
+||status|Y|Y|
+||host|Y|Y|
+||limit|Y|Y|
+||marker|Y|Y|
+|Show server details|tenant_id|N|Y|
+||server_id|N|Y|
+|Update server|tenant_id|N|Y|
+||server_id|N|Y|
+||accessIPv4|N|Y|
+||accessIPv6|N|Y|
+||diskConfig|N|Y|
+||name|N|Y|
+|Delete server|tenant_id|N|Y|Delete Container + Delete VM
+||server_id|N|Y|
 
 ## Servers actions (servers, action)
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--
-|Start server|tenant_id|N|Y|Y|
-||server_id|N|Y|Y|
-||os-start|N|Y|Y|
-|Stop server|tenant_id|N|Y|Y|
-||server_id|N|Y|Y|
-||os-stop|N|Y|Y|
-|Create image|tenant_id|N|Y|Y|
-||server_id|N|Y|Y|
-||createImage|N|Y|Y|
-|Attach volume|tenant_id|N|Y|Y|
-||server_id|N|Y|Y|
-||attach:volume_id|N|Y|Y|
-||attach:device|Y|Y|Y|
-||attach:disk_bus|Y|Y|N|
-||attach:device_type|Y|Y|N|do not support cdrom,floppy
-|Get VNC console|tenant_id|N|Y|Y|
-||server_id|N|Y|Y|
-||os-getVNCConsole|N|Y|Y|
-|Reboot server|tenant_id|N|Y|Y|
-||server_id|N|Y|Y|
-||reboot|N|Y|Y|
+|OpenStack API|Parameters|Optional?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--
+|Start server|tenant_id|N|Y|
+||server_id|N|Y|
+||os-start|N|Y|
+|Stop server|tenant_id|N|Y|
+||server_id|N|Y|
+||os-stop|N|Y|
+|Create image|tenant_id|N|Y|
+||server_id|N|Y|
+||createImage|N|Y|
+|Attach volume|tenant_id|N|Y|
+||server_id|N|Y|
+||attach:volume_id|N|Y|
+||attach:device|Y|Y|
+||attach:disk_bus|Y|N|
+||attach:device_type|Y|N|do not support cdrom,floppy
+|Get VNC console|tenant_id|N|Y|
+||server_id|N|Y|
+||os-getVNCConsole|N|Y|
+|Reboot server|tenant_id|N|Y|
+||server_id|N|Y|
+||reboot|N|Y|
 
 ## Servers password (servers, os-server-password)
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--
-|Show server password|tenant_id|N|Y|Y|
-||server_id|N|Y|Y|
+|OpenStack API|Parameters|Optional?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--
+|Show server password|tenant_id|N|Y|
+||server_id|N|Y|
 
 ## Server metadata (servers, metadata)
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--
-|Create or replace metadata items|tenant_id|N|Y|Y|
-||server_id|N|Y|Y|
+|OpenStack API|Parameters|Optional?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--
+|Create or replace metadata items|tenant_id|N|Y|
+||server_id|N|Y|
 
 ## Flavors with extended attributes (flavors)
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--
-|List flavors|tenant_id|N|Y|Y|
-|Show flavor details|tenant_id|N|Y|Y|
-||flavor_id|N|Y|Y|
-|List flavors with details|tenant_id|N|Y|Y|
+|OpenStack API|Parameters|Optional?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--
+|List flavors|tenant_id|N|Y|
+|Show flavor details|tenant_id|N|Y|
+||flavor_id|N|Y|
+|List flavors with details|tenant_id|N|Y|
 
 ## Keypairs (keypairs)
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--
-|List keypairs|tenant_id|N|Y|Y|
-|Create or import keypair|tenant_id|N|Y|Y|
-||name|N|Y|Y|
-||type|Y|Y|Y|
-||public_key|Y|Y|Y|
-||user_id|Y|Y|Y|
-|Delete keypair|tenant_id|N|Y|Y|
-||keypair_name|N|Y|Y|
-|Show keypair details|tenant_id|N|Y|Y|
-||keypair_name|N|Y|Y|
+|OpenStack API|Parameters|Optional?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--
+|List keypairs|tenant_id|N|Y|
+|Create or import keypair|tenant_id|N|Y|
+||name|N|Y|
+||type|Y|Y|
+||public_key|Y|Y|
+||user_id|Y|Y|
+|Delete keypair|tenant_id|N|Y|
+||keypair_name|N|Y|
+|Show keypair details|tenant_id|N|Y|
+||keypair_name|N|Y|
 
 ## Quota class
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--
-|Show quota|tenant_id|N|Y|Y|
-||class_id|N|Y|Y|
-|Update quota|tenant_id|N|Y|Y|
-||class_id|N|Y|Y|
+|OpenStack API|Parameters|Optional?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--
+|Show quota|tenant_id|N|Y|
+||class_id|N|Y|
+|Update quota|tenant_id|N|Y|
+||class_id|N|Y|
 
 ## Quota sets
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--
-|Show default quotas|tenant_id|N|Y|Y|
+|OpenStack API|Parameters|Optional?|Hybrid Cloud Support?|Solution|
+|:--|:--|:--:|:--:|:--
+|Show default quotas|tenant_id|N|Y|
 
 # Main Process Analysis
 ## Basic Architecture
