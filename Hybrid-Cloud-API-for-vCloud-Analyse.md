@@ -145,7 +145,6 @@ Main process:
 - Find the base image in the vCloud Director.
 - Use the base image to create base vm in vCloud Director.
 - Start the base vm. When the base vm started, it will do initialization(Config the network, start the agent).
-- Find the associated tenant image in the provider cloud. If not find, download the image, and create the provider image from it.
 - Driver call the api to make the agent download the specified docker app image from the repository.
 - Create a new disk with the specified flavor for the base vm in vCloud Director.
 - Format the disk and mount the disk to the docker data path(/var/lib/docker/aufs).
@@ -155,6 +154,16 @@ Main process:
 
 ## Create Server With Volume
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP4.PNG)
+
+Main process:
+- Find the base image in the vCloud Director.
+- Use the base image to create base vm in vCloud Director.
+- Start the base vm. When the base vm started, it will do initialization(Config the network, start the agent).
+- Attach the disk to the base vm.
+- Mount the disk to the docker data path(/var/lib/docker/aufs).
+- Load the docker app image.
+- Run a docker app with the image.
+- Do the network config in the base vm, connect the network between the container and the vSwitch.
 
 ## Create Image From Server(Image Backend)
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP3.PNG)
