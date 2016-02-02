@@ -168,6 +168,9 @@ Main process:
 ## Create Image From Server(Image Backend)
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP3.PNG)
 
+Main process:
+- Call the api to the base vm, create a docker app image and save it in the base vm.
+- Create a new docker image with image file to the repository.
 
 # BLOCK STORAGE API
 vCloud only supports create/delete empty disk, attach/detach/resize disk, so it doesn't support backups and snapshots.
