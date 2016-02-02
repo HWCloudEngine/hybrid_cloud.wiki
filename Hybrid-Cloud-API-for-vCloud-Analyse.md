@@ -154,10 +154,10 @@ Main process:
 - Do the network config in the base vm, connect the network between the container and the vSwitch.
 
 ## Create Server With Volume
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP3.PNG)
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP4.PNG)
 
 ## Create Image From Server(Image Backend)
-![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP4.PNG)
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP3.PNG)
 
 
 # BLOCK STORAGE API
