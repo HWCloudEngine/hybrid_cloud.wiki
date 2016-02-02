@@ -46,145 +46,73 @@ Main process:
 - Create a new docker image with image file to the repository.
 
 # BLOCK STORAGE API
-vCloud only supports create/delete empty disk, attach/detach/resize disk, so it doesn't support backups and snapshots.
-## Volumes
 
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--|
-|Create volume|tenant_id|N|Y|Y||
-||availability_zone|Y|Y|Y||
-||source_volid|Y|Y|Y|Create/copy?|
-||consistencygroup_id|Y|N|N||
-||description|Y|Y|Y||
-||multiattach|Y|N|N||
-||snapshot_id|Y|Y|?|Check snapshots section|
-||size|N|Y|Y||
-||name|Y|Y|Y||
-||imageRef|Y|Y|Y||
-||volume_type|Y|N|Y||
-||metadata|Y|N|Y||
-|List|tenant_id|N|Y|Y||
-||sort|Y|Y|Y||
-||limit|Y|Y|Y||
-||marker|Y|Y|Y||
-|List with details|tenant_id|N|Y|Y||
-||sort|Y|Y|Y||
-||limit|Y|Y|Y||
-||marker|Y|Y|Y||
-|Show volume|tenant_id|N|Y|Y||
-||volume_id|N|Y|Y||
-|Delete volume|tenant_id|N|Y|Y||
-||volume_id|N|Y|Y||
-|Attach volume|tenant_id|N|Y|Y||
-||volume_id|N|Y|Y||
-||os-attach:instance_uuid|Y|Y|Y||
-||os-attach:host_name|Y|Y|Y||
-||os-attach:mountpoint|Y|Y|Y||
-|Upload volume|tenant_id|N|Y|?||
-||volume_id|N|Y|?||
-||os-volume_upload:image_name|N|Y|?||
-||os-volume_upload:container_format|Y|Y|?||
-||os-volume_upload:disk_format|Y|Y|?||
-||os-volume_upload:force|Y|Y|?||
-|Update volume|||N|N||
-|Show metadata|||N|Y||
-|Update metadata|||N|Y||
+[Block Storage API V2 Analysis](https://github.com/llhuii/hybrid_cloud_images/blob/master/cinder_api.pdf)
 
-## Quotas
 
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--|
-|Show quota|tenant_id|N|Y|Y|Openstack builtin|
-||tenant_id|N|Y|Y||
-||usage|Y|Y|Y||
-|Update quota|tenant_id|N|Y|Y||
-||tenant_id|N|Y|Y||
-||quota_set|N|Y|Y||
-||gigabytes|N|Y|Y||
-||snapshots|N|Y|Y||
-||volumes|N|Y|Y||
-|Get default|tenant_id|N|Y|Y||
-|Delete quota|tenant_id|N|Y|Y||
-||tenant_id|N|Y|Y||
-|Show for user|||N|N||
-|Show details for user|||N|N||
-|Update for user|||N|N||
-|Delete for user|||N|N||
+A specific base VM which offers file download/upload features is created when installing vCloud environment in order to vCloud volume data operations.
+##Create Volume
+![](https://github.com/llhuii/hybrid_cloud_images/blob/master/vCloud_Volume_0.png)
 
-## Backups
+#### From Snapshot
+1. Create an empty volume by vCloud api
+2. Attach the new volume into the specific VM by vCloud api
+3. Download snapshot into local file
+4. Upload snapshot into new volume path
+5. Detach the volume
 
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--|
-|Create backup|tenant_id|N|Y|?|By swift?|
-||backup|N|Y|?||
-||container|N|Y|?||
-||name|N|Y|?||
-||description|N|Y|?||
-||volume_id|N|Y|?||
-||incremental|Y|Y|?||
-|List backups|tenant_id|N|Y|?||
-||sort_key|Y|Y|?||
-||sort_dir|Y|Y|?||
-||limit|Y|Y|?||
-||marker|Y|Y|?||
-|List backups details|tenant_id|N|Y|?||
-||sort_key|Y|Y|?||
-||sort_dir|Y|Y|?||
-||limit|Y|Y|?||
-||marker|Y|Y|?||
-|Show backup|tenant_id|N|Y|?||
-||backup_id|N|Y|?||
-|Delete backup|tenant_id|N|Y|?||
-||backup_id|N|Y|?||
-|Restore backup|tenant_id|N|Y|?||
-||backup_id|N|Y|?||
-||restore|N|Y|?||
-||volume_id|Y|Y|?||
-||name|Y|Y|?||
-|Force-delete backup|tenant_id|N|Y|?||
-||backup_id|N|Y|?||
-||os-force_delete|N|Y|?||
+#### From Volume
+1. Create an empty volume by vCloud api
+2. Attach the new volume into the specific VM by vCloud api
+3. Attach the source volume into the specific VM by vCloud api
+4. In the specific VM, cp source volume into new volume
+5. Detach the two volumes by vCloud api
 
-## Snapshots
+#### From Image
+1. Create an empty volume by vCloud api
+2. Attach the new volume into the specific VM by vCloud api
+3. Download Image by glance api
+4. Convert qcow2 image into docker image format or docker image into raw format
+5. Upload the image content into volume
+6. Detach the volume by vCloud api
 
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--|
-|Create snapshot|tenant_id|N|Y|?|By deploying third storage driver on vCloud?|
-||snapshot|N|Y|?||
-||name|Y|Y|?||
-||description|Y|Y|?||
-||new_size|Y|Y|?||
-||volume_id|Y|Y|?||
-||force|Y|Y|?||
-|List snapshots|tenant_id|N|Y|?||
-||sort_key|Y|Y|?||
-||sort_dir|Y|Y|?||
-||limit|Y|Y|?||
-||marker|Y|Y|?||
-|List snapshots details|tenant_id|N|Y|?||
-|Show snapshot|tenant_id|N|Y|?||
-||snapshot_id|N|Y|?||
-|Delete snapshot|tenant_id|N|Y|?||
-||snapshot_id|N|Y|?||
-|Update snapshot|||N|?||
+#### From none
+Create an empty volume by vCloud api
 
-## Volume types
+## Volume Actions, Snapshot
+![](https://github.com/llhuii/hybrid_cloud_images/blob/master/vCloud_Volume_1.png)
+#### Attach Volume to Server
+1. Attach Volume into base VM by vCloud api
+1. Attach the device into the containter in base VM
 
-|OpenStack API|Parameters|Optional?|FusionSphere Support?|Hybrid Cloud Support?|Solution|
-|:--|:--|:--:|:--:|:--:|:--|
-|Create |tenant_id|N|N|Y||
-||name|Y|N|Y||
-||description|Y|N|Y||
-||is_public|Y|N|Y||
-||extra_specs|Y|N|Y||
-|List |tenant_id|N|Y|Y||
-|Show |tenant_id|N|N|Y||
-||volume_type_id|N|N|Y||
-|Delete|tenant_id|N|N|Y||
-||volume_type_id|N|N|Y||
-|Update|tenant_id|N|N|Y||
-||volume_type_id|N|N|Y||
-||name|Y|N|Y||
-||description|Y|N|Y||
-||is_public|Y|N|Y||
-||extra_specs|Y|N|Y||
+#### Detach Volume to Server
+1. Detach the device from the corresponding containter in base VM
+1. Detach Volume by vCloud api
+
+#### Upload into Image
+1. Attach Volume into the specific VM by vCloud api
+1. Convert into docker image format in the specific VM
+1. Download the docker image locally in compute node
+1. Upload into glance by glance api
+1. Detach the volume by vCloud api
+
+#### Create Volume Snapshot
+Same to create volume from volume
+
+## Backup
+![](https://github.com/llhuii/hybrid_cloud_images/blob/master/vCloud_Volume_2.png)
+#### Create Backup
+1. Attach volume to the specific VM
+1. Download volume into local file in computer node
+1. Upload backup by backup driver, e.g. openstack swift
+1. Detach the volume
+
+#### Restore Backup
+1. Create empty volume if not exists
+1. Attach the volume to the specific VM
+1. Download volume into local file in computer node
+1. Upload into the volume
+1. Detach the volume
+
+
+
