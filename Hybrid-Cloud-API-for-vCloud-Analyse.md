@@ -27,8 +27,8 @@
 ||personality|Y|Y|directly inject file
 ||block_device_mapping_v2|Y|Y|
 ||device_name|N|Y|
-||source_type|N|Y|only support volume
-||destination_type|N|Y|only support volume
+||source_type|N|Y|support volume/image/snapshot
+||destination_type|N|Y|support volume
 ||delete_on_termination|N|Y|
 ||guest_format|N|N|
 ||boot_index|N|Y|
