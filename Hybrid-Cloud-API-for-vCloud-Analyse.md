@@ -132,8 +132,26 @@
 ## Basic Architecture
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP1.PNG)
 
+- **Nova-Jacket-driver:** A nova-compute driver, responsible for creating vm, interact with the container running in the vm.
+- **Cinder-Jacket-driver:** A cinder-volume driver, responsible for creating volume, attach volume to the vm.
+- **Agent:** A agent running in the vm, accept the request from jacket driver and then interact with docker.
+- **Docker App Repository:** Store the docker application images for cascade openstack.
+
+
 ## Create Server With Image
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP2.PNG)
+
+Main process:
+- Find the base image in the vCloud Director.
+- Use the base image to create base vm in vCloud Director.
+- Start the base vm. When the base vm started, it will do initialization(Config the network, start the agent).
+- Find the associated tenant image in the provider cloud. If not find, download the image, and create the provider image from it.
+- Driver call the api to make the agent download the specified docker app image from the repository.
+- Create a new disk with the specified flavor for the base vm in vCloud Director.
+- Format the disk and mount the disk to the docker data path(/var/lib/docker/aufs).
+- Load the docker app image.
+- Run a docker app with the image.
+- Do the network config in the base vm, connect the network between the container and the vSwitch.
 
 ## Create Server With Volume
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP3.PNG)
