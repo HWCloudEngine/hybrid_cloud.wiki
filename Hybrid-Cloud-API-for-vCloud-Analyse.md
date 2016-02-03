@@ -1,14 +1,6 @@
 # Compute API
 [All Compute V2 Analysis](https://github.com/llhuii/hybrid_cloud_images/blob/master/nova_api.pdf)
-(Y:Release Support, Y1:Simple Verified Support)
-
-# Main Differences
-## Image
-- The image is docker app image, restored in the image repository.
-- If we create image from a running server in vCloud, we just save or export the docker app image.
-- If we create a volume from image, the volume will contain the docker graph directory, and 
-
-
+(Y:Release Support, Y1:Verified Support)
 
 # Main Process Analysis
 ## Basic Architecture
