@@ -2,7 +2,6 @@
 [All Compute V2 Analysis](https://github.com/llhuii/hybrid_cloud_images/blob/master/nova_api.pdf)
 (Y:Release Support, Y1:Verified Support)
 
-# Main Process Analysis
 ## Basic Architecture
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP1.PNG)
 
@@ -24,7 +23,7 @@ There are still some issues to be solve for this solution.
 - Image convert.
 - How to attach a volume to the docker app without rebooting?
 
-
+# Main Process Analysis
 ## Create Server With Image
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP2.PNG)
 
