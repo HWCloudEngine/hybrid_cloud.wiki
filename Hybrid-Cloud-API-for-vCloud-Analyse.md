@@ -1,6 +1,10 @@
 # Compute API
 [All Compute V2 Analysis](https://github.com/llhuii/hybrid_cloud_images/blob/master/nova_api.pdf)
 (Y:Release Support, Y1:Simple Verified Support)
+
+# Main Difference
+
+
 # Main Process Analysis
 ## Basic Architecture
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP1.PNG)
