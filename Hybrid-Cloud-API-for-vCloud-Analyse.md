@@ -14,6 +14,16 @@
 ## Solution Introduction in Brief
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP5.PNG)
 
+- Driver will create a base vm with agent running in it, later driver can control the docker through the agent.
+- A data volume(independent disk) will be created and attached to the base vm, its size is the associated vm flavor disk size.
+- Driver will config the root of the docker runtime to the data volume and download the docker app image to the base vm.
+- Load or import the docker app image to the docker, and run a new docker app.
+
+## Issues to be solve
+There are still some issues to be solve for this solution.
+- Image convert.
+- How to attach a volume to the docker app without rebooting?
+
 
 ## Create Server With Image
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP2.PNG)
