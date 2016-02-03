@@ -1,6 +1,6 @@
 # Compute API
 [All Compute V2 Analysis](https://github.com/llhuii/hybrid_cloud_images/blob/master/nova_api.pdf)
-
+(Y:Release Support, Y1:Simple Verified Support)
 # Main Process Analysis
 ## Basic Architecture
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP1.PNG)
@@ -113,6 +113,5 @@ Same to create volume from volume
 1. Download volume into local file in computer node
 1. Upload into the volume
 1. Detach the volume
-
 
 
