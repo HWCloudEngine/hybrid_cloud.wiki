@@ -129,4 +129,6 @@ Same to create volume from volume
 
 # Appdendix
 ## Shared storage in vCloud Director
-If we want to use the independent disks(volume) in vCloud Director, we should config the storage policy and use the shared storage. Otherwise, it can't be attached to other vm if they are not on the same host. Actually, VMware suggest we should use the shared storage and disable the local storage(http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2045534).
+If we want to use the independent disks(volume) in vCloud Director, we should config the storage policy and use the shared storage. Otherwise, it can't be attached to other vm if they are not on the same host. 
+
+Actually, VMware suggest we should use the shared storage and disable the local storage(http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2045534).
