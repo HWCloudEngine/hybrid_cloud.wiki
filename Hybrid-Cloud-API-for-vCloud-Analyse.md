@@ -11,6 +11,9 @@
 - **Agent:** A agent running in the vm, accept the request from jacket driver and then interact with docker.
 - **Docker App Repository:** Store the docker application images for cascade openstack.
 
+## Solution Introduction in Brief
+![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP5.PNG)
+
 
 ## Create Server With Image
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/MP2.PNG)
@@ -114,4 +117,3 @@ Same to create volume from volume
 1. Download volume into local file in computer node
 1. Upload into the volume
 1. Detach the volume
-
