@@ -2,7 +2,12 @@
 [All Compute V2 Analysis](https://github.com/llhuii/hybrid_cloud_images/blob/master/nova_api.pdf)
 (Y:Release Support, Y1:Simple Verified Support)
 
-# Main Difference
+# Main Differences
+## Image
+- The image is docker app image, restored in the image repository.
+- If we create image from a running server in vCloud, we just save or export the docker app image.
+- If we create a volume from image, the volume will contain the docker graph directory, and 
+
 
 
 # Main Process Analysis
@@ -117,5 +122,4 @@ Same to create volume from volume
 1. Download volume into local file in computer node
 1. Upload into the volume
 1. Detach the volume
-
 
