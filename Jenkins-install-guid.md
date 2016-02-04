@@ -7,7 +7,8 @@ export JAVA_HOME=YOUR JDK path
 export CLASSPATH=${JAVA_HOME}/lib
 export PATH=${JAVA_HOME}/bin:$PATH
 ```
-* You have to register a git account, And to be invited into Hybrid-Cloud Project
+* You have to register a git account, And to be invited into Hybrid-Cloud Project  
+
 ## 2. Installation Steps
 * Excute the command below by jenkins to generate a key pair into /var/lib/jenkins/.ssh/ 
 ```
