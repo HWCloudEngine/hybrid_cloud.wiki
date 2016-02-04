@@ -1,4 +1,4 @@
-#Gerrit user guide#
+#Gerrit brief user guide#
 ##gerrit web url
 gerrit web url: [http://202.96.135.238:8000](http://202.96.135.238:8000)
 ##register a user##
@@ -6,7 +6,7 @@ gerrit web url: [http://202.96.135.238:8000](http://202.96.135.238:8000)
 2. The administrator will register your username on gerrit server：
 htpasswd -b $gerrit_site/etc/passwd userName userPassword
 3. Set your email address and public ssh key
-type gerrit web url in the brower, and type your username and password:
+type gerrit web url in the brower, and type your username and password:  
 ![logon in](https://cloud.githubusercontent.com/assets/16913478/12810855/bef60c96-cb63-11e5-8bed-3a8f9c2967bf.png)
 
 Note that you could not sign out the gerrit, if you have other user logon in, please clear the cookie, restart the browser, and then logon in with the new username.
