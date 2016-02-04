@@ -3,18 +3,19 @@
 gerrit web url: [http://202.96.135.238:8000](http://202.96.135.238:8000)
 ##register a user##
 1. Provide your github username and a password to login in gerrit to the administrator, note that the username should be the same as your github’s, but the password should not.
-2. The administrator will register your username on gerrit server：
-htpasswd -b $gerrit_site/etc/passwd userName userPassword
+2. The administrator will register your username on gerrit server:  
+htpasswd -b $gerrit_site/etc/passwd userName userPassword  
 3. Set your email address and public ssh key
 type gerrit web url in the brower, and type your username and password:  
 ![logon in](https://cloud.githubusercontent.com/assets/16913478/12810855/bef60c96-cb63-11e5-8bed-3a8f9c2967bf.png)
 
 Note that you could not sign out the gerrit, if you have other user logon in, please clear the cookie, restart the browser, and then logon in with the new username.
 On the first logon in, you will read the page below, please register your email address and public ssh key as the guide. **Please note that the email address should be the same as your github’s.**
-![alt text](/path/to/img.jpg "register email and ssh-key")
+![register email and ssh-key](https://cloud.githubusercontent.com/assets/16913478/12811101/3da38432-cb65-11e5-93f8-03cbcb1b0487.png "register email and ssh-key")
 
-If you did not register email on the first logon, you can find the entry at the top right corner: $usernamesettingsContact Information & SSH Public Keys:
-![alt text](/path/to/img.jpg "how to register email & ssh-key")
+If you did not register email on the first logon, you can find the entry at the top right corner:  
+$username->settings->Contact Information & SSH Public Keys:
+![how to register email ssh-key](https://cloud.githubusercontent.com/assets/16913478/12811132/6f71a96c-cb65-11e5-8511-7f85bb6a6a32.jpg "how to register email & ssh-key")
 
 When you registered the email address, you will receive a confirm email from hybridcloud_a@sina.com, please login in your email box and click the confirm url.
 4. Ask the administrator to grant your access rights if necessary. You will get the PUSH and READ rights to /refs/for/refs/* by default.
@@ -23,7 +24,7 @@ When you registered the email address, you will receive a confirm email from hyb
 Install git-review plug-in [reference](https://www.mediawiki.org/wiki/Gerrit/git-review)：  
 ubuntu ：*sudo apt-get install git-review*  
 Windows：install git; install python 3.4.2 or 2.7.8 or upper version; and add python.exe and python scripts dir to the system parameter PATH; run git bash as administrator and run the install command: pip install git-review:  
-![alt text](/path/to/img.jpg "install git-review")
+![install git-review](https://cloud.githubusercontent.com/assets/16913478/12811262/4d9deb38-cb66-11e5-8503-6097524a067f.png "install git-review")
 
 ###Set the username and email when you first run the git:###
 ```
@@ -49,13 +50,13 @@ create the git-review configure file “.gitreview” at the root dir of git pro
 	defaultremote=gerrit  
 	defaultrebase=0  
 ```
-![alt text](/path/to/img.jpg "git-review config")
+![git-review config](https://cloud.githubusercontent.com/assets/16913478/12811280/68042f6e-cb66-11e5-99ec-03be25649fb4.jpg "git-review config")
 
 Run the command below to config your gerrit name, please do not add extra spaces:  
 ```
 	git review -s  
 ```  
-![alt text](/path/to/img.jpg "git-review config username")
+![git-review config username](https://cloud.githubusercontent.com/assets/16913478/12811293/82028ee2-cb66-11e5-9e60-2f5a22d5e58e.png "git-review config username")
 ###edit your codes and commit
 ```
 	git add .  
@@ -64,7 +65,7 @@ Run the command below to config your gerrit name, please do not add extra spaces
 ```
 ##Code review
 The reviewer will receive a notice email when the committer push a change to gerrit; and the reviewer can read the changes on gerrit web directly:  
-![alt text](/path/to/img.jpg "read changes on gerrit web")
+![read changes on gerrit web](https://cloud.githubusercontent.com/assets/16913478/12811318/a8aae8a0-cb66-11e5-80a9-b397d70728ee.png "read changes on gerrit web")
 
 Click the subject you can read the change below, and you will find the “reply” and “Code Review+2” icons. Click the “Code Review+2” to approve the change directly, or you can click the reply to do it more:  
 - -2	This shall not be merged  
