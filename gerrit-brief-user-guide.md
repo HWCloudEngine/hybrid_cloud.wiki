@@ -15,7 +15,7 @@ On the first logon in, you will read the page below, please register your email 
 
 If you did not register email on the first logon, you can find the entry at the top right corner:  
 $username->settings->Contact Information & SSH Public Keys:
-![how to register email ssh-key](https://cloud.githubusercontent.com/assets/16913478/12811132/6f71a96c-cb65-11e5-8511-7f85bb6a6a32.jpg "how to register email & ssh-key")
+![how to register email ssh-key](https://cloud.githubusercontent.com/assets/16913478/12812773/ee4b3c72-cb6e-11e5-9d3f-77642652ea2d.png "how to register email & ssh-key")
 
 When you registered the email address, you will receive a confirm email from hybridcloud_a@sina.com, please login in your email box and click the confirm url.
 4. Ask the administrator to grant your access rights if necessary. You will get the PUSH and READ rights to /refs/for/refs/* by default.
@@ -76,31 +76,31 @@ Click the subject you can read the change below, and you will find the “reply�
 
 For a change to be submittable, the latest patch set must have a +2 Looks good to me, approved in this category, and no -2 Do not submit.
 If you want others to review the change, please clock the “add…” icon and type their username or email address to add reviewers.**Please note that you’d better review the code in order (down to up by default), for the change will not be sync to github until you solve the conflicts.**  
-![alt text](/path/to/img.jpg "post a review")
+![post a review](https://cloud.githubusercontent.com/assets/16913478/12812805/233af7ba-cb6f-11e5-88d0-cc037eba6800.png "post a review")
 
 If approved you can find the submit icon, click it, the change will sync to github if there were no conflicts.  
-![alt text](/path/to/img.jpg "submit a change")
+![alt text](https://cloud.githubusercontent.com/assets/16913478/12812823/45327b68-cb6f-11e5-9b4f-95729f6f0666.png "submit a change")
 
 ##Add a comment
 Users can add comment to the change files, click the file under the “Files” item to open it:  
-![alt text](/path/to/img.jpg "open a change file")
+![alt text](https://cloud.githubusercontent.com/assets/16913478/12812845/61f25d40-cb6f-11e5-95d4-b05328591aa0.png "open a change file")
 
 Click the little yellow dictionary icon, type your comment in the input text field, and click “Save”:  
-![alt text](/path/to/img.jpg "add commnet to file")
+![add commnet to file](https://cloud.githubusercontent.com/assets/16913478/12812855/76d82848-cb6f-11e5-815b-3ca01a934e9d.png "add commnet to file")
 
 **Note that others could not read the comment now, you should post your review. You may mark the score as 0 if you have no opinion.**  
-![alt text](/path/to/img.jpg "post commnet")
+![post commnet](https://cloud.githubusercontent.com/assets/16913478/12812863/81415c14-cb6f-11e5-91cc-992d3247de28.pngg "post commnet")
 
 Other user can read the comment when he logon in:  
 
-![alt text](/path/to/img.jpg "read commnet")
+![read commnet](https://cloud.githubusercontent.com/assets/16913478/12812865/814324ea-cb6f-11e5-92ce-63a99bc2379f.png "read commnet")
 
 ##Grant access rights (administrator)
 ###Logon on gerrit as admin  
 ###Create project if necessary  
 
 For example, create a project of cloud_manager:  
-![alt text](/path/to/img.jpg "create cloud_manager project")
+![alt text](https://cloud.githubusercontent.com/assets/16913478/12812866/8144852e-cb6f-11e5-8b61-8af2104eb7e7.png "create cloud_manager project")
 
 Another way, you can create a project by command line:
 ```
@@ -116,22 +116,22 @@ then delete the project and clone a copy from github:
 	git clone git@github.com:Hybrid-Cloud/cloud_manager.git  
 ```  
 ###Create reviewer group
-![alt text](/path/to/img.jpg "create cloud_manager group")
+![create cloud_manager group](https://cloud.githubusercontent.com/assets/16913478/12812864/8142c888-cb6f-11e5-9000-8b1fdd1ca01f.png "create cloud_manager group")
 
 ###Add people to reviewer group  
 Find the group name by Peoplelist groupreviewers_for_cloud_manager, type the user name at Member item then click “Add”. Refresh the browser if you can not read the added username.  
-![alt text](/path/to/img.jpg "add people to group")
+![add people to group](https://cloud.githubusercontent.com/assets/16913478/12812868/81480348-cb6f-11e5-8673-685024b13f8a.png "add people to group")
 
 ###Grant the Code review and submit rights to reviewer group  
 Projects->list->cloud_manager->Edit->Add Reference  
-![alt text](/path/to/img.jpg "add reference1")
+![add reference1](https://cloud.githubusercontent.com/assets/16913478/12812869/816ab82a-cb6f-11e5-903e-34147383cbea.png "add reference1")
 
 Add ”Label Code-Review” & ”Submit” rights to ”reviewers_for_cloud_manager” group under “Reference: refs/heads/*”.  
 Grant ”Label Code-Review” right:  
-![alt text](/path/to/img.jpg "add Label Code-Review right")
+![add Label Code-Review right](https://cloud.githubusercontent.com/assets/16913478/12812870/816cbb20-cb6f-11e5-9665-3cc562e9e7b4.png "add Label Code-Review right")
 
 Grant “Submit” right:  
-![alt text](/path/to/img.jpg "add Label Submit right")  
+![add Label Submit right](https://cloud.githubusercontent.com/assets/16913478/12812873/81706978-cb6f-11e5-8bad-ef5c3ba556c9.png "add Label Submit right")  
 
 ###Common Reference and Access:  
 refs/heads/*:	same as github branches  
