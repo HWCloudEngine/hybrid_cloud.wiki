@@ -87,7 +87,7 @@ Click the subject you can read the change below, and you will find the “reply�
 - +2	Looks good to me, approved  
 
 For a change to be submittable, the latest patch set must have a +2 Looks good to me, approved in this category, and no -2 Do not submit.
-If you want others to review the change, please clock the “add…” icon and type their username or email address to add reviewers.**Please note that you’d better review the code in order (down to up by default), for the change will not be sync to github until you solve the conflicts.**  
+If you want others to review the change, please click the “add…” icon and type their username or email address to add reviewers.**Please note that you’d better review the code in order (down to up by default), for the change will not be sync to github until you solve the conflicts.**  
 ![post a review](https://cloud.githubusercontent.com/assets/16913478/12812805/233af7ba-cb6f-11e5-88d0-cc037eba6800.png "post a review")
 
 If approved you can find the submit icon, click it, the change will sync to github if there were no conflicts.  
@@ -101,7 +101,7 @@ Click the little yellow dictionary icon, type your comment in the input text fie
 ![add commnet to file](https://cloud.githubusercontent.com/assets/16913478/12812855/76d82848-cb6f-11e5-815b-3ca01a934e9d.png "add commnet to file")
 
 **Note that others could not read the comment now, you should post your review. You may mark the score as 0 if you have no opinion.**  
-![post commnet](https://cloud.githubusercontent.com/assets/16913478/12812863/81415c14-cb6f-11e5-91cc-992d3247de28.pngg "post commnet")
+![post commnet](https://cloud.githubusercontent.com/assets/16913478/12834830/9ff483f4-cbe5-11e5-9a02-a864e009f74c.png "post commnet")
 
 Other user can read the comment when he logon in:  
 
