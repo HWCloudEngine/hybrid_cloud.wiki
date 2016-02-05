@@ -62,7 +62,19 @@ Run the command below to config your gerrit name, please do not add extra spaces
 	git add .  
 	git commit –m “your commit”  
 	git review  
+```  
+If you'd like to submit changes to other branch in the same project, you should switch to the branch and then do it:
 ```
+        git branch -r   #check the remote branches
+        git checkout -b your_branch_name    #if the branch was not checkout to local dir yet, or ignore this command
+        git checkout your_branch_name    #switch to branch
+        git branch          #make sure you have switch to the right branch
+        #do some coding
+        git add .
+        git comment -m "comment"
+        git review your_branch_name
+```  
+
 ##Code review
 The reviewer will receive a notice email when the committer push a change to gerrit; and the reviewer can read the changes on gerrit web directly:  
 ![read changes on gerrit web](https://cloud.githubusercontent.com/assets/16913478/12811318/a8aae8a0-cb66-11e5-80a9-b397d70728ee.png "read changes on gerrit web")
