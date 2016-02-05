@@ -101,7 +101,7 @@ Click the little yellow dictionary icon, type your comment in the input text fie
 ![add commnet to file](https://cloud.githubusercontent.com/assets/16913478/12812855/76d82848-cb6f-11e5-815b-3ca01a934e9d.png "add commnet to file")
 
 **Note that others could not read the comment now, you should post your review. You may mark the score as 0 if you have no opinion.**  
-![post commnet](https://cloud.githubusercontent.com/assets/16913478/12834830/9ff483f4-cbe5-11e5-9a02-a864e009f74c.png "post commnet")
+![post commnet](https://cloud.githubusercontent.com/assets/16913478/12834892/3a8e5af2-cbe6-11e5-8a26-80dc1c27c5bd.png "post commnet")
 
 Other user can read the comment when he logon in:  
 
