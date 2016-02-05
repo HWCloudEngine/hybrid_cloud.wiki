@@ -112,8 +112,7 @@ Other user can read the comment when he logon in:
 ###Create project if necessary  
 
 For example, create a project of cloud_manager:  
-![alt text](https://cloud.githubusercontent.com/assets/16913478/12812866/8144852e-cb6f-11e5-8b61-8af2104eb7e7.png "create cloud_manager project")
-
+![alt text](https://cloud.githubusercontent.com/assets/16913478/12812866/8144852e-cb6f-11e5-8b61-8af2104eb7e7.png "create cloud_manager project")  
 Another way, you can create a project by command line:
 ```
 	ssh huawei@162.3.253.20  
