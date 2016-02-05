@@ -17,7 +17,7 @@ If you did not register email on the first logon, you can find the entry at the 
 $username->settings->Contact Information & SSH Public Keys:
 ![how to register email ssh-key](https://cloud.githubusercontent.com/assets/16913478/12812773/ee4b3c72-cb6e-11e5-9d3f-77642652ea2d.png "how to register email & ssh-key")
 
-When you registered the email address, you will receive a confirm email from hybridcloud_a@sina.com, please login in your email box and click the confirm url.
+When you registered the email address, you will receive a confirm email from hybridcloud_a@sina.com, please login in your email box and click the confirm url.  
 4. Ask the administrator to grant your access rights if necessary. You will get the PUSH and READ rights to /refs/for/refs/* by default.
 ##Submit the changes##
 ###git-review install and settings###
