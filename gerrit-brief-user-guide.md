@@ -13,12 +13,12 @@ Note that you could not sign out the gerrit, if you have other user logon in, pl
 On the first logon in, you will read the page below, please register your email address and public ssh key as the guide. **Please note that the email address should be the same as your github’s.**
 ![register email and ssh-key](https://cloud.githubusercontent.com/assets/16913478/12811101/3da38432-cb65-11e5-93f8-03cbcb1b0487.png "register email and ssh-key")
 
-If you did not register email on the first logon, you can find the entry at the top right corner:  
+If you did not find the upper page, you can find the entry at the top right corner:  
 $username->settings->Contact Information & SSH Public Keys:
 ![how to register email ssh-key](https://cloud.githubusercontent.com/assets/16913478/12812773/ee4b3c72-cb6e-11e5-9d3f-77642652ea2d.png "how to register email & ssh-key")
 
 When you registered the email address, you will receive a confirm email from hybridcloud_a@sina.com, please login in your email box and click the confirm url.  
-4. Ask the administrator to grant your access rights if necessary. You will get the PUSH and READ rights to /refs/for/refs/* by default.
+4. Ask the administrator to grant your access rights. Sent your login name to arthur.wangfeng@huawei.com and layu_lee@yahoo.com by email.
 ##Submit the changes##
 ###git-review install and settings###
 Install git-review plug-in [reference](https://www.mediawiki.org/wiki/Gerrit/git-review)：  
