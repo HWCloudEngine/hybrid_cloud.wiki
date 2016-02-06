@@ -2,14 +2,14 @@
 ##gerrit web url
 gerrit web url: [http://202.96.135.238:8000](http://202.96.135.238:8000)
 ##register a user##
-1. Provide your github username and a password to login in gerrit to the administrator, note that the username should be the same as your github’s, but the password should not.
-2. The administrator will register your username on gerrit server:  
-htpasswd -b $gerrit_site/etc/passwd userName userPassword  
+1. Open gerrit web url with the browser, click "Sign in":  
+![sign in](https://cloud.githubusercontent.com/assets/16913478/12864372/a218f208-ccc3-11e5-87dd-1093b8a02f59.png)  
+2. The web will be redirected to Github Sign in page:  
+![sign in with github account](https://cloud.githubusercontent.com/assets/16913478/12864386/1534d96e-ccc4-11e5-8949-bbdd2ca1b3a9.png)  
+Click the green icon of "Authorize application":  
+![authrize](https://cloud.githubusercontent.com/assets/16913478/12864422/944fac88-ccc4-11e5-8395-af56446b2e49.png)  
 3. Set your email address and public ssh key  
-open gerrit web url with the brower, and type your username and password:  
-![logon in](https://cloud.githubusercontent.com/assets/16913478/12810855/bef60c96-cb63-11e5-8bed-3a8f9c2967bf.png)
-
-Note that you could not sign out the gerrit, if you have other user logon in, please clear the cookie, restart the browser, and then logon in with the new username.
+Note that you could not sign out the gerrit, if you have other user logon in, please clear the cookie, restart the browser, and then logon in with the new account.
 On the first logon in, you will read the page below, please register your email address and public ssh key as the guide. **Please note that the email address should be the same as your github’s.**
 ![register email and ssh-key](https://cloud.githubusercontent.com/assets/16913478/12811101/3da38432-cb65-11e5-93f8-03cbcb1b0487.png "register email and ssh-key")
 
