@@ -44,4 +44,3 @@ apt-get install git-core
   After that you can test the connection form the jenkins server to github through the command "ssh -T git@github.com"(under the "jenkins" account). It means the Connectivity is ok when you can see the "Hi xxxxx! You've successfully ...."
   ![test_connection_to_git](https://cloud.githubusercontent.com/assets/16911542/13038444/e2da6194-d3cd-11e5-8c6e-7841d417c25b.jpg)
   Now your jenkins server can excute a github job.
-## 4. Job configration
