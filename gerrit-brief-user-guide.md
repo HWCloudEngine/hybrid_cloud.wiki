@@ -125,6 +125,7 @@ refs/heads/*
 - Push  
 - Push Merge Commit  
 - Create Reference  
+  
 It’s recommended that project owner do the synchronization.   
 Run the commands at your local working dir:  
 ```
