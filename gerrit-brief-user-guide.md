@@ -112,19 +112,33 @@ Other user can read the comment when he logon in:
 ###Create project if necessary  
 
 For example, create a project of cloud_manager:  
-![alt text](https://cloud.githubusercontent.com/assets/16913478/12812866/8144852e-cb6f-11e5-8b61-8af2104eb7e7.png "create cloud_manager project")  
+![create cloud_manager project](https://cloud.githubusercontent.com/assets/16913478/13132920/e7ea062e-d631-11e5-8a31-fa39d7117ae8.png "create cloud_manager project")  
 Another way, you can create a project by command line:
-```
+```  
 	ssh huawei@162.3.253.20  
 	su – gerrit  
 	cd  ~/gerrit_site/git/  
 	ssh -p 39418 admin@202.96.135.238 gerrit create-project –name cloud_manager  
 ```
-then delete the project and clone a copy from github:  
+When created a new project, you should synchronize the codes on Github at first. The user who push repository to Gerrit should have the rights below:  
+     * refs/heads/*
+      - Push
+      - Push Merge Commit
+      - Create Reference
+It’s recommended that project owner do the synchronization.   
+Run the commands at your local working dir:  
 ```
-	cd ~/gerrit_site/git/  
-	rm cloud_manger –rf  
-	git clone git@github.com:Hybrid-Cloud/cloud_manager.git  
+	cd ~/git/
+        git clone git@github.com:Hybrid-Cloud/cloud_manager.git
+        cd cloud_manager
+        vi .gitreview
+   ![cloud_manager git review config](https://cloud.githubusercontent.com/assets/16913478/13132923/f16d4738-d631-11e5-9ee0-b43449704cc1.png)  
+        git review –s #config git review
+        git branch –a  # list the branches
+        git push gerrit HEAD:refs/heads/master  #push master branch
+        git checkout branch_A   # push other branches
+        git push gerrit HEAD:refs/heads/branch_a
+        ……
 ```  
 ###Create reviewer group
 ![create cloud_manager group](https://cloud.githubusercontent.com/assets/16913478/12812864/8142c888-cb6f-11e5-9000-8b1fdd1ca01f.png "create cloud_manager group")
