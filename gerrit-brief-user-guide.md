@@ -121,18 +121,17 @@ Another way, you can create a project by command line:
 	ssh -p 39418 admin@202.96.135.238 gerrit create-project –name cloud_manager  
 ```
 When created a new project, you should synchronize the codes on Github at first. The user who push repository to Gerrit should have the rights below:  
-     * refs/heads/*
-      - Push
-      - Push Merge Commit
-      - Create Reference
+refs/heads/*  
+- Push  
+- Push Merge Commit  
+- Create Reference  
 It’s recommended that project owner do the synchronization.   
 Run the commands at your local working dir:  
 ```
 	cd ~/git/
         git clone git@github.com:Hybrid-Cloud/cloud_manager.git
         cd cloud_manager
-        vi .gitreview
-   ![cloud_manager git review config](https://cloud.githubusercontent.com/assets/16913478/13132923/f16d4738-d631-11e5-9ee0-b43449704cc1.png)  
+        vi .gitreview   
         git review –s #config git review
         git branch –a  # list the branches
         git push gerrit HEAD:refs/heads/master  #push master branch
@@ -140,6 +139,8 @@ Run the commands at your local working dir:
         git push gerrit HEAD:refs/heads/branch_a
         ……
 ```  
+   ![cloud_manager git review config](https://cloud.githubusercontent.com/assets/16913478/13132923/f16d4738-d631-11e5-9ee0-b43449704cc1.png)  
+
 ###Create reviewer group
 ![create cloud_manager group](https://cloud.githubusercontent.com/assets/16913478/12812864/8142c888-cb6f-11e5-9000-8b1fdd1ca01f.png "create cloud_manager group")
 
