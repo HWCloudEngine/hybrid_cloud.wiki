@@ -97,7 +97,7 @@ If approved you can find the submit icon, click it, the change will sync to gith
 Users can add comment to the change files, click the file under the “Files” item to open it:  
 ![alt text](https://cloud.githubusercontent.com/assets/16913478/12812845/61f25d40-cb6f-11e5-95d4-b05328591aa0.png "open a change file")
 
-Click the little yellow dictionary icon, type your comment in the input text field, and click “Save”:  
+Click the little yellow dictionary icon, or double click the line you want to commit on and then press C,type your comment in the input text field, and click “Save”:  
 ![add commnet to file](https://cloud.githubusercontent.com/assets/16913478/12812855/76d82848-cb6f-11e5-815b-3ca01a934e9d.png "add commnet to file")
 
 **Note that others could not read the comment now, you should post your review. You may mark the score as 0 if you have no opinion.**  
