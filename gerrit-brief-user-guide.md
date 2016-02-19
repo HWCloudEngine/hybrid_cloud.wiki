@@ -35,7 +35,7 @@ If you mistake the settings, you could use the command below to correct them:
 ```
 	git commit --amend --author='Your Name <you@example.com>'  
 ```
-Please make sure you have added the ssh public key of your local machine to you Github and Gerrit acounts;read the instruction in the previous chapter.  
+**Please make sure you have added the ssh public key of your local machine to your Github and Gerrit acounts;read the instruction in the previous chapter for reference.**  
 clone your project from github:  
 ```
 	cd $git_dir/  
@@ -64,7 +64,7 @@ Internally, this does the following:
 - installs the commit-msg hook  
 
 
-you may get a notice message below at the first time, type “yes" and confirm, for the config will checks whether accessing the remote repository works, you can also run the command below to check the accessing:  
+you may get a notice message below at the first time, type “yes" and confirm, for the config will checks whether accessing the remote repository works; you can also run the command below to check the accessing:  
 ```
       ssh -p 39418 your-git-name@202.96.135.238
 ```
@@ -77,7 +77,7 @@ type your gerrit name, please do not add extra spaces:
 	git commit –m “your commit”  
 	git review  
 ```  
-If you'd like to submit changes to other branch in the same project, you should switch to the branch and then do it:
+If you'd like to submit changes to other branch in the same project, you should switch to the branch and then do it(**We have modified Gerrit replication config which will push all the changes to "dev" branch**, so even if you submit the changes of master branch, the changes will be synced to "dev" branch in Github):
 ```
     git branch -r   #check the remote branches
     git checkout -b your_branch_name    #if the branch was not checkout to local dir yet, or ignore this command
