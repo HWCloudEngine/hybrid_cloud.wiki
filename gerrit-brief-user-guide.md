@@ -26,7 +26,7 @@ ubuntu ：*sudo apt-get install git-review*
 Windows：install git; install python 3.4.2 or 2.7.8 or upper version; and add python.exe and python scripts dir to the system parameter PATH; run git bash as administrator and run the install command: pip install git-review:  
 ![install git-review](https://cloud.githubusercontent.com/assets/16913478/12811262/4d9deb38-cb66-11e5-8503-6097524a067f.png "install git-review")
 
-###Set the username and email when you first run the git:###
+###Set the git username and email when you first run the git:###
 ```
 	git config --global user.email "you@example.com"  
 	git config --global user.name "Your Name"  
@@ -35,6 +35,7 @@ If you mistake the settings, you could use the command below to correct them:
 ```
 	git commit --amend --author='Your Name <you@example.com>'  
 ```
+Please make sure you have added the ssh public key of your local machine to you Github and Gerrit acounts;read the instruction in the previous chapter.  
 clone your project from github:  
 ```
 	cd $git_dir/  
@@ -52,10 +53,23 @@ edit git-review config file **/etc/git-review/git-review.conf**, (another way, c
 ```
 ![git-review config](https://cloud.githubusercontent.com/assets/16913478/12811280/68042f6e-cb66-11e5-99ec-03be25649fb4.jpg "git-review config")
 
-Run the command below to config your gerrit name, please do not add extra spaces:  
+Run the command below to config git review:  
 ```
 	git review -s  
 ```  
+Internally, this does the following:  
+- checks whether accessing the remote repository works
+- if it doesn't, asks for a username and tries again
+- creates a remote called 'gerrit' that points to gerrit
+- installs the commit-msg hook  
+
+
+you may get a notice message below at the first time, type “yes" and confirm, for the config will checks whether accessing the remote repository works, you can also run the command below to check the accessing:  
+```
+      ssh -p 39418 your-git-name@202.96.135.238
+```
+![image](https://cloud.githubusercontent.com/assets/16913478/13163272/a86358ba-d6e6-11e5-954f-2691f092d3cb.png)
+type your gerrit name, please do not add extra spaces:  
 ![git-review config username](https://cloud.githubusercontent.com/assets/16913478/12811293/82028ee2-cb66-11e5-9e60-2f5a22d5e58e.png "git-review config username")
 ###edit your codes and commit
 ```
