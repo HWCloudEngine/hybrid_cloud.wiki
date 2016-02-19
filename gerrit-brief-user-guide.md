@@ -150,8 +150,8 @@ Run the commands at your local working dir:
         git review –s #config git review
         git branch –a  # list the branches
         git push gerrit HEAD:refs/heads/master  #push master branch
-        git checkout branch_A   # push other branches
-        git push gerrit HEAD:refs/heads/branch_a
+        # push other branches
+        git push gerrit remotes/origin/branch_a:refs/heads/branch_a
         ……
 ```  
    ![cloud_manager git review config](https://cloud.githubusercontent.com/assets/16913478/13132923/f16d4738-d631-11e5-9ee0-b43449704cc1.png)  
