@@ -21,7 +21,7 @@ The Working Flow
 
 ###Main Blocks###
 
-![working_flow_blocks](https://cloud.githubusercontent.com/assets/6645169/12047557/5d13265c-af08-11e5-9814-a393f67b51d3.png)
+![working_flow_blocks](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/master/doc/ci/ci_flow.png)
 
 
 
