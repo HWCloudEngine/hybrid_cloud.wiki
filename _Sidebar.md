@@ -56,4 +56,6 @@
  - [[CI Test Report | CI Test Report]]
  - [[Storage Gateway Performance Test Report| Storage Gateway Performance Test Report]]
 - Env/CI
+ - [[How to work with Hybrid Cloud CI | How to work with Hybrid Cloud CI]]
  - [[How to use gerrit to review codes/documents | gerrit brief user guide]]
+ 
