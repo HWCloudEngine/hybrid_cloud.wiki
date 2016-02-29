@@ -77,7 +77,7 @@ type your gerrit name, please do not add extra spaces:
 	git commit –m “your commit”  
 	git review  
 ```  
-If you'd like to submit changes to other branch in the same project, you should switch to the branch and then do it(**We have modified Gerrit replication config which will push all the changes to "dev" branch**, so even if you submit the changes of master branch, the changes will be synced to "dev" branch in Github):
+If you'd like to submit changes to other branch in the same project, you should switch to the branch and then do it(**Normally you need submit the changes to the default branch "Master", the submits to other branch may fail**):
 ```
     git branch -r   #check the remote branches
     git checkout -b your_branch_name    #if the branch was not checkout to local dir yet, or ignore this command
