@@ -66,7 +66,7 @@ Internally, this does the following:
 
 you may get a notice message below at the first time, type “yes" and confirm, for the config will checks whether accessing the remote repository works; you can also run the command below to check the accessing:  
 ```
-      ssh -p 39418 your-git-name@202.96.135.238
+      ssh -vv -p 39418 your-git-name@202.96.135.238
 ```
 ![image](https://cloud.githubusercontent.com/assets/16913478/13163272/a86358ba-d6e6-11e5-954f-2691f092d3cb.png)
 type your gerrit name, please do not add extra spaces:  
