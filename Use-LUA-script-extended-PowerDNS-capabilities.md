@@ -14,7 +14,9 @@ postresolve钩子在递归查询结束之后，结果返回给客户端之前被
 nxdomain钩子和nxdomain钩子有点类似，但nxdomain钩子是在域名存在，但没有这个查询类型的时候生效。
 
 使用preresolve钩子可以实现智能GEO DNS解析：
+
 function preresolve ( remoteip, domain, qtype )
+
     pdnslog("a test message.. received query "..domain.." from "..remoteip.." on "..getlocaladdress());
     ret={}
     if qtype ~= pdns.A then return -1, ret end --非A记录查询跳过，后端查询
@@ -26,6 +28,6 @@ function preresolve ( remoteip, domain, qtype )
             return 0, ret
         else
             setvariable()
-            return -1, ret 
+            return -1, ret
         end
     end
