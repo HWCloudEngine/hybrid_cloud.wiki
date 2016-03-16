@@ -192,3 +192,7 @@ Push Merge Commits:	The Push Merge Commit access right permits the user to uploa
 Read:	The Read category controls visibility to the project’s changes, comments, code diffs, and Git access over SSH or HTTP. A user    must have this access granted in order to see a project, its changes, or any of its data.  
 Submit:	This category permits users to submit changes.Submitting a change causes it to be merged into the destination branch as soon     as possible, making it a permanent part of the project’s history.  
 Code-Review:	For a change to be submittable, the latest patch set must have a +2 Looks good to me, approved in this category, and    no -2 Do not submit. Thus -2 on any patch set can block a submit, while +2 on the latest patch set can enable it.
+
+Ref:
+===
+ [how to use gerrit](https://www.mediawiki.org/wiki/Gerrit/Tutorial)
