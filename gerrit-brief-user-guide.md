@@ -41,12 +41,12 @@ clone your project from github:
 	cd $git_dir/  
 	git clone git@github.com:toddyLee/gerritTest.git  
 ```  
-edit git-review config file **/etc/git-review/git-review.conf**, (another way, create the git-review configure file “.gitreview” at the root dir of git project), add the code below to the config file; set the project and defaultbranch according to your working project, and please do not change the host/port in the file:  
+edit git-review config file **/etc/git-review/git-review.conf**, (another way, create the git-review configure file “.gitreview” at the root dir of git project), add the code below to the config file; set the project and defaultbranch according to your working project, and please do not change the host/port in the file,**the Hybrid-Cloud project should contain its Parent directory,for example,project=Hybrid-Cloud/jacket**:  
 ```
 	[gerrit]  
 	host=202.96.135.238  
 	port=39418  
-	project=Hybrid-Cloud/jacket 
+	project=gerritTest 
 	defaultbranch=master  
 	defaultremote=gerrit  
 	defaultrebase=0  
