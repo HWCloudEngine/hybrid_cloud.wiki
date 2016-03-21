@@ -46,7 +46,7 @@ edit git-review config file **/etc/git-review/git-review.conf**, (another way, c
 	[gerrit]  
 	host=202.96.135.238  
 	port=39418  
-	project=gerritTest  
+	project=Hybrid-Cloud/jacket 
 	defaultbranch=master  
 	defaultremote=gerrit  
 	defaultrebase=0  
