@@ -9,8 +9,8 @@
 |Docker restart container|Default|Container restart, startup scripts started|
 || --cap-add SYS_ADMIN|Container restart, startup scripts started|
 ||--privileged|Container restart, startup scripts started|
-|Date|Default|UTC time, Can't update host time|
-||-v /etc/localtime:/etc/localtime:ro|same with Host time|
-||--privileged|Can update time, i.e. host time|
+|Date|Default|UTC time and timezone, but users can't set time in container|
+||-v /etc/localtime:/etc/localtime:ro|keep the same time and timezone with Host time, but users can't set time in container|
+||--privileged|keep the same time and timezone with Host time, users can set time in container, and at the same time, host'time is also changed|
 |Disk view|Default|Can't see host disks|
 ||--privileged|Can see all host disks|
