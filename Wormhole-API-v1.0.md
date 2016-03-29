@@ -1,5 +1,22 @@
 # Wormhole API v1.0
 
+###GET           _/v1.0/container/status_            **Query the container status**
+
+Normal response codes: 200
+
+#### No Request parameters
+
+#### Response parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|status|plain|xsd:string|status of the container: 0 ==> Created, 1 ==> Up, 2 plus ==> Exited (exited code + 2)
+
+Response body:
+>
+    {
+      "status": 0
+    }
+
 ###POST           _/v1.0/container/create_            **Create the container**
 
 Normal response codes: 204
@@ -228,27 +245,7 @@ Request body:
       }
     }
 
-###GET           _/v1.0/volumes_            **List all device of the VM host**
-
-Normal response codes: 200
-
-Error response codes: 500
-
-#### No Request parameters
-
-#### Response parameters
-|Parameter|Style|Type|Description|
-|:--|:--|:--|:--|:--
-|devices|plain|xsd:list|All devices in the VM host.
-
-
-Response body:
->
-    {
-      "devices": [ "/dev/sda", "/dev/sdb", "/dev/sde" ]
-    }
-
-###POST           _/v1.0/volumes/attach_            **attach a volume for the container**
+###POST           _/v1.0/container/attach-volume_            **attach a volume for the container**
 
 Normal response codes: 204
 
@@ -271,7 +268,7 @@ Request body:
       "mount_device": "/dev/sde",
     }
  
-###POST           _/v1.0/volumes/detach_            **detach a volume**
+###POST           _/v1.0/container/detach-volume_            **detach a volume**
 
 Normal response codes: 204
 
@@ -288,6 +285,27 @@ Request body:
 >
     {
       "volume": "3ea62deb-aab5-4688-bd29-e195a91e5794",
+    }
+
+
+###GET           _/v1.0/volumes_            **List all device of the VM host**
+
+Normal response codes: 200
+
+Error response codes: 500
+
+#### No Request parameters
+
+#### Response parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|devices|plain|xsd:list|All devices in the VM host.
+
+
+Response body:
+>
+    {
+      "devices": [ "/dev/sda", "/dev/sdb", "/dev/sde" ]
     }
 
 ###POST           _/v1.0/volumes/clone_            **clone a volume**
