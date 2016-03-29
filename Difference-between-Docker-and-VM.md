@@ -13,4 +13,4 @@
 ||-v /etc/localtime:/etc/localtime:ro|keep the same time and timezone with Host time, but users can't set time in container|
 ||--privileged|keep the same time and timezone with Host time, users can set time in container, and at the same time, host'time is also changed|
 |Disk view|Default|Can't see host disks|
-||--privileged|Can see all host disks|
+||--privileged|Can operate all disks in host|
