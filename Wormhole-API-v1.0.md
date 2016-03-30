@@ -9,12 +9,12 @@ Normal response codes: 200
 #### Response parameters
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
-|status|plain|xsd:string|status of the container: 0 ==> Created, 1 ==> Up, 2 plus ==> Exited (exited code + 2)
+|status|plain|xsd:string|status of the container.
 
 Response body:
 >
     {
-      "status": 0
+      "status": "Up 7 days"
     }
 
 ###POST           _/v1.0/container/create_            **Create the container**
@@ -26,15 +26,25 @@ Error response codes: 404, 500
 #### Request parameters
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
-|image_name|plain|xsd:stringThe image name.
-|volume_id(Optional)|plain|xsd:string|The source volume id if create VM from volume.
+|image_name|plain|xsd:string|The image name.
+|root_volume_id(Optional)|plain|xsd:string|The source volume id if create VM from volume.
+|network_info(Optional)|plain|xsd:dict|The network info, check openstack for details.
+|block_device_mapping(Optional)|plain|xsd:dict|The block device mapping, check openstack for details.
+|admin_password(Optional)|plain|xsd:dict|The root password(plain).
+|inject_files(Optional)|plain|xsd:list|The inject files.
+
 
 #### No Response parameters
 
 Request body:
 >
     {
-        "image_name": "ubuntu-upstart"
+        "image_name": "ubuntu-upstart",
+        "admin_password": "root123",
+        "inject_files": [
+                           ("/opt/myfile_with_absolute_path" : "the plain content"),
+                           ("/opt/myfile" : "the plain content")
+                        ],
     }
 
 
@@ -47,8 +57,8 @@ Error response codes: 404, 500
 #### Request parameters
 |Parameter|Style|Type|Description|
 |:--|:--|:--|:--|:--
-|network_info(Optional)|plain|xsd:dict|The network info, check openstack for details.
-|block_device_mapping(Optional)|plain|xsd:dict|The block device mapping, check openstack for details.
+|network_info(Optional)|plain|xsd:dict|The network info.
+|block_device_mapping(Optional)|plain|xsd:dict|The block device mapping.
 
 #### No Response parameters
 
@@ -144,6 +154,26 @@ Error response codes: 404, 500
 
 #### No Response parameters
 
+###POST           _/v1.0/container/pause_            **Pause the container**
+
+Normal response codes: 204
+
+Error response codes: 404, 500
+
+#### No Request parameters
+
+#### No Response parameters
+
+###POST           _/v1.0/container/unpause            **Unpause the container**
+
+Normal response codes: 204
+
+Error response codes: 404, 500
+
+#### No Request parameters
+
+#### No Response parameters
+
 ###POST           _/v1.0/container/inject-files_            **Inject multiple files into the container**
 
 Normal response codes: 204
@@ -161,9 +191,28 @@ Request body:
 >
     {
         "inject_files": [
-          ("/opt/myfile_with_absolute_path" : "the content encoded with base64"),
-          ("/opt/myfile" : "the content encoded with base64"),
+          ("/opt/myfile_with_absolute_path" : "the plain content"),
+          ("/opt/myfile" : "the plain content"),
           ]
+    }
+
+###POST           _/v1.0/container/admin-password_            **Change the root password**
+
+Normal response codes: 204
+
+Error response codes: 404, 500
+
+#### Request parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|inject_files|plain|xsd:list|The inject files.
+
+#### No Response parameters
+
+Request body:
+>
+    {
+        "admin_password": "password encoded with base64"
     }
 
 ###POST           _/v1.0/container/attach-interface_            **attach an interface into the container**
@@ -287,6 +336,51 @@ Request body:
       "volume": "3ea62deb-aab5-4688-bd29-e195a91e5794",
     }
 
+###GET           _/v1.0/container/console-output_            **Get the container logs**
+
+Normal response codes: 200
+
+#### No Request parameters
+
+#### Response parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|logs|plain|xsd:string|status of the container.
+
+Response body:
+>
+    {
+      "logs": ""
+    }
+
+###POST           _/v1.0/container/create-image_            **Create an image from the container**
+
+Normal response codes: 200
+
+Error response codes: 404, 500
+
+#### Request parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|image_name|plain|xsd:string|The image name.
+|image_id|plain|xsd:string|The image id.
+
+
+#### Response parameters
+|Parameter|Style|Type|Description|
+|:--|:--|:--|:--|:--
+|task_id|plain|xsd:string|The task id.
+
+Request body:
+>
+    {
+        "image_name": "ubuntu-upstart",
+        "image_id": "1fde-99",
+    }
+
+Response body:
+>
+    { "task_id": "0" }
 
 ###GET           _/v1.0/volumes_            **List all device of the VM host**
 
@@ -334,7 +428,7 @@ Request body:
       "src_vref": { "id" : "fbcf278e-843f-4d30-9db3-62c443823102", "size" : "3" } 
     }
 
-Response text:
+Response body:
 >
     { "task_id": "0" }
 
