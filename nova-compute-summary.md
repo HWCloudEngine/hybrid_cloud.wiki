@@ -126,17 +126,22 @@
 
 
 ## build_and_run_instance:
-	1. notify_about_instance_usage: use notifier rpc
-	2. resource_tracker.instance_claim: claim resource of the host
-	3. _validate_instance_group_policy
-	4. _build_resources: allocate network, verify bdms.
-	5. driver.spawn
 
 [VM state](https://wiki.openstack.org/wiki/VMState) transform during build_and_run_instance:
 
 	vm_state:    BUILDING      BUILDING    BUILDING     BUILDING              BUILDING     ACTIVE
 	task_state:  SCHEDULING    None        NETWORKING   BLOCK_DEVICE_MAPPING  SPAWNING     None
-	power_state: None          None        None         None                  None         RUNNING (call driver.get_info)
+	power_state: None          None        None         None                  None         RUNNING(call driver.get_info)
+
+Steps:
+
+	1. update state(task state=>None), decode inject files
+	2. notify_about_instance_usage(create.start, use notifier rpc)
+	3. resource_tracker.instance_claim(claim resource of the host)
+	4. _validate_instance_group_policy
+	5. _build_resources: allocate network(NETWORKING), verify bdms(BLOCK_DEVICE_MAPPING).
+	6. driver.spawn
+	7. update state: _notify_about_instance_usage(create.end)
 
 ## Periodic tasks:
 	1. _auto_update_vm_tools_of_instances ==> Upgrade vmtools
