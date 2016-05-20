@@ -132,7 +132,13 @@
 	4. _build_resources: allocate network, verify bdms.
 	5. driver.spawn
 
-## periodic tasks:
+[VM state](https://wiki.openstack.org/wiki/VMState) transform during build_and_run_instance:
+
+	vm_state:    BUILDING      BUILDING    BUILDING     BUILDING              BUILDING     ACTIVE
+	task_state:  SCHEDULING    None        NETWORKING   BLOCK_DEVICE_MAPPING  SPAWNING     None
+	power_state: None          None        None         None                  None         RUNNING (call driver.get_info)
+
+## Periodic tasks:
 	1. _auto_update_vm_tools_of_instances ==> Upgrade vmtools
 	2. _run_emulatorpin_update ==> supports_emulatorpin_update capabilities
 	3. pull_instances_with_exceptional_state ==> Pull instances with power_state is shutdown and vm_state is error because storage node initialization delay
