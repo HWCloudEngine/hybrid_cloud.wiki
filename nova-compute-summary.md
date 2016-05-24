@@ -1,33 +1,47 @@
 ##Nova compute rpc api:
 
-### Instance actions:
+### Build Instance:
      def build_and_run_instance(self, ctxt, instance, host, image, request_spec,
+     def run_instance(self, ctxt, instance, host, request_spec,   # deprecated
+
+
+### [Start/stop instance](http://docs.openstack.org/user-guide/cli_stop_and_start_an_instance.html)
+
      def start_instance(self, ctxt, instance):
-     def run_instance(self, ctxt, instance, host, request_spec,
      def stop_instance(self, ctxt, instance, do_cast=True):
-     def reboot_instance(self, ctxt, instance, block_device_info,  
-
-     def suspend_instance(self, ctxt, instance):
-     def resume_instance(self, ctxt, instance):
-
-     def soft_delete_instance(self, ctxt, instance, reservations=None):
-     def terminate_instance(self, ctxt, instance, bdms, reservations=None):
 
      def pause_instance(self, ctxt, instance):
      def unpause_instance(self, ctxt, instance):
 
-     def backup_instance(self, ctxt, instance, image_id, backup_type,
-     def restore_instance(self, ctxt, instance):  
+     def suspend_instance(self, ctxt, instance):
+     def resume_instance(self, ctxt, instance):
 
-     def snapshot_instance(self, ctxt, instance, image_id):
+     def shelve_instance(self, ctxt, instance, image_id=None):
+     def shelve_offload_instance(self, ctxt, instance):
+     def unshelve_instance(self, ctxt, instance, host, image=None,
 
-### Rescue instance:
+### [Reboot instance](http://docs.openstack.org/user-guide/cli_reboot_an_instance.html):
+
+     def reboot_instance(self, ctxt, instance, block_device_info,  
+
      def rescue_instance(self, ctxt, instance, rescue_password,
      def unrescue_instance(self, ctxt, instance):
 
      def rebuild_instance(self, ctxt, instance, new_pass, injected_files,
 
-### Resize instance:
+### Delete instance
+     def soft_delete_instance(self, ctxt, instance, reservations=None):
+     def terminate_instance(self, ctxt, instance, bdms, reservations=None):
+
+### Backup instance
+
+     def backup_instance(self, ctxt, instance, image_id, backup_type,
+     def restore_instance(self, ctxt, instance):  
+
+### [Snapshot instance](http://docs.openstack.org/openstack-ops/content/snapshots.html)
+     def snapshot_instance(self, ctxt, instance, image_id):
+
+### [Resize instance](http://docs.openstack.org/user-guide/cli_change_the_size_of_your_server.html):
      def prep_resize(self, ctxt, image, instance, instance_type, host,
      def confirm_resize(self, ctxt, instance, migration, host,
      def finish_resize(self, ctxt, instance, migration, image, disk_info,
@@ -35,11 +49,6 @@
      def resize_instance(self, ctxt, instance, migration, image, instance_type,
      def revert_resize(self, ctxt, instance, migration, host,
 
-
-### Shelve instance:
-     def shelve_instance(self, ctxt, instance, image_id=None):
-     def shelve_offload_instance(self, ctxt, instance):
-     def unshelve_instance(self, ctxt, instance, host, image=None,
 
 ### Network related:
      def attach_interface(self, ctxt, instance, network_id, port_id,
