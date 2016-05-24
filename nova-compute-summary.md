@@ -4,6 +4,8 @@
      def build_and_run_instance(self, ctxt, instance, host, image, request_spec,
      def run_instance(self, ctxt, instance, host, request_spec,   # deprecated
 
+     def rebuild_instance(self, ctxt, instance, new_pass, injected_files,
+
 
 ### [Start/stop instance](http://docs.openstack.org/user-guide/cli_stop_and_start_an_instance.html)
 
@@ -26,8 +28,6 @@
 
      def rescue_instance(self, ctxt, instance, rescue_password,
      def unrescue_instance(self, ctxt, instance):
-
-     def rebuild_instance(self, ctxt, instance, new_pass, injected_files,
 
 ### Delete instance
      def soft_delete_instance(self, ctxt, instance, reservations=None):
