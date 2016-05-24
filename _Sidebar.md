@@ -28,7 +28,7 @@
  - [[API Framework Selection Analyse| API Framework Selection Analyse]]
  - [[Difference between Docker and VM| Difference between Docker and VM]]
  - [[Hybrid VM Issues|Hybrid VM Issues]]
- - [[nova compute summary|nova compute summary]]
+ - [[Nova Compute Summary|nova compute summary]]
 - Solution Design
  - [[AWS Jacket | AWS Jacket]]
  - [[vCloud Jacket | vCloud Jacket]]
