@@ -152,22 +152,24 @@ Steps:
 	6. driver.spawn
 	7. update state: _notify_about_instance_usage(create.end)
 
-## Periodic tasks:
+## [Periodic tasks](https://github.com/Hybrid-Cloud/hybrid_cloud/wiki/NovaCompute-%E5%90%8E%E5%8F%B0%E4%BB%BB%E5%8A%A1%E5%88%86%E6%9E%90):
 	1. _auto_update_vm_tools_of_instances ==> Upgrade vmtools
 	2. _run_emulatorpin_update ==> supports_emulatorpin_update capabilities
 	3. pull_instances_with_exceptional_state ==> Pull instances with power_state is shutdown and vm_state is error because storage node initialization delay
 	4. _cycle_change_vnc_passwd  ==> supports_vnc_passwd # change the vnc password when it is expired
 
-	5. _poll_rebooting_instances ==> reboot timeout check
-	6. _poll_rescued_instances ==> rescue_timeout  
-	7. _poll_unconfirmed_resizes ==> Automatically confirming migration http://docs.openstack.org/user-guide/cli_change_the_size_of_your_server.html
-	8. _poll_shelved_instances ==> shelve offload instance http://docs.openstack.org/user-guide/cli_stop_and_start_an_instance.html
-	9. _instance_usage_audit ==> instance usage audit
-	10. _poll_bandwidth_usage ==> Updating bandwidth usage cache objects.BandwidthUsage
-	11. _poll_volume_usage ==> Updates the volume usage 
-	12. _sync_power_states ==> Align power states between the database and the hypervisor
-	13. _reclaim_queued_deletes ==> Reclaim instances that are queued for deletion
-	14. update_available_resource ==> Periodic process that keeps that the compute host's understanding of resource availability and usage in sync with the underlying hypervisor
-	15. _cleanup_running_deleted_instances ==> CONF.running_deleted_instance_action, Cleanup any instances which are erroneously still running after having been deleted.
-	16. _run_image_cache_manager_pass ==> CONF.image_cache_manager_interval, CONF.image_cache_manager_interval
-	17. _run_pending_deletes ==> CONF.instance_delete_interval, Retry any pending instance file deletes.
+	5. _check_instance_build_time ==> timeout for instance build
+	6. _heal_instance_info_cache ==> update db table instance_info_caches
+	7. _poll_rebooting_instances ==> reboot timeout check
+	8. _poll_rescued_instances ==> rescue_timeout  
+	9. _poll_unconfirmed_resizes ==> Automatically confirming migration http://docs.openstack.org/user-guide/cli_change_the_size_of_your_server.html
+	10. _poll_shelved_instances ==> shelve offload instance http://docs.openstack.org/user-guide/cli_stop_and_start_an_instance.html
+	11. _instance_usage_audit ==> instance usage audit, db table task_log
+	12. _poll_bandwidth_usage ==> Updating bandwidth usage cache objects.BandwidthUsage, db table bw_usage_cache
+	13. _poll_volume_usage ==> Updates the volume usage, db table volume_usage_cache
+	14. _sync_power_states ==> Align power states between the database and the hypervisor
+	15. _reclaim_queued_deletes ==> Reclaim instances that are queued for deletion
+	16. update_available_resource ==> Periodic process that keeps that the compute host's understanding of resource availability and usage in sync with the underlying hypervisor
+	17. _cleanup_running_deleted_instances ==> CONF.running_deleted_instance_action, Cleanup any instances which are erroneously still running after having been deleted.
+	18. _run_image_cache_manager_pass ==> CONF.image_cache_manager_interval, CONF.image_cache_manager_interval
+	19. _run_pending_deletes ==> CONF.instance_delete_interval, Retry any pending instance file deletes.
