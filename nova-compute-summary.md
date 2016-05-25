@@ -31,14 +31,13 @@
 
 ### Delete instance
      def soft_delete_instance(self, ctxt, instance, reservations=None):
+     def restore_instance(self, ctxt, instance):  
      def terminate_instance(self, ctxt, instance, bdms, reservations=None):
 
-### Backup instance
+### Backup/snapshot instance
 
      def backup_instance(self, ctxt, instance, image_id, backup_type,
-     def restore_instance(self, ctxt, instance):  
 
-### [Snapshot instance](http://docs.openstack.org/openstack-ops/content/snapshots.html)
      def snapshot_instance(self, ctxt, instance, image_id):
 
 ### [Resize instance](http://docs.openstack.org/user-guide/cli_change_the_size_of_your_server.html):
