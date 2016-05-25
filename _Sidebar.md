@@ -29,6 +29,7 @@
  - [[Difference between Docker and VM| Difference between Docker and VM]]
  - [[Hybrid VM Issues|Hybrid VM Issues]]
  - [[Nova Compute Summary|nova compute summary]]
+ - [[Nova Conductor Summary|nova conductor summary]]
 - Solution Design
  - [[AWS Jacket | AWS Jacket]]
  - [[vCloud Jacket | vCloud Jacket]]
