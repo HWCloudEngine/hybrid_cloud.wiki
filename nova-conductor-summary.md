@@ -18,3 +18,8 @@
      def object_action(self, context, objinst, objmethod, args, kwargs):
      def object_backport_versions(self, context, objinst, object_versions):
 
+
+How to (not) use it?
+If you decide not to, put the following in your nova.conf on each compute node:
+     [conductor]
+     use_local=true
