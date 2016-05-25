@@ -18,6 +18,3 @@
      def object_action(self, context, objinst, objmethod, args, kwargs):
      def object_backport_versions(self, context, objinst, object_versions):
 
-##Nova conductor Manager:
-
-##Nova conductor Task Manager:
