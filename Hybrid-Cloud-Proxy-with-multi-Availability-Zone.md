@@ -1,0 +1,25 @@
+##nova proxy
+nova proxy is a nova compute service, belongs to a host which can only be in one [availability zone(AZ)](http://docs.openstack.org/developer/nova/aggregates.html#availability-zones-azs).
+
+####Method 1: modify AZ validating rule, so that the requests with AZ having the region suffix can pass.
+
+1. Modify `nova/compute/api.py:API._validate_and_build_base_options' AZ validating rule.
+2. Modify `nova/scheduler/filters/availability_zone_filter.py:AvailabilityZoneFilter' AZ filter rule.
+
+This has a serious issuse: without AZ management, any AZ with region suffix can succeed.
+
+####Method 2: AZ management with aggregate API
+
+1. Comment the check `nova/compute/api.py:AggregateAPI.\_check_az_for_host', so cmd _nova aggregate-add-host_ can add a set of zone into a host. nova-proxy can be multi zones.
+2. Modify `nova/availability_zones.py:get_availability_zones' since the nova-proxy has multi zones.
+
+In additional, modify `nova/api/openstack/compute/contrib/extended_availability_zone.py:ExtendedAZController:\_extend\_server', so _nova show <instance>_ has the right AZ.
+
+##cinder proxy
+Because cinder has no similar aggregate API, we only modify the AZ validating rule.
+
+1. `cinder/volume/flows/api/create_volume.py:ExtractVolumeRequestTask._extract_availability_zone'
+2. `cinder/openstack/common/scheduler/filters/availability_zone_filter.py:AvailabilityZoneFilter.host_passes'
+
+##neutron proxy
+Because neutron has no AZ, there is nothing to modify.
