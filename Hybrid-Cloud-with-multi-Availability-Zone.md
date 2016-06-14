@@ -5,13 +5,18 @@ nova proxy is a nova compute service, belongs to a host which can only be in one
 
 1. Modify `nova/compute/api.py:API._validate_and_build_base_options` AZ validating rule.
 2. Modify `nova/scheduler/filters/availability_zone_filter.py:AvailabilityZoneFilter` AZ filter rule.
+  [[https://raw.githubusercontent.com/llhuii/hybrid_cloud_images/master/Nova%20boot.jpg]]
 
-This has a serious issuse: without AZ management, any AZ with region suffix can succeed.
+  This has a serious issuse: without AZ management, any AZ with region suffix can succeed.
 
 ####Method 2: AZ management with aggregate API
 
 1. Comment the check `nova/compute/api.py:AggregateAPI.\_check_az_for_host`, so cmd _nova aggregate-add-host_ can add a set of zone into a host. nova-proxy can be multi zones.
+
+  [[https://raw.githubusercontent.com/llhuii/hybrid_cloud_images/master/Aggregate%20Add%20Host.jpg]]
+
 2. Modify `nova/availability_zones.py:get_availability_zones` since the nova-proxy has multi zones.
+  [[https://github.com/llhuii/hybrid_cloud_images/raw/master/Show%20AZs.jpg]]
 
 In additional:
 
@@ -31,7 +36,7 @@ Original `storage_availability_zone` means one az, and uses str compare, Needs t
 
 1. In `cinder/volume/api.py:API.create`, modify the rule to extract availability zone.
 2. `cinder/openstack/common/scheduler/filters/availability_zone_filter.py:AvailabilityZoneFilter.host_passes`
-3. In `cinder/proxy/cinder_proxy.py:CinderProxy.create_volume`, propagate the requst arg `availability_zone` instead of storage_availability_zone
+3. In `cinder/proxy/cinder_proxy.py:CinderProxy.create_volume`, propagate the requst arg `availability_zone` instead of `storage_availability_zone`
 4. `cinder/proxy/cinder_proxy.py:CinderProxy.splice_hosts` update CONF.storage_availability_zone comparsion
 
 ##neutron proxy
