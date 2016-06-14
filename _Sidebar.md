@@ -30,7 +30,7 @@
  - [[Hybrid VM Issues|Hybrid VM Issues]]
  - [[Nova Compute Summary|nova compute summary]]
  - [[Nova Conductor Summary|nova conductor summary]]
- - [[Hybrid Cloud Proxy with multi Availability Zone|Hybrid Cloud Proxy with multi Availability Zone]]
+ - [[Hybrid Cloud with multi Availability Zone|Hybrid Cloud with multi Availability Zone]]
 - Solution Design
  - [[AWS Jacket | AWS Jacket]]
  - [[vCloud Jacket | vCloud Jacket]]
