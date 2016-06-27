@@ -43,6 +43,7 @@
  - [[DPaaS(Smaug) | DPaaS(Smaug)]]
  - [[Cloud Volume Restore | Cloud Volume Restore]]
  - [[Storage Gateway (Ceph based solution) | Storage Gateway (Ceph based solution)]]
+ - [[Storage Gateway (journal based solution) | Storage Gateway (journal based solution)]]
  - [[Bambu - Hyper network | Bambu - Hyper network]]
  - [[Border Gateway (BGW)| Border Gateway (BGW)]]
  - [[WAN Virtualization | WAN Virtualization]]
