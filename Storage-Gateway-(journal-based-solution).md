@@ -55,4 +55,48 @@ check TGT versions for latest kernels.
 ## Journal replay sequence
 ![journal replay sequence](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/storage-gateway/journal-replay-seq.jpg)
 
+### Technique Issues:
+1. Need persist volumeid-2-device mapping(TBD):
+
+1.1 DR server;
+
+1.2 zoo keeper;
+
+2. Journal replayer flush journal to device directly, no notification to IO hooker
+
+3. development details:
+IO hooker: TGT c
+journal writer+journal replayer: storage gateway client process; 
+
+
+DR server: c++
+journal replicator (sender): read journal, replicate;
+journal replicator (receiver): receive, write journal;
+process independent (localhost, unix domain socket)
+
+DR service: java
+communication: TGT target(c) -> journal writer (c++) (user mode process communication)
+journal replayer/journal replicator: c++
+
+4. assignment
+IO hooker: wujing
+journal writer: wangliuan
+journal replayer: luobin
+DR server: liangyu
+
+ceph env prepare: luobin;
+ceph object client: liangyu, luobin;
+lease/session: wangliuan, liangyu, luobin;
+journal object: file? rbd? object?: first choice file (easy write/read)
+
+## Start hook
+1. cinder create volume (replication enabled):
+1.1 create volume (ebs/lvm);
+1.2 attach volume to storagegateway instance;
+1.3 notify io hooker to hook device;
+1.4 io hooker expose tgt target;
+
+2. attach:
+iscsi target attach vm; (manual/auto)
+
 # Class Diagram (TBD)
