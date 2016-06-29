@@ -68,7 +68,6 @@ check TGT versions for latest kernels.
 IO hooker: TGT c
 journal writer+journal replayer: storage gateway client process; 
 
-
 DR server: c++
 journal replicator (sender): read journal, replicate;
 journal replicator (receiver): receive, write journal;
