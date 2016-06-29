@@ -31,10 +31,26 @@ Journal replayer will verify and check the end of those forced sealed journal fi
 
 2. blocking queue for IO hooker and Journal writer
 
-### technique issues
-1. confirm if we can hook IO for aws EBS from bio  
+3. option: single thread to get multiple volumes journal files and seal multiple volumes journal files.
 
-2. confirm if we can hook IO for openstack volumes (lvm?)
+### technique issues
+
+3. options for IOhooker and journal writer communication: (step2, and step13) (TBD: wujing)
+
+3.1 character device
+
+3.2 socket/netlink
+
+3.3 uio
+
+4. options to hook IO (TBD: wujing):
+
+4.1 estimate work effort of iscsi qcmd (TBD: wangliuan, wujing) 
+
+4.2 3.18 after kernel, LIO support user mode iscsi target;
+
+4.3 TGT support user mode iscsi target (First choice);
+check TGT versions for latest kernels.
 
 ## Journal replay sequence
 ![journal replay sequence](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/storage-gateway/journal-replay-seq.jpg)
