@@ -1,4 +1,9 @@
-# Background and requirements(TBD)
+# Background and requirements
+
+1. Works across different virtualization platforms;
+2. Works for replicate, backup, snapshots;
+3. Extra IO path as short as possible;
+4. Manage on premise data as smooth as possible;
 
 # Alternatives 
 
