@@ -2,8 +2,8 @@
 
 # Alternatives (TBD)
 
-# Architecture (TBD)
-
+# Architecture 
+![storage gateway arch](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/storage-gateway/arch.png)
 # Sequence Analysis
 
 ## Journal write sequence
