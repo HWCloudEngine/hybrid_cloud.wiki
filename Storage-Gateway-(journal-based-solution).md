@@ -12,7 +12,7 @@ The pros is the simplicity of implementation, but the cons are the cost of snaps
 
   The simplest way to keep writes in order is to only write them in order, by appending to a log of rados objects. This is great for mirroring, but vastly complicates everything else. This would require all the usual bells and whistles of a log-structured filesystem, including garbage collection, reference tracking, a new block device level snapshot mechanism, and more. Custom fsck-like tools for consistency checking and repair would be needed, and the I/O paths would be much more complex. This is a good research project, but it would take a long time to develop and stabilize.
 
-c) journaling
+## journaling
 
   Journaling is an intermediate step between snapshots and log stuctured block device. The idea is that each volume has a log of all writes (including data) and metadata changes, like resize, snapshot create/delete, etc. This journal is stored as a series of apend only files, where those files are based on distributed storage for high availability and good extensibility. A write would first be appended to the journal, acked to the volume user at that point, and laterwritten out to the actual volume (mounted as some udev device). Here the stale read issue needs to be carefully handled however.
 
