@@ -3,6 +3,7 @@
 # Alternatives (TBD)
 
 # Architecture 
+![arch](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/storage-gateway/arch.png)
 
 # Sequence Analysis
 
