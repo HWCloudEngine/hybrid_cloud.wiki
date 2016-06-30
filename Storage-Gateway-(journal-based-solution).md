@@ -19,6 +19,43 @@ The pros is the simplicity of implementation, but the cons are the cost of snaps
 # Architecture 
 ![arch](https://raw.githubusercontent.com/Hybrid-Cloud/hybrid_cloud/master/doc/image/storage/storage-gateway/arch.png)
 
+## storage gateway client
+
+### iscsi target
+Provides iscsi targets for device (volume), and hook its IO.  It will forward IO to storage gateway components to manage its incremental data.
+
+### journal writer
+Produce journals and write journals to distributed file system.
+
+### journal replayer
+Consume journals and replay journals to device (volume)
+
+## storage gateway service
+Services will take management of journals and snapshots
+
+### journal manager
+journal manager will manage the ordering of the journal production, plus the consuming of the journals.  It will recycle fully consumed journals, and will seal all zombie opened journal files.
+
+### snapshot manager
+Snapshot manager will produce snapshots based on journal and COW to make the incremental snapshots.
+
+### journal replicator (correct graph)
+Journal replicator will replicate journals to remote site(s).  The sender side works similar to journal replayer which consumes journal entries.  While the receiver side works similar to journal writer which receives journal files and write them to the remote side distributed storage.
+
+### distributed storage (correct graph)
+
+The distributed storage would be used to persist metadata and data of journals, metadata and data (incremental) of snapshots.  The distributed storage here would provide both file system access for data and object access for metadata storage.  
+
+One typical implementation of distributed storage would be ceph.
+
+## arbitrator group
+
+arbitrator group is working as an arbitrator to tell the load partition of volumes to storage gateway clients/services. 
+
+They will check the appearing and disappearing of the storage gateway services(clients).
+
+The typical arbitrator group implementation would be zoo keeper cluster.  We could still consider if the distributed storage could play a role as arbitrator as well. 
+
 # Sequence Analysis
 
 ## Journal write sequence
