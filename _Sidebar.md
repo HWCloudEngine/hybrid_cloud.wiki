@@ -3,7 +3,6 @@
  - [[Hybrid Cloud Features | Hybrid Cloud Supported Features]]
  - [[Hybrid Cloud Solution Project working guide | Hybrid Cloud Solution Project working guide]]
  - [[Project Plan | Project Plan]]
- - [[Compute&&Control Team Project Plan | Compute&&Control Team Project Plan]]
 - Alternative Analyse
  - [[LXC Solution Analyse | LXC Solution Analyse]]
  - [[Agent API Analyse | Agent API Analyse]]
