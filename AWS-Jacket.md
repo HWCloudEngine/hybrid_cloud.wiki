@@ -22,10 +22,10 @@
 ![](https://github.com/Hybrid-Cloud/hybrid_cloud/blob/wiki-img/doc/source/jacket/images/lay1-aws.PNG)
 ### Modules Description
 - Nova-driver:
- - Nova compute driver implements for vCloud.
- - Plug_vif and unplug_vif for instance running in the vCloud.
+ - Nova compute driver implements for AWS.
+ - Plug_vif and unplug_vif for instance running in the AWS.
 - Cinder volume-driver:
- - Cinder volume driver implements for vCloud.
+ - Cinder volume driver implements for AWS.
 - Hyper API:
  - Provide vm interface info query for hyper agent.
  - Plug_vif and unplug_vif for instance.
@@ -52,7 +52,7 @@
 
 #### ITF-BDI : Volume APIs
 
-|vCloud API|Describe|
+|AWS API|Describe|
 |:--|:--
 |get_location|Query AWS location info
 |create_volume|Create a new volume
