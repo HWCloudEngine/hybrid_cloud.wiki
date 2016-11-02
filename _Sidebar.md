@@ -4,7 +4,6 @@
  - [[Hybrid Cloud Solution Project working guide | Hybrid Cloud Solution Project working guide]]
  - [[Project Plan | Project Plan]]
 - Alternative Analyse
- - [[LXC Solution Analyse | LXC Solution Analyse]]
  - [[Agent API Analyse | Agent API Analyse]]
  - [[Hybrid Cloud Networking Analyse | Hybrid Cloud Networking Analyse]]
  - [[Hybrid Cloud As a Service Portal | Hybrid Cloud As a Service Portal Analyse]]
@@ -16,7 +15,6 @@
  - [[v2v gateway analysis |v2v gateway analysis]]
  - [[EC2 VM integration analysis | EC2 VM integration analysis]]
  - [[Storage network solution analysis |Storage network solution analysis]]
- - [[Comparation  between LXC and Docker|Comparation  between LXC and Docker]]
  - [[Container based solution|Container based solution]]
  - [[External Network Mapping|External network mapping]]
  - [[Hybrid Cloud API for vCloud Analyse|Hybrid Cloud API for vCloud Analyse]]
