@@ -66,7 +66,7 @@ Internally, this does the following:
 
 you may get a notice message below at the first time, type “yes" and confirm, for the config will checks whether accessing the remote repository works; you can also run the command below to check the accessing:  
 ```
-      ssh -vv -p 39418 your-git-name@202.96.135.238
+      ssh -vv -p 39418 your-git-name@202.96.135.235
 ```
 ![image](https://cloud.githubusercontent.com/assets/16913478/13163272/a86358ba-d6e6-11e5-954f-2691f092d3cb.png)
 type your gerrit name, please do not add extra spaces:  
@@ -132,7 +132,7 @@ Another way, you can create a project by command line:
 	ssh huawei@162.3.253.20  
 	su – gerrit  
 	cd  ~/gerrit_site/git/  
-	ssh -p 39418 admin@202.96.135.238 gerrit create-project –name cloud_manager  
+	ssh -p 39418 admin@202.96.135.235 gerrit create-project –name cloud_manager  
 ```
 When created a new project, you should synchronize the codes on Github at first. The user who push repository to Gerrit should have the rights below:  
 refs/heads/*  
