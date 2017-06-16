@@ -1,6 +1,6 @@
 #Gerrit brief user guide#
 ##gerrit web url
-gerrit web url: [http://202.96.135.235:8081/](http://202.96.135.235:8081/)
+gerrit web url: [http://202.96.135.235:8081/](http://59.36.10.18:8081/)
 ##register a user##
 1. Open gerrit web url with the browser, click "Sign in":  
 ![sign in](https://cloud.githubusercontent.com/assets/16913478/12864372/a218f208-ccc3-11e5-87dd-1093b8a02f59.png)  
@@ -44,7 +44,7 @@ clone your project from github:
 edit git-review config file **/etc/git-review/git-review.conf**, (another way, create the git-review configure file “.gitreview” at the root dir of git project), add the code below to the config file; set the project and defaultbranch according to your working project, and please do not change the host/port in the file,**the Hybrid-Cloud project should contain its Parent directory,for example,project=Hybrid-Cloud/jacket**:  
 ```
 	[gerrit]  
-	host=202.96.135.238  
+	host=59.36.10.18
 	port=39418  
 	project=gerritTest 
 	defaultbranch=master  
@@ -132,7 +132,7 @@ Another way, you can create a project by command line:
 	ssh huawei@162.3.253.20  
 	su – gerrit  
 	cd  ~/gerrit_site/git/  
-	ssh -p 39418 admin@202.96.135.235 gerrit create-project –name cloud_manager  
+	ssh -p 39418 admin@59.36.10.18 gerrit create-project –name cloud_manager  
 ```
 When created a new project, you should synchronize the codes on Github at first. The user who push repository to Gerrit should have the rights below:  
 refs/heads/*  
