@@ -1,6 +1,6 @@
 #Gerrit brief user guide#
 ##gerrit web url
-gerrit web url: [http://202.96.135.235:8081/](http://59.36.10.18:8081/)
+gerrit web url: [http://59.36.10.18:8081/](http://59.36.10.18:8081/)
 ##register a user##
 1. Open gerrit web url with the browser, click "Sign in":  
 ![sign in](https://cloud.githubusercontent.com/assets/16913478/12864372/a218f208-ccc3-11e5-87dd-1093b8a02f59.png)  
